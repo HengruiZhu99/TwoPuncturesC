@@ -1,0 +1,56 @@
+mkdir -p build-hyperboloidal
+cc -O2 -std=c99 -fPIC -dynamiclib -Iinclude src/PunctureKrylov.c -o build-hyperboloidal/libHyperboloidalKrylov.dylib
+PYTHONPATH=python HYPERBOLOIDAL_KRYLOV_LIBRARY=/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/libHyperboloidalKrylov.dylib HYPERBOLOIDAL_SCHWARZSCHILD_RESULT=/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/accepted/n36-l2.npz /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/bin/python -W error::RuntimeWarning -m unittest discover -s tests -p 'test_hyperboloidal_*.py' -v
+test_analytic_nonpolynomial_refinement (test_hyperboloidal_grid.GridTests) ... ok
+test_boundary_rows_and_interface_constraints (test_hyperboloidal_grid.GridTests) ... ok
+test_cartesian_linear_fields (test_hyperboloidal_grid.GridTests) ... ok
+test_cartesian_quadratic_fields (test_hyperboloidal_grid.GridTests) ... ok
+test_highest_degree_sine_mode (test_hyperboloidal_grid.GridTests) ... ok
+test_invalid_configuration (test_hyperboloidal_grid.GridTests) ... ok
+test_narrow_domain_constant_derivative_is_exact (test_hyperboloidal_grid.GridTests) ... ok
+test_orthonormal_all_modes_and_components (test_hyperboloidal_grid.GridTests) ... ok
+test_radial_blocks_and_interface_copies (test_hyperboloidal_grid.GridTests) ... ok
+test_vector_boundary_api_and_linear_matrix (test_hyperboloidal_grid.GridTests) ... ok
+test_endpoint_traces_are_chart_identities_not_boundary_projection (test_hyperboloidal_outer.OuterChartTests) ... ok
+test_independent_original_scalar_identity_near_scri (test_hyperboloidal_outer.OuterChartTests) ... ok
+test_invalid_outer_chart_free_data (test_hyperboloidal_outer.OuterChartTests) ... ok
+test_nonspherical_chart_manufactured_solve_and_offgrid (test_hyperboloidal_outer.OuterChartTests) ... ok
+test_physical_interface_and_all_m_boundary_jacobian (test_hyperboloidal_outer.OuterChartTests) ... ok
+test_physical_stopping_does_not_mask_negative_boundary_or_forcing (test_hyperboloidal_outer.OuterChartTests) ... ok
+test_physical_stopping_normalization_uses_pointwise_equations (test_hyperboloidal_outer.OuterChartTests) ... ok
+test_saved_simple_guess_schwarzschild_offgrid (test_hyperboloidal_outer.OuterChartTests) ... ERROR
+test_both_nonlinear_cross_couplings (test_hyperboloidal_radial.CoupledBenchmarkTests) ... ok
+test_full_jacobian_direction (test_hyperboloidal_radial.CoupledBenchmarkTests) ... ok
+test_outer_chart_coupled_jacobian (test_hyperboloidal_radial.CoupledBenchmarkTests) ... ok
+test_outer_chart_recovery_and_interface_equivalence (test_hyperboloidal_radial.CoupledBenchmarkTests) ... ok
+test_recovery_and_refinement (test_hyperboloidal_radial.CoupledBenchmarkTests) ... ok
+test_simple_guess_without_reference_solution_access (test_hyperboloidal_radial.CoupledBenchmarkTests) ... ok
+test_polynomial (test_hyperboloidal_radial.DifferentiationTests) ... ok
+test_analytic_jets_and_constraints (test_hyperboloidal_reference.ReferenceTests) ... ok
+test_metadata_and_endpoint (test_hyperboloidal_reference.ReferenceTests) ... ok
+test_native_parity_and_provenance (test_hyperboloidal_reference.ReferenceTests) ... ok
+test_all_m_manufactured_nonlinear_solve_and_offgrid_recovery (test_hyperboloidal_solver.CoupledSolverTests) ... ok
+test_continuum_source_and_all_azimuthal_modes (test_hyperboloidal_solver.CoupledSolverTests) ... ok
+test_fixed_row_scaling_preserves_equations_and_boundaries (test_hyperboloidal_solver.CoupledSolverTests) ... ok
+test_jvp_fieldwise_second_order_difference_and_cross_couplings (test_hyperboloidal_solver.CoupledSolverTests) ... ok
+test_native_krylov_callback_abi (test_hyperboloidal_solver.CoupledSolverTests) ... ok
+test_positivity_and_invalid_free_data (test_hyperboloidal_solver.CoupledSolverTests) ... ok
+test_all_m_sampler_and_polar_axis (test_hyperboloidal_verify.SamplerTests) ... ok
+test_harmonic_convention_and_tangency (test_hyperboloidal_verify.SamplerTests) ... ok
+test_outer_chart_retains_nonspherical_data (test_hyperboloidal_verify.SamplerTests) ... ok
+test_physical_adm_cartesian_observer_refinement (test_hyperboloidal_verify.SamplerTests) ... ok
+test_scri_finite_export_and_tensor_negative_control (test_hyperboloidal_verify.SamplerTests) ... ok
+
+======================================================================
+ERROR: test_saved_simple_guess_schwarzschild_offgrid (test_hyperboloidal_outer.OuterChartTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/tests/test_hyperboloidal_outer.py", line 259, in test_saved_simple_guess_schwarzschild_offgrid
+    from run_schwarzschild import simple_guess
+ModuleNotFoundError: No module named 'run_schwarzschild'
+
+----------------------------------------------------------------------
+Ran 39 tests in 3.672s
+
+FAILED (errors=1)
+make: *** [test] Error 1

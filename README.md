@@ -59,6 +59,12 @@ it is separate from the native binary solver and is not an evolution code.
 
 ## Interface with GR-Athena++
 
+An independent [hyperboloidal puncture backend](docs/HYPERBOLOIDAL.md) solves
+the coupled vacuum constraints on a compact domain reaching null infinity.
+Its first qualification reproduces the current Schwarzschild wormhole slice;
+binary data remain unqualified and curved conformal metrics are not implemented. Build and test this
+backend separately with `make -f Makefile.hyperboloidal test`.
+
 Use the `Makefile` here- as is.
 Linking without omp suppression in the header and compile Athena++.
 

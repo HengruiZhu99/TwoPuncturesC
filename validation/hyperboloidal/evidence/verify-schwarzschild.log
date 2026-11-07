@@ -1,0 +1,32 @@
+PYTHONPATH=python /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/bin/python validation/hyperboloidal/validate_schwarzschild.py --input validation/hyperboloidal/evidence/accepted --output build-hyperboloidal/physical-validation
+{
+  "physical_acceptance": {
+    "limits": {
+      "fine_H_linf": 2e-05,
+      "fine_M_component_linf": 2e-05,
+      "fine_phi_relative_error": 5e-08,
+      "fine_H_observer_change": 1e-06,
+      "fine_M_observer_change": 1e-07,
+      "scri_null_linf": 1e-10,
+      "scri_tensor_linf": 1e-10,
+      "scri_robin_linf": 1e-08,
+      "minimum_resolution_reduction": 10.0,
+      "fine_q_normalized_error": 1e-05
+    },
+    "checks": {
+      "fine_H_linf": true,
+      "fine_M_component_linf": true,
+      "fine_phi_relative_error": true,
+      "fine_H_observer_change": true,
+      "fine_M_observer_change": true,
+      "scri_null_linf": true,
+      "scri_tensor_linf": true,
+      "scri_robin_linf": true,
+      "resolution_reduction": true,
+      "fine_q_normalized_error": true
+    },
+    "passed": true,
+    "scope": "Single-hole benchmark only. Same previous physical/observer/scri limits, plus the requested unchanged q-recovery gate."
+  },
+  "output": "build-hyperboloidal/physical-validation"
+}

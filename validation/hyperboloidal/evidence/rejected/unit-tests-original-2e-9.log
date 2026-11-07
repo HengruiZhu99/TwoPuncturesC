@@ -1,0 +1,58 @@
+test_analytic_nonpolynomial_refinement (test_hyperboloidal_grid.GridTests) ... ok
+test_boundary_rows_and_interface_constraints (test_hyperboloidal_grid.GridTests) ... ok
+test_cartesian_linear_fields (test_hyperboloidal_grid.GridTests) ... ok
+test_cartesian_quadratic_fields (test_hyperboloidal_grid.GridTests) ... ok
+test_highest_degree_sine_mode (test_hyperboloidal_grid.GridTests) ... ok
+test_invalid_configuration (test_hyperboloidal_grid.GridTests) ... ok
+test_narrow_domain_constant_derivative_is_exact (test_hyperboloidal_grid.GridTests) ... ok
+test_orthonormal_all_modes_and_components (test_hyperboloidal_grid.GridTests) ... ok
+test_radial_blocks_and_interface_copies (test_hyperboloidal_grid.GridTests) ... ok
+test_vector_boundary_api_and_linear_matrix (test_hyperboloidal_grid.GridTests) ... ok
+test_endpoint_traces_are_chart_identities_not_boundary_projection (test_hyperboloidal_outer.OuterChartTests) ... ok
+test_independent_original_scalar_identity_near_scri (test_hyperboloidal_outer.OuterChartTests) ... ok
+test_invalid_outer_chart_free_data (test_hyperboloidal_outer.OuterChartTests) ... ok
+test_nonspherical_chart_manufactured_solve_and_offgrid (test_hyperboloidal_outer.OuterChartTests) ... ok
+test_physical_interface_and_all_m_boundary_jacobian (test_hyperboloidal_outer.OuterChartTests) ... ok
+test_saved_simple_guess_schwarzschild_offgrid (test_hyperboloidal_outer.OuterChartTests) ... FAIL
+test_both_nonlinear_cross_couplings (test_hyperboloidal_radial.CoupledBenchmarkTests) ... ok
+test_full_jacobian_direction (test_hyperboloidal_radial.CoupledBenchmarkTests) ... ok
+test_outer_chart_coupled_jacobian (test_hyperboloidal_radial.CoupledBenchmarkTests) ... ok
+test_outer_chart_recovery_and_interface_equivalence (test_hyperboloidal_radial.CoupledBenchmarkTests) ... FAIL
+test_recovery_and_refinement (test_hyperboloidal_radial.CoupledBenchmarkTests) ... ok
+test_simple_guess_without_reference_solution_access (test_hyperboloidal_radial.CoupledBenchmarkTests) ... ok
+test_polynomial (test_hyperboloidal_radial.DifferentiationTests) ... ok
+test_analytic_jets_and_constraints (test_hyperboloidal_reference.ReferenceTests) ... ok
+test_metadata_and_endpoint (test_hyperboloidal_reference.ReferenceTests) ... ok
+test_native_parity_and_provenance (test_hyperboloidal_reference.ReferenceTests) ... ok
+test_all_m_manufactured_nonlinear_solve_and_offgrid_recovery (test_hyperboloidal_solver.CoupledSolverTests) ... ok
+test_continuum_source_and_all_azimuthal_modes (test_hyperboloidal_solver.CoupledSolverTests) ... ok
+test_fixed_row_scaling_preserves_equations_and_boundaries (test_hyperboloidal_solver.CoupledSolverTests) ... ok
+test_jvp_fieldwise_second_order_difference_and_cross_couplings (test_hyperboloidal_solver.CoupledSolverTests) ... ok
+test_native_krylov_callback_abi (test_hyperboloidal_solver.CoupledSolverTests) ... ok
+test_positivity_and_invalid_free_data (test_hyperboloidal_solver.CoupledSolverTests) ... ok
+test_all_m_sampler_and_polar_axis (test_hyperboloidal_verify.SamplerTests) ... ok
+test_harmonic_convention_and_tangency (test_hyperboloidal_verify.SamplerTests) ... ok
+test_outer_chart_retains_nonspherical_data (test_hyperboloidal_verify.SamplerTests) ... ok
+test_physical_adm_cartesian_observer_refinement (test_hyperboloidal_verify.SamplerTests) ... ok
+test_scri_finite_export_and_tensor_negative_control (test_hyperboloidal_verify.SamplerTests) ... ok
+
+======================================================================
+FAIL: test_saved_simple_guess_schwarzschild_offgrid (test_hyperboloidal_outer.OuterChartTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/hyperboloidal-id-staging/test_hyperboloidal_outer.py", line 204, in test_saved_simple_guess_schwarzschild_offgrid
+    self.assertLess(np.max(abs(p.residual(solution))), 2e-9)
+AssertionError: np.float64(9.884054486026445e-09) not less than 2e-09
+
+======================================================================
+FAIL: test_outer_chart_recovery_and_interface_equivalence (test_hyperboloidal_radial.CoupledBenchmarkTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/hyperboloidal-id-staging/test_hyperboloidal_radial.py", line 106, in test_outer_chart_recovery_and_interface_equivalence
+    self.assertTrue(result.converged, result.iterations)
+AssertionError: False is not true : [{'iteration': 0, 'scaled_residual': 0.04538496405689691, 'relative_correction': 57.17008938557277, 'step_length': 1.0}, {'iteration': 1, 'scaled_residual': 0.00022202622693433434, 'relative_correction': 1.390609504680885, 'step_length': 1.0}, {'iteration': 2, 'scaled_residual': 0.00012918192317887064, 'relative_correction': 0.9113310025971112, 'step_length': 1.0}, {'iteration': 3, 'scaled_residual': 5.9029712155033065e-05, 'relative_correction': 0.561161449197697, 'step_length': 1.0}, {'iteration': 4, 'scaled_residual': 4.0105243314580025e-07, 'relative_correction': 0.05520545219190981, 'step_length': 1.0}, {'iteration': 5, 'scaled_residual': 2.821926124794227e-10, 'relative_correction': 9.120499479509547e-06, 'step_length': 1.0}, {'iteration': 6, 'scaled_residual': 1.5441237347964422e-16, 'relative_correction': 9.902554286960955e-11, 'step_length': 0.00048828125}, {'iteration': 7, 'scaled_residual': 1.5422640915991764e-16, 'relative_correction': 1.6117456329314715e-10, 'step_length': 0.03125}, {'iteration': 8, 'scaled_residual': 1.5043412946671874e-16, 'relative_correction': 1.3554175422121105e-10, 'step_length': 1.9073486328125e-06}]
+
+----------------------------------------------------------------------
+Ran 37 tests in 4.792s
+
+FAILED (failures=2)

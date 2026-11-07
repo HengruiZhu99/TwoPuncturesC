@@ -1,0 +1,85 @@
+PYTHONPATH=python:validation/hyperboloidal HYPERBOLOIDAL_KRYLOV_LIBRARY=/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/libHyperboloidalKrylov.dylib HYPERBOLOIDAL_SCHWARZSCHILD_RESULT=/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/accepted/n36-l2.npz /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/bin/python -W error::RuntimeWarning -m unittest discover -s tests -p 'test_hyperboloidal_*.py' -v
+PYTHONPATH=python /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/bin/python validation/hyperboloidal/run_schwarzschild.py --library build-hyperboloidal/libHyperboloidalKrylov.dylib --output build-hyperboloidal/schwarzschild
+test_analytic_nonpolynomial_refinement (test_hyperboloidal_grid.GridTests) ... ok
+test_boundary_rows_and_interface_constraints (test_hyperboloidal_grid.GridTests) ... ok
+test_cartesian_linear_fields (test_hyperboloidal_grid.GridTests) ... ok
+test_cartesian_quadratic_fields (test_hyperboloidal_grid.GridTests) ... ok
+test_highest_degree_sine_mode (test_hyperboloidal_grid.GridTests) ... ok
+test_invalid_configuration (test_hyperboloidal_grid.GridTests) ... ok
+test_narrow_domain_constant_derivative_is_exact (test_hyperboloidal_grid.GridTests) ... ok
+test_orthonormal_all_modes_and_components (test_hyperboloidal_grid.GridTests) ... ok
+test_radial_blocks_and_interface_copies (test_hyperboloidal_grid.GridTests) ... ok
+test_vector_boundary_api_and_linear_matrix (test_hyperboloidal_grid.GridTests) ... ok
+test_endpoint_traces_are_chart_identities_not_boundary_projection (test_hyperboloidal_outer.OuterChartTests) ... ok
+test_independent_original_scalar_identity_near_scri (test_hyperboloidal_outer.OuterChartTests) ... ok
+test_invalid_outer_chart_free_data (test_hyperboloidal_outer.OuterChartTests) ... ok
+test_nonspherical_chart_manufactured_solve_and_offgrid (test_hyperboloidal_outer.OuterChartTests) ... ok
+test_physical_interface_and_all_m_boundary_jacobian (test_hyperboloidal_outer.OuterChartTests) ... ok
+test_physical_stopping_does_not_mask_negative_boundary_or_forcing (test_hyperboloidal_outer.OuterChartTests) ... ok
+test_physical_stopping_normalization_uses_pointwise_equations (test_hyperboloidal_outer.OuterChartTests) ... ok
+test_saved_simple_guess_schwarzschild_offgrid (test_hyperboloidal_outer.OuterChartTests) ... {"n": 20, "iteration": 0, "residual_linf": 461.1414962144241, "residual_l2": 2142.9481552770258, "physical_H_linf": 117.56248119591437, "physical_M_covector_linf": 89.26516183732086, "boundary_linf": 5.28727751711636, "stopping_criterion": "physical"}
+{"n": 20, "iteration": 1, "residual_linf": 132.85697606456878, "residual_l2": 418.5444970793772, "physical_H_linf": 2.3924203594833826, "physical_M_covector_linf": 31.049445222983515, "boundary_linf": 4.495217070799029e-08, "stopping_criterion": "physical"}
+{"n": 20, "iteration": 2, "residual_linf": 38.845607785485704, "residual_l2": 157.30859279096683, "physical_H_linf": 2.570234672025766, "physical_M_covector_linf": 15.002823278494752, "boundary_linf": 2.527983039568582e-08, "stopping_criterion": "physical"}
+{"n": 20, "iteration": 3, "residual_linf": 37.44799925178337, "residual_l2": 82.62292476059, "physical_H_linf": 2.2895936445469096, "physical_M_covector_linf": 1.1740301267442763, "boundary_linf": 2.256616504769937e-09, "stopping_criterion": "physical"}
+{"n": 20, "iteration": 4, "residual_linf": 8.516656444853204, "residual_l2": 26.599105795189217, "physical_H_linf": 1.246473128218408, "physical_M_covector_linf": 1.092655876988298, "boundary_linf": 1.1831099988590665e-09, "stopping_criterion": "physical"}
+{"n": 20, "iteration": 5, "residual_linf": 3.955059995820672, "residual_l2": 19.76100791092045, "physical_H_linf": 0.5449528696145942, "physical_M_covector_linf": 0.8915984190546393, "boundary_linf": 5.058276575375942e-10, "stopping_criterion": "physical"}
+{"n": 20, "iteration": 6, "residual_linf": 6.234558505707794, "residual_l2": 18.44141380475937, "physical_H_linf": 0.2174886423204325, "physical_M_covector_linf": 0.5881334715650168, "boundary_linf": 2.134729892855347e-10, "stopping_criterion": "physical"}
+{"n": 20, "iteration": 7, "residual_linf": 2.047379388769718, "residual_l2": 4.629537547470763, "physical_H_linf": 0.14125807660420972, "physical_M_covector_linf": 0.0603739958744849, "boundary_linf": 2.1327650756575167e-10, "stopping_criterion": "physical"}
+{"n": 20, "iteration": 8, "residual_linf": 0.9822750207263514, "residual_l2": 2.299381385238642, "physical_H_linf": 0.009937368174905897, "physical_M_covector_linf": 0.038465245417683105, "boundary_linf": 1.0754774848464876e-10, "stopping_criterion": "physical"}
+{"n": 20, "iteration": 9, "residual_linf": 0.0025838219718973474, "residual_l2": 0.017390410247454455, "physical_H_linf": 0.0019854558825538383, "physical_M_covector_linf": 0.0013747626289039169, "boundary_linf": 2.362412487855181e-10, "stopping_criterion": "physical"}
+ok
+{"n": 20, "iteration": 10, "residual_linf": 8.917151473306988e-05, "residual_l2": 0.00024282846081268155, "physical_H_linf": 2.3214913841286277e-06, "physical_M_covector_linf": 6.652568371675414e-06, "boundary_linf": 3.0445335141848773e-10, "stopping_criterion": "physical"}
+{"n": 20, "iteration": 11, "residual_linf": 2.019601843946696e-09, "residual_l2": 6.023503885818062e-09, "physical_H_linf": 4.136600614793112e-09, "physical_M_covector_linf": 6.9700247025521435e-09, "boundary_linf": 1.7814727470977232e-10, "stopping_criterion": "physical"}
+{"nodes_per_domain": 20, "lmax": 2, "unknowns": 5040, "seconds": 0.579075083, "scaled_residual_linf": 2.019601843946696e-09, "unscaled_residual_linf": 4.3468854567506424e-07, "phi_relative_error": 8.533689880407813e-06, "q_absolute_error": 0.06674318117256917, "angular_phi_spread": 6.155342902047778e-11, "angular_radial_A_spread": 4.001349225291051e-07, "physical_H_linf": 4.136600614793112e-09, "physical_M_covector_linf": 6.9700247025521435e-09, "boundary_linf": 1.7814727470977232e-10, "schwarzschild_mass_from_scri_coefficient": 0.3182227221440025}
+{"n": 30, "iteration": 0, "residual_linf": 467.83890098828726, "residual_l2": 2669.2365298820264, "physical_H_linf": 116.4399794126733, "physical_M_covector_linf": 89.70144873918818, "boundary_linf": 5.287277517118853, "stopping_criterion": "physical"}
+{"n": 30, "iteration": 1, "residual_linf": 133.9477620240888, "residual_l2": 522.9210366155731, "physical_H_linf": 2.3911332148853344, "physical_M_covector_linf": 31.46787650947263, "boundary_linf": 4.6651979890288686e-08, "stopping_criterion": "physical"}
+{"n": 30, "iteration": 2, "residual_linf": 39.00703184631196, "residual_l2": 195.39448801654964, "physical_H_linf": 2.6166558977876364, "physical_M_covector_linf": 15.201689509329327, "boundary_linf": 2.6237642253290616e-08, "stopping_criterion": "physical"}
+{"n": 30, "iteration": 3, "residual_linf": 37.79435925268298, "residual_l2": 104.02556905829098, "physical_H_linf": 2.284411119161907, "physical_M_covector_linf": 1.1907887618515072, "boundary_linf": 2.348445937716548e-09, "stopping_criterion": "physical"}
+{"n": 30, "iteration": 4, "residual_linf": 8.66572242695098, "residual_l2": 33.42150707814682, "physical_H_linf": 1.2450386792664232, "physical_M_covector_linf": 1.1043892211687996, "boundary_linf": 1.236283797556581e-09, "stopping_criterion": "physical"}
+{"n": 30, "iteration": 5, "residual_linf": 3.951397113276774, "residual_l2": 24.63012317877116, "physical_H_linf": 0.5471381649014115, "physical_M_covector_linf": 0.9082291632628842, "boundary_linf": 5.216735377011616e-10, "stopping_criterion": "physical"}
+{"n": 30, "iteration": 6, "residual_linf": 6.282541962529385, "residual_l2": 23.11142017459895, "physical_H_linf": 0.22032278314707657, "physical_M_covector_linf": 0.598145735558736, "boundary_linf": 4.3564796214923263e-10, "stopping_criterion": "physical"}
+{"n": 30, "iteration": 7, "residual_linf": 2.1740346471025087, "residual_l2": 6.13585622065524, "physical_H_linf": 0.13492798478645301, "physical_M_covector_linf": 0.06523002306388113, "boundary_linf": 5.161382432561368e-10, "stopping_criterion": "physical"}
+{"n": 30, "iteration": 8, "residual_linf": 0.9426279572796995, "residual_l2": 2.747284314591387, "physical_H_linf": 0.009467043906938312, "physical_M_covector_linf": 0.03647600097895896, "boundary_linf": 3.873310561175458e-10, "stopping_criterion": "physical"}
+{"n": 30, "iteration": 9, "residual_linf": 0.0024798816548563755, "residual_l2": 0.02080796642138548, "physical_H_linf": 0.0018020423740865558, "physical_M_covector_linf": 0.0013180894368172288, "boundary_linf": 6.155005394248292e-10, "stopping_criterion": "physical"}
+{"n": 30, "iteration": 10, "residual_linf": 7.178085149214641e-05, "residual_l2": 0.0002463118093192527, "physical_H_linf": 2.207865930778034e-06, "physical_M_covector_linf": 5.641410085789123e-06, "boundary_linf": 5.763354238297325e-10, "stopping_criterion": "physical"}
+{"n": 30, "iteration": 11, "residual_linf": 8.07553098723402e-09, "residual_l2": 1.7961270641934396e-08, "physical_H_linf": 3.4803739911798936e-09, "physical_M_covector_linf": 5.820370703785505e-09, "boundary_linf": 3.9881342672742903e-10, "stopping_criterion": "physical"}
+{"nodes_per_domain": 30, "lmax": 2, "unknowns": 7560, "seconds": 0.8507488749999998, "scaled_residual_linf": 8.07553098723402e-09, "unscaled_residual_linf": 2.1874764623888396e-06, "phi_relative_error": 8.403660101130583e-09, "q_absolute_error": 5.1314560096216155e-05, "angular_phi_spread": 5.1594284400380275e-11, "angular_radial_A_spread": 3.3722517400747165e-07, "physical_H_linf": 3.4803739911798936e-09, "physical_M_covector_linf": 5.820370703785505e-09, "boundary_linf": 3.9881342672742903e-10, "schwarzschild_mass_from_scri_coefficient": 0.33332238764395145}
+{"n": 36, "iteration": 0, "residual_linf": 467.9480669324811, "residual_l2": 2940.132951641973, "physical_H_linf": 117.59966395870566, "physical_M_covector_linf": 89.61545639973421, "boundary_linf": 5.287277517128672, "stopping_criterion": "physical"}
+{"n": 36, "iteration": 1, "residual_linf": 134.2068432845069, "residual_l2": 576.5499431735618, "physical_H_linf": 2.391900326188495, "physical_M_covector_linf": 31.814873092893542, "boundary_linf": 4.7194829266850036e-08, "stopping_criterion": "physical"}
+test_both_nonlinear_cross_couplings (test_hyperboloidal_radial.CoupledBenchmarkTests) ... ok
+test_full_jacobian_direction (test_hyperboloidal_radial.CoupledBenchmarkTests) ... ok
+test_outer_chart_coupled_jacobian (test_hyperboloidal_radial.CoupledBenchmarkTests) ... ok
+test_outer_chart_recovery_and_interface_equivalence (test_hyperboloidal_radial.CoupledBenchmarkTests) ... ok
+test_recovery_and_refinement (test_hyperboloidal_radial.CoupledBenchmarkTests) ... {"n": 36, "iteration": 2, "residual_linf": 38.930090421806696, "residual_l2": 215.0329348117721, "physical_H_linf": 2.615130527663338, "physical_M_covector_linf": 15.360104401883227, "boundary_linf": 2.6544135861561458e-08, "stopping_criterion": "physical"}
+ok
+test_simple_guess_without_reference_solution_access (test_hyperboloidal_radial.CoupledBenchmarkTests) ... ok
+test_polynomial (test_hyperboloidal_radial.DifferentiationTests) ... ok
+{"n": 36, "iteration": 3, "residual_linf": 37.87894522631176, "residual_l2": 114.97300305849527, "physical_H_linf": 2.2806158613147915, "physical_M_covector_linf": 1.191415632577982, "boundary_linf": 2.3692988126988723e-09, "stopping_criterion": "physical"}
+{"n": 36, "iteration": 4, "residual_linf": 8.708302508821175, "residual_l2": 36.91733767601825, "physical_H_linf": 1.2503750021489248, "physical_M_covector_linf": 1.1041081502861918, "boundary_linf": 1.2565836704503397e-09, "stopping_criterion": "physical"}
+{"n": 36, "iteration": 5, "residual_linf": 3.946775905293025, "residual_l2": 27.133565836690146, "physical_H_linf": 0.5503686113842853, "physical_M_covector_linf": 0.9078528996688284, "boundary_linf": 7.516405275964644e-10, "stopping_criterion": "physical"}
+{"n": 36, "iteration": 6, "residual_linf": 6.2929720856600655, "residual_l2": 25.504656259500862, "physical_H_linf": 0.22131901275528953, "physical_M_covector_linf": 0.5980287371658515, "boundary_linf": 5.279616743791848e-10, "stopping_criterion": "physical"}
+{"n": 36, "iteration": 7, "residual_linf": 2.218148963472228, "residual_l2": 6.9050667553520775, "physical_H_linf": 0.1331696238808437, "physical_M_covector_linf": 0.06665337936783193, "boundary_linf": 6.037907951395027e-10, "stopping_criterion": "physical"}
+{"n": 36, "iteration": 8, "residual_linf": 0.9269448451639632, "residual_l2": 2.9771500169159713, "physical_H_linf": 0.009286085314214832, "physical_M_covector_linf": 0.03564875219272489, "boundary_linf": 6.261871021706611e-10, "stopping_criterion": "physical"}
+{"n": 36, "iteration": 9, "residual_linf": 0.0024414055549716778, "residual_l2": 0.022585443890605895, "physical_H_linf": 0.0017454889412999643, "physical_M_covector_linf": 0.0012986951241741919, "boundary_linf": 4.432649802765809e-10, "stopping_criterion": "physical"}
+{"n": 36, "iteration": 10, "residual_linf": 6.598362703174306e-05, "residual_l2": 0.00025081164440692786, "physical_H_linf": 2.167153266119828e-06, "physical_M_covector_linf": 5.275171689648169e-06, "boundary_linf": 1.0735448086052202e-09, "stopping_criterion": "physical"}
+{"n": 36, "iteration": 11, "residual_linf": 4.659577462598897e-08, "residual_l2": 7.037145347845531e-08, "physical_H_linf": 2.9339415749707166e-09, "physical_M_covector_linf": 5.0141423063392915e-09, "boundary_linf": 7.527205525548197e-10, "stopping_criterion": "physical"}
+{"nodes_per_domain": 36, "lmax": 2, "unknowns": 9072, "seconds": 0.9919214579999998, "scaled_residual_linf": 4.659577462598897e-08, "unscaled_residual_linf": 1.619709470702419e-06, "phi_relative_error": 5.271714176302567e-10, "q_absolute_error": 5.930257884756429e-06, "angular_phi_spread": 4.454570046164008e-11, "angular_radial_A_spread": 2.931283233920112e-07, "physical_H_linf": 2.9339415749707166e-09, "physical_M_covector_linf": 5.0141423063392915e-09, "boundary_linf": 7.527205525548197e-10, "schwarzschild_mass_from_scri_coefficient": 0.33333476519452887}
+test_analytic_jets_and_constraints (test_hyperboloidal_reference.ReferenceTests) ... ok
+test_metadata_and_endpoint (test_hyperboloidal_reference.ReferenceTests) ... ok
+test_native_parity_and_provenance (test_hyperboloidal_reference.ReferenceTests) ... ok
+test_all_m_manufactured_nonlinear_solve_and_offgrid_recovery (test_hyperboloidal_solver.CoupledSolverTests) ... ok
+test_continuum_source_and_all_azimuthal_modes (test_hyperboloidal_solver.CoupledSolverTests) ... ok
+test_fixed_row_scaling_preserves_equations_and_boundaries (test_hyperboloidal_solver.CoupledSolverTests) ... ok
+test_jvp_fieldwise_second_order_difference_and_cross_couplings (test_hyperboloidal_solver.CoupledSolverTests) ... ok
+test_native_krylov_callback_abi (test_hyperboloidal_solver.CoupledSolverTests) ... ok
+test_positivity_and_invalid_free_data (test_hyperboloidal_solver.CoupledSolverTests) ... ok
+test_all_m_sampler_and_polar_axis (test_hyperboloidal_verify.SamplerTests) ... ok
+test_harmonic_convention_and_tangency (test_hyperboloidal_verify.SamplerTests) ... ok
+test_outer_chart_retains_nonspherical_data (test_hyperboloidal_verify.SamplerTests) ... ok
+test_physical_adm_cartesian_observer_refinement (test_hyperboloidal_verify.SamplerTests) ... ok
+test_scri_finite_export_and_tensor_negative_control (test_hyperboloidal_verify.SamplerTests) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 4.915s
+
+OK

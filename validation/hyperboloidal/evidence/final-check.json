@@ -1,0 +1,47 @@
+{
+  "timestamp_utc": "2026-11-07T23:28:47.200906+00:00",
+  "branch": "codex/hyperboloidal-initial-data",
+  "base_commit": "408467297e4ecebdc65fbca9dc515f4bbe97d9a4",
+  "test_command": "make -f Makefile.hyperboloidal -j64 test schwarzschild PYTHON=<numpy-scipy-python>",
+  "test_exit_code": 0,
+  "tests": 39,
+  "skips": 0,
+  "physical_reproduction": {
+    "passed": true,
+    "numerical_values_compared": 495,
+    "maximum_absolute_difference": 0.0,
+    "rtol": 1e-08,
+    "atol": 1e-12,
+    "differences": []
+  },
+  "identical_profile_arrays": 105,
+  "coupled_operator_reproduction": {
+    "status": "passed",
+    "metrics_identical": true,
+    "rhs_comparison_identical": true,
+    "seconds": 31.526108875,
+    "raw_directory": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/coupled-n12-reproduced"
+  },
+  "source_sha256": {
+    "Makefile.hyperboloidal": "a8c22881b60b26b1f62de85976622087e5f6a2e2b60d994cad93411052e9b2c1",
+    "docs/HYPERBOLOIDAL.md": "5a47a9533e560acca213d454e93234a8d7076fe30bdf2e4b817f16e63a60191c",
+    "python/hyperboloidal_grid.py": "a0ad2942651efc2f6083e81000a40c01cffe6656548804ea20d513b1f95df096",
+    "python/hyperboloidal_radial.py": "ff66022dfd99896693278d721b23c461d78b521c1ca03829ae5f15327097c82c",
+    "python/hyperboloidal_reference.py": "cef7a22b9d55ff5ca3f02e0705a415197d7383d9d066046b13e85e2b5c1ca753",
+    "python/hyperboloidal_solver.py": "c832acd49f2c3f466e471911c28af63e34ecfb2a51cf0e8c3128d2b5a89f7efc",
+    "python/hyperboloidal_verify.py": "c8ccca793eb3792476a178cf582866da233edc277eb09de594808dc3e0deb8cd",
+    "tests/test_hyperboloidal_grid.py": "7cc7ef542950d8c115de843247285c678f9b179cc44a603cecc257a4a2e40e5d",
+    "tests/test_hyperboloidal_outer.py": "3c005c4f80f486e1328034f994fd0f707ff9eddf28c9c2417ba0d469938aec2e",
+    "tests/test_hyperboloidal_radial.py": "100e487d38f7ca29fede08de68fdcaefb555aeb7362be79b5350102d3f631787",
+    "tests/test_hyperboloidal_reference.py": "a8cea5c309f66512fea97d69349eed25be274b949ab7066edeffa932d1d6bee9",
+    "tests/test_hyperboloidal_solver.py": "a8cba297929547a42969269548f5eaf72f7f40e9b1311cce6c2b8c6fe9d3e589",
+    "tests/test_hyperboloidal_verify.py": "e06800633d8c8f9aef5ba48c063389a7b4c8a68c987404744aebd41d02ccb754",
+    "validation/hyperboloidal/audit_coupled_initial.py": "bfe4ccbc2792521be42ccd5b5db95c20649c583c0fac22604eb05253fd731dc1",
+    "validation/hyperboloidal/audit_evolution_scri.py": "81403a12dbc82c13323150e92224d94cc042aaf84fa285779428d48781580523",
+    "validation/hyperboloidal/run_schwarzschild.py": "3ec880ddcd0ccc0868c9cd0aab57e02f785550835b0e25880aa43fa9b41570fa",
+    "validation/hyperboloidal/validate_schwarzschild.py": "379b6c65d31cee68f0156fe9eab3e377516b5d028a813f46f45ca18cf61a97d6",
+    "validation/hyperboloidal/export_coupled_initial.cpp": "466143a363d351a69c506ac170bcccadff260bc55dae1b4cd2e32a063bebf9d7",
+    "validation/hyperboloidal/export_evolution_scri.cpp": "ee0c137ef1d6b6d0c1b21b1bee9fabb47aa11405825bf30ac99afb48bc194a15"
+  },
+  "scope": "Flat conformal metric, radial prescribed Omega/K, full all-m four-field centered Schwarzschild qualification. Curved free metrics unimplemented; binary/off-center data and evolution unqualified."
+}
