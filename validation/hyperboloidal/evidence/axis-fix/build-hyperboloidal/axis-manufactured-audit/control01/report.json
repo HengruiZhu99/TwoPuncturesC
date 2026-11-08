@@ -1,0 +1,62 @@
+{
+  "status": "manufactured-smooth-field-control-not-binary-convergence",
+  "rows": [
+    {
+      "radial_points": 40,
+      "polar_points": 52,
+      "constrained_low_modes": false,
+      "values_linf": 3.517754976201104e-10,
+      "gradient_linf": 5.647684986342938e-08,
+      "hessian_linf": 3.0011051080691686e-05,
+      "vector_operator_linf": 6.999934760187898e-05,
+      "axis_vector_operator_linf": 6.999934760187898e-05,
+      "nonaxis_vector_operator_linf": 5.379930826170788e-06,
+      "residual_projection_roundtrip_linf": 1.7763568394002505e-15,
+      "raw_focus_tau_linf": null
+    },
+    {
+      "radial_points": 40,
+      "polar_points": 52,
+      "constrained_low_modes": true,
+      "values_linf": 1.9694297748173994e-08,
+      "gradient_linf": 2.226043704922631e-06,
+      "hessian_linf": 0.006974080200961907,
+      "vector_operator_linf": 0.016270843410666203,
+      "axis_vector_operator_linf": 0.016270843410666203,
+      "nonaxis_vector_operator_linf": 0.0002845778402615906,
+      "residual_projection_roundtrip_linf": 1.7763568394002505e-15,
+      "raw_focus_tau_linf": 0.0006521934056364909
+    },
+    {
+      "radial_points": 56,
+      "polar_points": 72,
+      "constrained_low_modes": false,
+      "values_linf": 1.6342482922482304e-13,
+      "gradient_linf": 4.860112312599085e-12,
+      "hessian_linf": 3.7794904983456945e-09,
+      "vector_operator_linf": 8.878600965545047e-09,
+      "axis_vector_operator_linf": 8.878600965545047e-09,
+      "nonaxis_vector_operator_linf": 2.864048557854033e-09,
+      "residual_projection_roundtrip_linf": 2.220446049250313e-15,
+      "raw_focus_tau_linf": null
+    },
+    {
+      "radial_points": 56,
+      "polar_points": 72,
+      "constrained_low_modes": true,
+      "values_linf": 1.2221335055073723e-12,
+      "gradient_linf": 1.1733902738342294e-10,
+      "hessian_linf": 5.451820470625535e-07,
+      "vector_operator_linf": 1.2716843684756896e-06,
+      "axis_vector_operator_linf": 1.2716843684756896e-06,
+      "nonaxis_vector_operator_linf": 2.0032985048601404e-08,
+      "residual_projection_roundtrip_linf": 2.220446049250313e-15,
+      "raw_focus_tau_linf": 5.1885813772727513e-08
+    }
+  ],
+  "interpretation": "Cartesian components each use scalar Fourier axis order |m|; no cylindrical-component helicity rotation is applied. These exact polynomial controls check low-m axis jets, flat coupled vector operator, map chain rules, and physical-residual Fourier projection. A pass does not rule out puncture-corner truncation or inadequately enforced finite-resolution axis limits.",
+  "source_sha256": {
+    "build-hyperboloidal/axis-manufactured-audit/audit.py": "7f18ecad21a80d3c8f7b6f2ea96611e98476f5f22d1bdb544632693a381f2cb6",
+    "python/hyperboloidal_prolate.py": "9cdccc1c1846bcb9f9efddfd10b4940c8b802c6d3593aa7e4d95105686df7b72"
+  }
+}

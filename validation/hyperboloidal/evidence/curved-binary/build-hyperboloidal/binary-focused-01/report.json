@@ -1,0 +1,135 @@
+{
+  "configuration": {
+    "binary": {
+      "total_mass": 0.3333333333333333,
+      "separation_over_mass": 12.0,
+      "chi": 0.7
+    },
+    "core": {
+      "radial_points": 28,
+      "polar_points": 36,
+      "mmax": 4,
+      "azimuth_points": 17,
+      "transverse_radius": 0.5,
+      "radial_stretch": 0.2,
+      "polar_stretch": 2.0
+    },
+    "shell": {
+      "radial_points": 30,
+      "lmax": 4,
+      "radial_bounds": [
+        0.4,
+        0.45,
+        0.6,
+        0.6402906611935943,
+        0.7302179958951958,
+        0.83,
+        0.9,
+        0.94,
+        0.97,
+        1.0
+      ]
+    },
+    "free_data": {
+      "outer_window": [
+        0.45,
+        0.6
+      ],
+      "companion_window": [
+        0.015,
+        0.04
+      ],
+      "background_vector": "core-zero"
+    }
+  },
+  "orbit": {
+    "total_rest_seed_mass": 0.3333333333333333,
+    "separation": 4.0,
+    "separation_over_mass": 12.0,
+    "chi_seed": 0.7,
+    "tangential_momentum": 0.027298887251169655,
+    "radial_momentum": -0.00015432098765432098,
+    "velocity": [
+      -0.0009137495127780268,
+      0.16163935511489788,
+      0.0
+    ],
+    "input_orbital_angular_momentum": 0.10919554900467862,
+    "input_spin_angular_momentum": 0.03888888888888888,
+    "input_total_angular_momentum": 0.1480844378935675,
+    "tangential_order": "3.5PN equal aligned Eq. A2, arXiv:1810.00036",
+    "radial_order": "leading quadrupole radiation reaction",
+    "calibration": "PN-to-Liu coordinate mapping, binary horizon charges, and eccentricity unevaluated",
+    "eccentricity": null
+  },
+  "unknowns": 63288,
+  "core_points": 17136,
+  "shell_points": 28350,
+  "scalar_split": "full native unboosted Liu phi0 with analytic jets",
+  "vector_split": "analytic fixed local logarithmic parametrix plus solved remainder",
+  "equation": "unmodified curved vacuum CTT; no inner source suppression or metric flattening",
+  "stopping": "native",
+  "tolerance": 1e-07,
+  "initial_archive": null,
+  "native_krylov_sha256": "201be1ef6675cae4b4e8228226dd8fc508bb30e1fc4daf1f0f5cf0ed0d826b8f",
+  "bridge_source_sha256": {
+    "src/hyperboloidal_hispid_bridge.cpp": "8e39f2181aaaacca84f39fb5bb33ee6ffe4718531e5c01738e06b6b5b3a69dce",
+    "src/HiSpID_geometry_kernels.hpp": "1b1532f47910bcef8bde3e1f72ae19b999874fb8a1b604085cbd44e5c1e1f338",
+    "src/HiSpID_geometry_types.hpp": "35ddf5e46531a1ff526ac67c3d63cf0d87e4fd5b178dda6b236c3bf9934e4753",
+    "src/HiSpID_jets.hpp": "ab752f453e6a6fa16cb861edba6cb9736f48a34719e6a81091154611ef4b6449",
+    "src/HiSpID_trumpet.hpp": "48ed6a44cc5fe84d914361956ef87fb542cba58408f7ab4d017422ea52146789",
+    "include/HiSpID.h": "1ca44210c17ceddab1cdf3eea88f12bb1b79ca1a7f3b3b396ab5c6a4105b9a0a"
+  },
+  "implementation_sha256": {
+    "hyperboloidal_binary_sampler.py": "14b92781f3d23175204de1a60cc8062437460e23c933f2b7113f6888fe025728",
+    "hyperboloidal_binary_solver.py": "846be29916d81b61dcc3d03ffdc97c69e4990cc1201761cf52d3991f1e58990e",
+    "hyperboloidal_curved.py": "4289af3d1bbcf7373f2079ddf1a263b4e4ba7f66409d7f5a3fd6075855901749",
+    "hyperboloidal_curved_verify.py": "a82890bc2f985c0a35bdb625b8c662c957b0306e40a40ffc285c70b396a437d4",
+    "hyperboloidal_evolution_export.py": "b1988c82654395e723bb0ac245f3c1cf0b3e0835e7382a02c7380c85e278d1c8",
+    "hyperboloidal_fastflow.py": "2fa04b5a5a3db230a2f1173d3f5f2c7e5a896278a7063d41c8a2f0d6cabe1f5f",
+    "hyperboloidal_grid.py": "a0ad2942651efc2f6083e81000a40c01cffe6656548804ea20d513b1f95df096",
+    "hyperboloidal_hispid.py": "9dad386f80c278a99f6201c53ad33fd5685b1a0baa1734bd8ab5b78b3e7674ea",
+    "hyperboloidal_prolate.py": "421265511f35f9a8c376afcc03ad21c872971d77479ce6271f6818d64ad84c51",
+    "hyperboloidal_puncture_log.py": "65950c52b155a73b8caecb126c3875bc642560e4963632768ee94cc88b812be1",
+    "hyperboloidal_radial.py": "ff66022dfd99896693278d721b23c461d78b521c1ca03829ae5f15327097c82c",
+    "hyperboloidal_reference.py": "cef7a22b9d55ff5ca3f02e0705a415197d7383d9d066046b13e85e2b5c1ca753",
+    "hyperboloidal_solver.py": "c832acd49f2c3f466e471911c28af63e34ecfb2a51cf0e8c3128d2b5a89f7efc",
+    "hyperboloidal_spherical_patch.py": "f82212122a1e75439caffa149d12c0532a86982169389c7f0eef353d26f748db",
+    "hyperboloidal_vector_background.py": "aa063b221a23369c64eef28c1380b26d6a5d3f5315ebbe484915f9a304a6815f",
+    "hyperboloidal_verify.py": "c8ccca793eb3792476a178cf582866da233edc277eb09de594808dc3e0deb8cd"
+  },
+  "failure": "Newton line search failed",
+  "status": "failed",
+  "seconds": 34.892926125,
+  "history": [
+    {
+      "iteration": 0,
+      "residual_linf": 17.487597055944185,
+      "residual_l2": 98.90290575223813,
+      "stopping_criterion": "native",
+      "status": 0,
+      "iterations": 75,
+      "operator_calls": 77,
+      "preconditioner_calls": 75,
+      "recurrence_residual": 3.974901945302857,
+      "true_residual": 3.9747918147397896,
+      "relative_residual": 0.04018882746172391,
+      "true_linear_relative_residual": 0.04018882746172361
+    }
+  ],
+  "physical_residuals": {
+    "physical_H_linf": 8.068544005178097,
+    "physical_M_covector_linf": 24.669245258237037,
+    "boundary_linf": 0.015544553214313472
+  },
+  "native_weighted_linf": 17.487597055944185,
+  "minimum_phi": 1.0,
+  "source_changes_during_run": {},
+  "vector_boundary": {
+    "mode": "core-zero",
+    "unknown_outer_boundary": "zero Cartesian vector correction",
+    "total_outer_boundary": "W=-v_core*x",
+    "qualification": "explicit vector boundary free data; no curved-binary gauge equivalence is asserted",
+    "core_dilation": 199.8405270279532
+  }
+}

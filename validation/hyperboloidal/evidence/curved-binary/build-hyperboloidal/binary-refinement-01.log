@@ -1,0 +1,117 @@
+{"iteration": 0, "residual_linf": 18.47613342073422, "residual_l2": 116.83306855329661, "stopping_criterion": "native", "elapsed_seconds": 12.458690416}
+{"iteration": 1, "residual_linf": 0.5606583037428269, "residual_l2": 4.254951229579248, "stopping_criterion": "native", "elapsed_seconds": 21.197808124999998}
+{"iteration": 2, "residual_linf": 0.3644558800175448, "residual_l2": 1.1879080926220429, "stopping_criterion": "native", "elapsed_seconds": 49.194522291}
+{"iteration": 3, "residual_linf": 0.0010875168763315615, "residual_l2": 0.006232757801487394, "stopping_criterion": "native", "elapsed_seconds": 63.944046332999996}
+{"iteration": 4, "residual_linf": 9.253861300173224e-07, "residual_l2": 3.3750745893140986e-06, "stopping_criterion": "native", "elapsed_seconds": 103.97512362500001}
+{"iteration": 5, "residual_linf": 5.027481000928277e-09, "residual_l2": 7.275532967572168e-09, "stopping_criterion": "native", "elapsed_seconds": 153.454640708}
+{
+  "configuration": {
+    "binary": {
+      "total_mass": 0.3333333333333333,
+      "separation_over_mass": 12.0,
+      "chi": 0.7
+    },
+    "core": {
+      "radial_points": 40,
+      "polar_points": 52,
+      "mmax": 4,
+      "azimuth_points": 25,
+      "transverse_radius": 0.5,
+      "radial_stretch": 0.2,
+      "polar_stretch": 2.0,
+      "focus_order": 1
+    },
+    "shell": {
+      "radial_points": 36,
+      "lmax": 8,
+      "radial_bounds": [
+        0.4,
+        0.45,
+        0.6,
+        0.6402906611935943,
+        0.7302179958951958,
+        0.83,
+        0.9,
+        0.94,
+        0.97,
+        1.0
+      ]
+    },
+    "free_data": {
+      "outer_window": [
+        0.45,
+        0.6
+      ],
+      "companion_window": [
+        0.015,
+        0.04
+      ],
+      "background_vector": "core-zero",
+      "scalar_seed": "sum"
+    }
+  },
+  "orbit": {
+    "total_rest_seed_mass": 0.3333333333333333,
+    "separation": 4.0,
+    "separation_over_mass": 12.0,
+    "chi_seed": 0.7,
+    "tangential_momentum": 0.027298887251169655,
+    "radial_momentum": -0.00015432098765432098,
+    "velocity": [
+      -0.0009137495127780268,
+      0.16163935511489788,
+      0.0
+    ],
+    "input_orbital_angular_momentum": 0.10919554900467862,
+    "input_spin_angular_momentum": 0.03888888888888888,
+    "input_total_angular_momentum": 0.1480844378935675,
+    "tangential_order": "3.5PN equal aligned Eq. A2, arXiv:1810.00036",
+    "radial_order": "leading quadrupole radiation reaction",
+    "calibration": "PN-to-Liu coordinate mapping, binary horizon charges, and eccentricity unevaluated",
+    "eccentricity": null
+  },
+  "unknowns": 179856,
+  "core_points": 52000,
+  "shell_points": 81972,
+  "scalar_split": "full native unboosted Liu phi0 with analytic jets",
+  "vector_split": "analytic fixed local logarithmic parametrix plus solved remainder",
+  "orbital_seed": "unboosted Liu metric/spin seeds plus curved-trace-projected contravariant Bowen-York orbital momentum; reported PN velocity is not applied to the metric",
+  "equation": "unmodified curved vacuum CTT; no inner source suppression or metric flattening",
+  "stopping": "native",
+  "tolerance": 1e-07,
+  "initial_archive": "build-hyperboloidal/binary-focus-cap-one-sum-01/solution.npz",
+  "native_krylov_sha256": "201be1ef6675cae4b4e8228226dd8fc508bb30e1fc4daf1f0f5cf0ed0d826b8f",
+  "native_bridge_sha256": "556f2dee29b3d7360c8f26d9b861493cc0b977af1e098af0eba5aa82f6156dd2",
+  "status": "converged",
+  "seconds": 154.32841979100002,
+  "physical_residuals": {
+    "physical_H_linf": 0.00030130176634178346,
+    "physical_M_covector_linf": 0.22474127365632302,
+    "boundary_linf": 5.131907581945594e-06
+  },
+  "native_weighted_linf": 5.027481000928277e-09,
+  "minimum_phi": 0.9999834694014023,
+  "source_changes_during_run": {},
+  "vector_boundary": {
+    "mode": "core-zero",
+    "unknown_outer_boundary": "zero Cartesian vector correction",
+    "total_outer_boundary": "W=-v_core*x",
+    "qualification": "explicit vector boundary free data; no curved-binary gauge equivalence is asserted",
+    "core_dilation": 199.8405270279532
+  },
+  "scalar_seed": {
+    "mode": "sum",
+    "inner_formula": "psi_compact=(1+sum((psi_native_a-1)))/sqrt(k)",
+    "native_formula_source": "src/HiSpID_geometry_kernels.hpp:255, background_geometry",
+    "outer_matching": "phi0=1+F*(sqrt(Omega)*psi_seed-1), F=.45 to .60 by default",
+    "qualification": "analytic scalar split only; exact correction shift preserves total phi, continuum equations, and physical export"
+  },
+  "vector_log_split": {
+    "window": [
+      0.005,
+      0.012
+    ],
+    "log_scale": 0.005
+  },
+  "physical_qualification": "not established by nonlinear stopping; independent off-grid constraint, refinement, horizon, and evolution-boundary audits required"
+}

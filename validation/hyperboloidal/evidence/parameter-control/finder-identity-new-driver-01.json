@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "scope": "Post-run application of new in-driver native identity gate to every recorded trial; no recomputation of physical fields or charges.",
+  "baseline": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/fine-baseline-l32-n40-accepted/horizons.json",
+  "baseline_sha256": "5e649b5f8c83eeff088957deb4cb5844e09cf32f75af50a21996afda05b98c13",
+  "reports": [
+    {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/calibration-01/evaluation-01/horizons/horizons.json",
+      "sha256": "c5c5acb659f3c3c830c36c4a4eaf9cbace0aa06347ccfca8149448c680d757e0",
+      "complete_holes": 2,
+      "identity_matches": true
+    },
+    {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/calibration-01/evaluation-02/horizons/horizons.json",
+      "sha256": "5a8491d2c13131fb11620de1513295e8553f05d74bd96bfd95d91784226def7f",
+      "complete_holes": 2,
+      "identity_matches": true
+    }
+  ],
+  "driver_sha256": "8ef1322436e3cc2cd737f03ccca9a25f39aea09f453121367627f8b70369b9aa",
+  "test_log": "control-cli-tests-02.log",
+  "historical_source": "calibration-01/controller-source-snapshot/validation/hyperboloidal/control_binary_parameters.py"
+}

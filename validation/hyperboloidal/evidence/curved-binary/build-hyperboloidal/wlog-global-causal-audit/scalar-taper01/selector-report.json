@@ -1,0 +1,226 @@
+{
+  "archive": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-scalar-window-01",
+  "archive_sha256": "eb717d625bf06499874649aa1c365a015a2e1aca3f9c6a9f119cb795f4d0b189",
+  "configuration": {
+    "binary": {
+      "total_mass": 0.3333333333333333,
+      "separation_over_mass": 12.0,
+      "chi": 0.7
+    },
+    "core": {
+      "radial_points": 40,
+      "polar_points": 52,
+      "mmax": 4,
+      "azimuth_points": 25,
+      "transverse_radius": 0.5,
+      "radial_stretch": 0.2,
+      "polar_stretch": 2.0,
+      "focus_order": 1
+    },
+    "shell": {
+      "radial_points": 36,
+      "lmax": 8,
+      "radial_bounds": [
+        0.4,
+        0.45,
+        0.6,
+        0.6402906611935943,
+        0.7302179958951958,
+        0.83,
+        0.9,
+        0.94,
+        0.97,
+        1.0
+      ]
+    },
+    "free_data": {
+      "outer_window": [
+        0.45,
+        0.6
+      ],
+      "companion_window": [
+        0.015,
+        0.04
+      ],
+      "background_vector": "core-zero",
+      "scalar_seed": "sum",
+      "scalar_outer_window": [
+        0.6,
+        0.6402906611935943
+      ]
+    }
+  },
+  "native_bridge": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/hispid-bridge/libhispid-hyperboloidal-e8444da72e5d0afd.so",
+  "status": "diagnostic-only-frozen-state-representation-transfer-no-solve",
+  "prescription": "Raw Wlog at the identical log_scale, summed over punctures, multiplied only by the existing scalar global taper [.60,r0]. h/M/K/Omega unchanged. Delta=oldWlog-newWlog transferred into both patches.",
+  "global_window": [
+    0.6,
+    0.6402906611935943
+  ],
+  "core_nodal_total_W_change_linf": 1.2434497875801753e-14,
+  "shell_nodal_total_W_change_linf": 0.05463895444450362,
+  "fields": [
+    "Wx",
+    "Wy",
+    "Wz"
+  ],
+  "bands": {
+    "radial_last4": {
+      "before": [
+        3.0426755484325048,
+        3.769412712671794,
+        3.976059607841069
+      ],
+      "after": [
+        3.1573717171273463,
+        3.392628925934672,
+        3.639670406670226
+      ],
+      "ratio": [
+        1.037695826212535,
+        0.9000417795932846,
+        0.9153963384986836
+      ]
+    },
+    "radial_last20pct": {
+      "before": [
+        7.735019840778886,
+        6.004939331403022,
+        6.482274681424695
+      ],
+      "after": [
+        7.488082811948916,
+        6.048718350490616,
+        6.498623180387857
+      ],
+      "ratio": [
+        0.968075449848477,
+        1.0072905014807811,
+        1.0025220311953162
+      ]
+    },
+    "polar_last4": {
+      "before": [
+        3.1280451943618526,
+        3.4662460549742837,
+        3.9637687125390713
+      ],
+      "after": [
+        2.7375804165477384,
+        2.878881095393114,
+        3.420455546041895
+      ],
+      "ratio": [
+        0.8751729103793296,
+        0.8305472403673526,
+        0.8629301541287089
+      ]
+    },
+    "polar_last20pct": {
+      "before": [
+        8.082190602353574,
+        7.2918614071695185,
+        7.787372638848047
+      ],
+      "after": [
+        8.302823950772845,
+        5.414373845331835,
+        6.111300251382677
+      ],
+      "ratio": [
+        1.0272987064119747,
+        0.7425228680304187,
+        0.7847704912560466
+      ]
+    }
+  },
+  "fixed_selectors": {
+    "old": {
+      "H_linf": 0.21864523203135053,
+      "M_norm_linf": 0.3871821160143749
+    },
+    "new": {
+      "H_linf": 0.2204973069097581,
+      "M_norm_linf": 0.140787430198888
+    },
+    "old_vs_saved_ADM_finest_Mnorm_linf": 3.285596478219688e-08
+  },
+  "overlap": {
+    "old": {
+      "W_linf": 0.000527044339175109,
+      "normal_dW_linf": 0.017548638273959704,
+      "Ahat_linf": 0.026328668416672363
+    },
+    "new": {
+      "W_linf": 0.023204315994405422,
+      "normal_dW_linf": 0.3609116565850807,
+      "Ahat_linf": 0.8597141433980937
+    }
+  },
+  "dense_selectors": {
+    "old": {
+      "H_linf": 0.35251149713277113,
+      "M_norm_linf": 0.37605086245643254
+    },
+    "new": {
+      "H_linf": 0.35250936422989465,
+      "M_norm_linf": 0.12306871196403948
+    }
+  },
+  "momentum_by_puncture_radius": [
+    {
+      "bounds": [
+        0,
+        0.001
+      ],
+      "npoints": 80,
+      "old": 7.204037822616653e-07,
+      "new": 1.0273284120066145e-06
+    },
+    {
+      "bounds": [
+        0.001,
+        0.005
+      ],
+      "npoints": 108,
+      "old": 0.027684373177845167,
+      "new": 0.008077515398011537
+    },
+    {
+      "bounds": [
+        0.005,
+        0.012
+      ],
+      "npoints": 144,
+      "old": 0.37605086245643254,
+      "new": 0.12306871196403948
+    },
+    {
+      "bounds": [
+        0.012,
+        0.015
+      ],
+      "npoints": 16,
+      "old": 0.2365256061315341,
+      "new": 0.06445762585477492
+    },
+    {
+      "bounds": [
+        0.015,
+        0.04
+      ],
+      "npoints": 142,
+      "old": 0.2086929188786242,
+      "new": 0.0572581368239125
+    },
+    {
+      "bounds": [
+        0.04,
+        2
+      ],
+      "npoints": 695,
+      "old": 0.051106930740509135,
+      "new": 0.021301080912359983
+    }
+  ]
+}

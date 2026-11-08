@@ -1,0 +1,285 @@
+{
+  "status": "full-wide-C6-export-diagnostic-no-global-qualification",
+  "archive": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-rational-companion-01",
+  "native_bridge": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/hispid-bridge/libhispid-hyperboloidal-5b12b130db9808b7.so",
+  "archive_sha256": "325493c91214886107c35fb9f8770fbac7592bf4c3dc900ff575b086f5894155",
+  "switch_radius": 0.46,
+  "blend_interval": [
+    0.41,
+    0.49
+  ],
+  "blend_weight": "beta(7,7) C6 smoothstep with exact Cartesian derivative product rules",
+  "normalization": "Raw unscaled physical H and covector momentum metric norm. No mass multiplier.",
+  "method": "Dense exact-jet residual selectors followed by independent gamma/K-only Cartesian ADM FD4 at all distinct stratified positions, all 87 fixed probes, endpoint directions, and selected band extrema. No patch bypass in blend observer.",
+  "fixed87": {
+    "point_count": 87,
+    "selector": {
+      "H_linf": 0.0003253097483673648,
+      "M_covector_linf": 0.10592652108675717,
+      "M_norm_linf": 0.00389030492556156
+    },
+    "observer": [
+      {
+        "step_index": 0,
+        "actual_step_min": 4e-05,
+        "actual_step_max": 0.0002,
+        "H_linf": 0.0003240974663487606,
+        "M_covector_linf": 0.10599688859353285,
+        "M_norm_linf": 0.0038926675114401175,
+        "H_minus_selector_linf": 0.00016855809925495687,
+        "M_minus_selector_linf": 0.0009844846622812662
+      },
+      {
+        "step_index": 1,
+        "actual_step_min": 2e-05,
+        "actual_step_max": 0.0001,
+        "H_linf": 0.00032523196219358397,
+        "M_covector_linf": 0.10593092756534755,
+        "M_norm_linf": 0.003890452574834571,
+        "H_minus_selector_linf": 1.0532272536867924e-05,
+        "M_minus_selector_linf": 6.162891734015716e-05,
+        "H_previous_step_difference_linf": 0.00015802582671808896,
+        "M_previous_step_difference_linf": 0.000922855744941109
+      },
+      {
+        "step_index": 2,
+        "actual_step_min": 1e-05,
+        "actual_step_max": 5e-05,
+        "H_linf": 0.00032529569031680694,
+        "M_covector_linf": 0.10592679662087723,
+        "M_norm_linf": 0.0038903141561092798,
+        "H_minus_selector_linf": 6.616587969527672e-07,
+        "M_minus_selector_linf": 3.85327845473047e-06,
+        "H_previous_step_difference_linf": 9.870613739915157e-06,
+        "M_previous_step_difference_linf": 5.7775638885426694e-05
+      },
+      {
+        "step_index": 3,
+        "actual_step_min": 5e-06,
+        "actual_step_max": 2.5e-05,
+        "H_linf": 0.0003252880395665514,
+        "M_covector_linf": 0.10592653818589953,
+        "M_norm_linf": 0.0038903055032013228,
+        "H_minus_selector_linf": 2.804303699040707e-07,
+        "M_minus_selector_linf": 2.409287322710854e-07,
+        "H_previous_step_difference_linf": 6.230401157214516e-07,
+        "M_previous_step_difference_linf": 3.612349722459385e-06
+      }
+    ],
+    "original_hard_branchwise_finest": {
+      "H_linf": 0.0003252880395665514,
+      "M_covector_linf": 0.10592653818406372,
+      "M_norm_linf": 0.003890305503113149
+    }
+  },
+  "stratified": {
+    "point_count": 1240,
+    "selector": {
+      "H_linf": 0.0004582159460324961,
+      "M_covector_linf": 0.17128623401081597,
+      "M_norm_linf": 0.0054319193712596085
+    },
+    "observer": [
+      {
+        "step_index": 0,
+        "actual_step_min": 5.999999999999816e-06,
+        "actual_step_max": 0.0002,
+        "H_linf": 0.0004582754461027738,
+        "M_covector_linf": 0.17141462491846426,
+        "M_norm_linf": 0.0054210298484491356,
+        "H_minus_selector_linf": 0.0002400101775218574,
+        "M_minus_selector_linf": 0.001929893508571305
+      },
+      {
+        "step_index": 1,
+        "actual_step_min": 2.999999999999908e-06,
+        "actual_step_max": 0.0001,
+        "H_linf": 0.00045822411042562017,
+        "M_covector_linf": 0.17129422872599642,
+        "M_norm_linf": 0.005431237019847905,
+        "H_minus_selector_linf": 1.4966407513847493e-05,
+        "M_minus_selector_linf": 0.00012056448218854959,
+        "H_previous_step_difference_linf": 0.0002250437700080099,
+        "M_previous_step_difference_linf": 0.0018093290263827555
+      },
+      {
+        "step_index": 2,
+        "actual_step_min": 1.499999999999954e-06,
+        "actual_step_max": 5e-05,
+        "H_linf": 0.00045821973476600775,
+        "M_covector_linf": 0.1712867331713005,
+        "M_norm_linf": 0.00543187670904822,
+        "H_minus_selector_linf": 1.5398699088486086e-05,
+        "M_minus_selector_linf": 7.5344678555008815e-06,
+        "H_previous_step_difference_linf": 1.403440385154553e-05,
+        "M_previous_step_difference_linf": 0.00011303001433304871
+      },
+      {
+        "step_index": 3,
+        "actual_step_min": 7.49999999999977e-07,
+        "actual_step_max": 2.5e-05,
+        "H_linf": 0.00045830421608472616,
+        "M_covector_linf": 0.1712862652068594,
+        "M_norm_linf": 0.0054319167027662724,
+        "H_minus_selector_linf": 1.9298418799534776e-05,
+        "M_minus_selector_linf": 4.7088425658009525e-07,
+        "H_previous_step_difference_linf": 1.0531719877553128e-05,
+        "M_previous_step_difference_linf": 7.063583598920786e-06
+      }
+    ]
+  },
+  "band_selector": {
+    "points": 16646,
+    "radii": 41,
+    "directions": 406,
+    "H_linf": 0.0006056086452830818,
+    "M_covector_linf": 0.0011319584114048923,
+    "M_norm_linf": 0.00010397573065860786,
+    "H_max_xyz": [
+      -0.3051580497363884,
+      -0.322116007540422,
+      0.01599507321967261
+    ],
+    "M_max_xyz": [
+      0.43593744344399105,
+      -0.07286599792841697,
+      0.003618252259454336
+    ]
+  },
+  "endpoints_and_band_extrema": {
+    "point_count": 824,
+    "selector": {
+      "H_linf": 0.0006056086452830818,
+      "M_covector_linf": 0.0011319584114048923,
+      "M_norm_linf": 0.00010397573065860786
+    },
+    "observer": [
+      {
+        "step_index": 0,
+        "actual_step_min": 0.0002,
+        "actual_step_max": 0.0002,
+        "H_linf": 0.0006056067689591477,
+        "M_covector_linf": 0.0011319582650759952,
+        "M_norm_linf": 0.00010397571647322634,
+        "H_minus_selector_linf": 7.77781486338867e-09,
+        "M_minus_selector_linf": 2.569722800977066e-10
+      },
+      {
+        "step_index": 1,
+        "actual_step_min": 0.0001,
+        "actual_step_max": 0.0001,
+        "H_linf": 0.0006056063845113892,
+        "M_covector_linf": 0.001131958411359362,
+        "M_norm_linf": 0.00010397573038099836,
+        "H_minus_selector_linf": 3.257940139558603e-08,
+        "M_minus_selector_linf": 1.6697616320214895e-10,
+        "H_previous_step_difference_linf": 2.6308747207327973e-08,
+        "M_previous_step_difference_linf": 2.366980522174045e-10
+      },
+      {
+        "step_index": 2,
+        "actual_step_min": 5e-05,
+        "actual_step_max": 5e-05,
+        "H_linf": 0.0006055592625506989,
+        "M_covector_linf": 0.0011319583826764545,
+        "M_norm_linf": 0.00010397572840585819,
+        "H_minus_selector_linf": 1.2044743548736154e-07,
+        "M_minus_selector_linf": 3.037122005711962e-10,
+        "H_previous_step_difference_linf": 9.33225628170335e-08,
+        "M_previous_step_difference_linf": 3.7621456316461015e-10
+      },
+      {
+        "step_index": 3,
+        "actual_step_min": 2.5e-05,
+        "actual_step_max": 2.5e-05,
+        "H_linf": 0.0006055573469308768,
+        "M_covector_linf": 0.0011319584506169437,
+        "M_norm_linf": 0.00010397573348228341,
+        "H_minus_selector_linf": 5.153916819791269e-07,
+        "M_minus_selector_linf": 7.091334902641945e-10,
+        "H_previous_step_difference_linf": 4.0183888489809223e-07,
+        "M_previous_step_difference_linf": 6.137003887387617e-10
+      }
+    ],
+    "endpoint_points": 812,
+    "interior_extrema_indices": [
+      7003,
+      7192,
+      7206,
+      6989,
+      7220,
+      7017,
+      6887,
+      6496,
+      6524,
+      6888,
+      6510,
+      6873
+    ],
+    "interior_extrema_xyz": [
+      [
+        -0.3051580497363884,
+        -0.322116007540422,
+        0.01599507321967261
+      ],
+      [
+        0.3051580497363884,
+        0.3219571213190836,
+        0.018925557138769675
+      ],
+      [
+        0.3051580497363884,
+        -0.322116007540422,
+        0.01599507321967261
+      ],
+      [
+        -0.3051580497363884,
+        0.3219571213190836,
+        0.018925557138769675
+      ],
+      [
+        0.3051580497363884,
+        0.3184983780868234,
+        -0.050728175969049244
+      ],
+      [
+        -0.3051580497363884,
+        0.3184983780868234,
+        -0.050728175969049244
+      ],
+      [
+        0.43593744344399105,
+        -0.07286599792841697,
+        0.003618252259454336
+      ],
+      [
+        -0.43593744344399105,
+        0.07283005620927267,
+        0.004281158262818326
+      ],
+      [
+        -0.43593744344399105,
+        0.07204765244386785,
+        -0.011475242082184511
+      ],
+      [
+        0.43593744344399105,
+        -0.07194024867023005,
+        -0.0121303761187598
+      ],
+      [
+        -0.43593744344399105,
+        -0.07286599792841697,
+        0.003618252259454336
+      ],
+      [
+        0.43593744344399105,
+        0.07283005620927267,
+        0.004281158262818326
+      ]
+    ]
+  },
+  "elapsed_seconds": 91.32915225,
+  "limits": "Finite scans and FD consistency are not global error bounds or a resolution-convergence result. The C6 blend changes the represented field and is explicitly tested as such. Every auto observation uses the blend including its endpoints, with no explicit-patch hiding.",
+  "script_sha256": "111bcce39fbe3d15bec056476e729dfbcc92816a7067819fb5377c63de13a104"
+}

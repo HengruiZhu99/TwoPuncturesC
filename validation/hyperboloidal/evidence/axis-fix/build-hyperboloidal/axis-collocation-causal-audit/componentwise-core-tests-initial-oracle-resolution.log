@@ -1,0 +1,39 @@
+test_actual_archive_sampler_preserves_component_bases (test_hyperboloidal_binary_core.ComponentwiseCoreTests) ... ok
+test_component_jets_evaluation_and_cached_plans (test_hyperboloidal_binary_core.ComponentwiseCoreTests) ... ok
+test_fit_projection_and_outer_rows_use_each_basis (test_hyperboloidal_binary_core.ComponentwiseCoreTests) ... ok
+test_focus_rows_and_preconditioner_are_vector_only (test_hyperboloidal_binary_core.ComponentwiseCoreTests) ... ok
+test_incompatible_grids_and_state_shapes_rejected (test_hyperboloidal_binary_core.ComponentwiseCoreTests) ... ok
+test_isotropic_scalar_and_vector_corner_cusp_independent_jets (test_hyperboloidal_binary_core.ComponentwiseCoreTests) ... FAIL
+test_cartesian_reference_laplacian_and_mixed_vector_terms (test_hyperboloidal_axis_cusp.AxisCuspTests) ... ok
+test_focus_lift_satisfies_raw_numerator_conditions (test_hyperboloidal_axis_cusp.AxisCuspTests) ... ok
+test_radial_midpoint_full_vector_operator_and_refinement (test_hyperboloidal_axis_cusp.AxisCuspTests) ... ok
+
+======================================================================
+FAIL: test_isotropic_scalar_and_vector_corner_cusp_independent_jets (test_hyperboloidal_binary_core.ComponentwiseCoreTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/tests/test_hyperboloidal_binary_core.py", line 107, in test_isotropic_scalar_and_vector_corner_cusp_independent_jets
+    np.testing.assert_allclose(jets['values'][:,0],value,rtol=0,atol=2e-11)
+  File "/Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/lib/python3.9/site-packages/numpy/testing/_private/utils.py", line 1684, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/lib/python3.9/site-packages/numpy/testing/_private/utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=0, atol=2e-11
+
+Mismatched elements: 112 / 112 (100%)
+Max absolute difference among violations: 3.67533559e-10
+Max relative difference among violations: 3.81619077e-10
+ ACTUAL: array([0.625309, 0.625309, 0.625309, 0.625309, 0.625309, 0.625309,
+       0.625309, 0.625309, 0.625309, 0.625309, 0.625309, 0.625309,
+       0.625309, 0.625309, 0.625309, 0.625309, 0.666184, 0.666184,...
+ DESIRED: array([0.625309, 0.625309, 0.625309, 0.625309, 0.625309, 0.625309,
+       0.625309, 0.625309, 0.625309, 0.625309, 0.625309, 0.625309,
+       0.625309, 0.625309, 0.625309, 0.625309, 0.666184, 0.666184,...
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.798s
+
+FAILED (failures=1)

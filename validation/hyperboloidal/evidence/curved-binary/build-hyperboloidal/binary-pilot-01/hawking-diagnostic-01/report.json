@@ -1,0 +1,256 @@
+{
+  "status": "geometric-diagnostic-only-data-physically-unqualified",
+  "archive": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-pilot-01/solution.npz",
+  "archive_sha256": "730b0c5670ba2ecc1a8d7bee037a2d074daa8aed1d64067a7718ff4e2f28a738",
+  "configuration": {
+    "binary": {
+      "total_mass": 0.3333333333333333,
+      "separation_over_mass": 12.0,
+      "chi": 0.7
+    },
+    "core": {
+      "radial_points": 12,
+      "polar_points": 16,
+      "mmax": 3,
+      "azimuth_points": 13,
+      "transverse_radius": 0.5
+    },
+    "shell": {
+      "radial_points": 20,
+      "lmax": 3,
+      "radial_bounds": [
+        0.4,
+        0.45,
+        0.6,
+        0.6402906611935943,
+        0.7302179958951958,
+        0.83,
+        0.9,
+        0.94,
+        0.97,
+        1.0
+      ]
+    },
+    "free_data": {
+      "outer_window": [
+        0.45,
+        0.6
+      ],
+      "companion_window": [
+        0.015,
+        0.04
+      ]
+    }
+  },
+  "spheres": [
+    {
+      "radius": 0.94,
+      "quadratures": [
+        {
+          "radius": 0.94,
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ntheta": 12,
+          "nphi": 25,
+          "area": 3309.9750061050454,
+          "area_radius": 16.229585387991964,
+          "expansion_product_integral": -41.853190094228495,
+          "hawking_mass": 1.3580693006681865,
+          "theta_out_min": 3.8823611354193917,
+          "theta_out_max": 3.9007784221095623,
+          "theta_in_min": -0.003399879600374689,
+          "theta_in_max": -0.0031118746868594727
+        },
+        {
+          "radius": 0.94,
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ntheta": 24,
+          "nphi": 49,
+          "area": 3309.9750061050436,
+          "area_radius": 16.229585387991957,
+          "expansion_product_integral": -41.85319009422851,
+          "hawking_mass": 1.358069300668184,
+          "theta_out_min": 3.8822547434997574,
+          "theta_out_max": 3.9008074020077315,
+          "theta_in_min": -0.0034025559536452477,
+          "theta_in_max": -0.0031046061755757304
+        },
+        {
+          "radius": 0.94,
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ntheta": 36,
+          "nphi": 73,
+          "area": 3309.975006105045,
+          "area_radius": 16.22958538799196,
+          "expansion_product_integral": -41.85319009422665,
+          "hawking_mass": 1.3580693006684845,
+          "theta_out_min": 3.882234077372469,
+          "theta_out_max": 3.9008304728093997,
+          "theta_in_min": -0.0034030481476317043,
+          "theta_in_max": -0.003103496101024783
+        }
+      ],
+      "finest_quadrature_change": 3.0042635046356736e-13
+    },
+    {
+      "radius": 0.97,
+      "quadratures": [
+        {
+          "radius": 0.97,
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ntheta": 12,
+          "nphi": 25,
+          "area": 13552.828171009854,
+          "area_radius": 32.840520674094904,
+          "expansion_product_integral": -46.10775026986501,
+          "hawking_mass": 1.3582092838651008,
+          "theta_out_min": 3.9927086304863377,
+          "theta_out_max": 3.994987510649967,
+          "theta_in_min": -0.0008756424360818471,
+          "theta_in_max": -0.0008313977305689502
+        },
+        {
+          "radius": 0.97,
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ntheta": 24,
+          "nphi": 49,
+          "area": 13552.828171009867,
+          "area_radius": 32.84052067409492,
+          "expansion_product_integral": -46.107750269863786,
+          "hawking_mass": 1.3582092838655004,
+          "theta_out_min": 3.9926953597378843,
+          "theta_out_max": 3.994991339928352,
+          "theta_in_min": -0.0008761040975449053,
+          "theta_in_max": -0.0008309193914133317
+        },
+        {
+          "radius": 0.97,
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ntheta": 36,
+          "nphi": 73,
+          "area": 13552.82817100987,
+          "area_radius": 32.840520674094925,
+          "expansion_product_integral": -46.107750269863715,
+          "hawking_mass": 1.3582092838655226,
+          "theta_out_min": 3.9926927820974516,
+          "theta_out_max": 3.994993999223987,
+          "theta_in_min": -0.0008762316316435204,
+          "theta_in_max": -0.0008307207268638539
+        }
+      ],
+      "finest_quadrature_change": 2.220446049250313e-14
+    },
+    {
+      "radius": 0.99,
+      "quadratures": [
+        {
+          "radius": 0.99,
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ntheta": 12,
+          "nphi": 25,
+          "area": 124407.95912680757,
+          "area_radius": 99.49909963161953,
+          "expansion_product_integral": -48.89316888571739,
+          "hawking_mass": 1.358227934188674,
+          "theta_out_min": 3.9998052566280755,
+          "theta_out_max": 3.999887586925656,
+          "theta_in_min": -9.925826984025221e-05,
+          "theta_in_max": -9.741970923293763e-05
+        },
+        {
+          "radius": 0.99,
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ntheta": 24,
+          "nphi": 49,
+          "area": 124407.9591268076,
+          "area_radius": 99.49909963161954,
+          "expansion_product_integral": -48.89316888572481,
+          "hawking_mass": 1.3582279341813281,
+          "theta_out_min": 3.9998047753914507,
+          "theta_out_max": 3.999887729892073,
+          "theta_in_min": -9.927823475153197e-05,
+          "theta_in_max": -9.739718688805965e-05
+        },
+        {
+          "radius": 0.99,
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ntheta": 36,
+          "nphi": 73,
+          "area": 124407.95912680798,
+          "area_radius": 99.4990996316197,
+          "expansion_product_integral": -48.89316888568541,
+          "hawking_mass": 1.358227934220325,
+          "theta_out_min": 3.99980468192253,
+          "theta_out_max": 3.999887822759959,
+          "theta_in_min": -9.928553759785963e-05,
+          "theta_in_max": -9.739442792611186e-05
+        }
+      ],
+      "finest_quadrature_change": 3.899680578456355e-11
+    }
+  ],
+  "scri_limit": [
+    {
+      "ntheta": 12,
+      "nphi": 25,
+      "mean_8w": 63.84520376712601,
+      "mean_half_radial_Ahat": -62.48697513356945,
+      "hawking_mass_limit": 1.358228633556557
+    },
+    {
+      "ntheta": 24,
+      "nphi": 49,
+      "mean_8w": 63.84520376712601,
+      "mean_half_radial_Ahat": -62.48697513356933,
+      "hawking_mass_limit": 1.3582286335566778
+    },
+    {
+      "ntheta": 36,
+      "nphi": 73,
+      "mean_8w": 63.84520376712598,
+      "mean_half_radial_Ahat": -62.486975133569246,
+      "hawking_mass_limit": 1.3582286335567346
+    }
+  ],
+  "interpretation": "No spherical symmetry is assumed. Surface area, normals, mean curvature, and extrinsic-curvature expansions use the physical tensors and analytic first jets. For spherical CMC data q=2C/r^3, the relation is M=8w+C, not M=8w unless C=0. These masses do not certify a constraint-satisfying or calibrated binary.",
+  "source_sha256": {
+    "validation/hyperboloidal/diagnose_hawking_mass.py": "18a476b70af4b51d0df7d28ac9c7a9dc78b505bb3248b0bd0b49756f2c43f7dd",
+    "python/hyperboloidal_hawking.py": "6afaa2ac8d5a4711084020ceca4c47574942f09c2403aab35d299df235525519",
+    "python/hyperboloidal_binary_sampler.py": "14b92781f3d23175204de1a60cc8062437460e23c933f2b7113f6888fe025728"
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "archive": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-scalar-window-01",
+  "archive_sha256": "eb717d625bf06499874649aa1c365a015a2e1aca3f9c6a9f119cb795f4d0b189",
+  "configuration": {
+    "binary": {
+      "total_mass": 0.3333333333333333,
+      "separation_over_mass": 12.0,
+      "chi": 0.7
+    },
+    "core": {
+      "radial_points": 40,
+      "polar_points": 52,
+      "mmax": 4,
+      "azimuth_points": 25,
+      "transverse_radius": 0.5,
+      "radial_stretch": 0.2,
+      "polar_stretch": 2.0,
+      "focus_order": 1
+    },
+    "shell": {
+      "radial_points": 36,
+      "lmax": 8,
+      "radial_bounds": [
+        0.4,
+        0.45,
+        0.6,
+        0.6402906611935943,
+        0.7302179958951958,
+        0.83,
+        0.9,
+        0.94,
+        0.97,
+        1.0
+      ]
+    },
+    "free_data": {
+      "outer_window": [
+        0.45,
+        0.6
+      ],
+      "companion_window": [
+        0.015,
+        0.04
+      ],
+      "background_vector": "core-zero",
+      "scalar_seed": "sum",
+      "scalar_outer_window": [
+        0.6,
+        0.6402906611935943
+      ]
+    }
+  },
+  "native_bridge": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/hispid-bridge/libhispid-hyperboloidal-e8444da72e5d0afd.so",
+  "status": "diagnostic-only-frozen-state-representation-transfer-no-solve",
+  "prescription": "Raw Wlog at the identical log_scale, summed over punctures, multiplied only by global F(.45,.60). h/M/K/Omega unchanged. Delta=oldWlog-newWlog transferred into both patches.",
+  "core_nodal_total_W_change_linf": 1.2889689315898067e-13,
+  "shell_nodal_total_W_change_linf": 0.05463895444450362,
+  "fields": [
+    "Wx",
+    "Wy",
+    "Wz"
+  ],
+  "bands": {
+    "radial_last4": {
+      "before": [
+        3.0426755484325048,
+        3.769412712671794,
+        3.976059607841069
+      ],
+      "after": [
+        3.1576555399346686,
+        3.393576606925586,
+        3.6408001939792127
+      ],
+      "ratio": [
+        1.0377891068804224,
+        0.9002931930263981,
+        0.9156804859764424
+      ]
+    },
+    "radial_last20pct": {
+      "before": [
+        7.735019840778886,
+        6.004939331403022,
+        6.482274681424695
+      ],
+      "after": [
+        7.488075502380727,
+        6.051837463214445,
+        6.501425387219671
+      ],
+      "ratio": [
+        0.9680745048517816,
+        1.0078099259997797,
+        1.0029543187748358
+      ]
+    },
+    "polar_last4": {
+      "before": [
+        3.1280451943618526,
+        3.4662460549742837,
+        3.9637687125390713
+      ],
+      "after": [
+        2.7375804165562325,
+        2.878881095583119,
+        3.420455546050877
+      ],
+      "ratio": [
+        0.8751729103820451,
+        0.8305472404221683,
+        0.862930154130975
+      ]
+    },
+    "polar_last20pct": {
+      "before": [
+        8.082190602353574,
+        7.2918614071695185,
+        7.787372638848047
+      ],
+      "after": [
+        8.302823950955762,
+        5.414373841610864,
+        6.1113002520665125
+      ],
+      "ratio": [
+        1.0272987064346069,
+        0.7425228675201276,
+        0.7847704913438599
+      ]
+    }
+  },
+  "fixed_selectors": {
+    "old": {
+      "H_linf": 0.21864523203135053,
+      "M_norm_linf": 0.3871821160143749
+    },
+    "new": {
+      "H_linf": 0.22051222055035902,
+      "M_norm_linf": 0.14105121445548208
+    },
+    "old_vs_saved_ADM_finest_Mnorm_linf": 3.285596478219688e-08
+  },
+  "overlap": {
+    "old": {
+      "W_linf": 0.000527044339175109,
+      "normal_dW_linf": 0.017548638273959704,
+      "Ahat_linf": 0.026328668416672363
+    },
+    "new": {
+      "W_linf": 0.023220795219745904,
+      "normal_dW_linf": 0.8914843556673677,
+      "Ahat_linf": 0.9052823983968752
+    }
+  },
+  "dense_selectors": {
+    "old": {
+      "H_linf": 0.35251149713277113,
+      "M_norm_linf": 0.37605086245643254
+    },
+    "new": {
+      "H_linf": 0.35250940956732246,
+      "M_norm_linf": 0.12346497205218826
+    }
+  },
+  "momentum_by_puncture_radius": [
+    {
+      "bounds": [
+        0,
+        0.001
+      ],
+      "npoints": 80,
+      "old": 7.204037822616653e-07,
+      "new": 1.0390584142475473e-06
+    },
+    {
+      "bounds": [
+        0.001,
+        0.005
+      ],
+      "npoints": 108,
+      "old": 0.027684373177845167,
+      "new": 0.008075008740873368
+    },
+    {
+      "bounds": [
+        0.005,
+        0.012
+      ],
+      "npoints": 144,
+      "old": 0.37605086245643254,
+      "new": 0.12346497205218826
+    },
+    {
+      "bounds": [
+        0.012,
+        0.015
+      ],
+      "npoints": 16,
+      "old": 0.2365256061315341,
+      "new": 0.06453130490637918
+    },
+    {
+      "bounds": [
+        0.015,
+        0.04
+      ],
+      "npoints": 142,
+      "old": 0.2086929188786242,
+      "new": 0.05727348696953189
+    },
+    {
+      "bounds": [
+        0.04,
+        2
+      ],
+      "npoints": 695,
+      "old": 0.051106930740509135,
+      "new": 0.022197415781792133
+    }
+  ],
+  "independent_ADM_steps": [
+    {
+      "base_step": 0.0002,
+      "H_linf": 0.22051232838590276,
+      "M_norm_linf": 0.1410498499745183,
+      "H_minus_selector_linf": 0.0001685577956910138,
+      "M_component_minus_selector_linf": 0.0009832517113541467
+    },
+    {
+      "base_step": 0.0001,
+      "H_linf": 0.22051222881523527,
+      "M_norm_linf": 0.14105112802124983,
+      "H_minus_selector_linf": 1.0531546121504293e-05,
+      "M_component_minus_selector_linf": 6.15517087391021e-05,
+      "previous_H_difference_linf": 0.0001580262495695095,
+      "previous_M_difference_linf": 0.0009217000026150446
+    },
+    {
+      "base_step": 5e-05,
+      "H_linf": 0.22051221592391643,
+      "M_norm_linf": 0.14105120903476392,
+      "H_minus_selector_linf": 6.591353981382053e-07,
+      "M_component_minus_selector_linf": 3.848433242290006e-06,
+      "previous_H_difference_linf": 9.872410723366087e-06,
+      "previous_M_difference_linf": 5.770327549681209e-05
+    },
+    {
+      "base_step": 2.5e-05,
+      "H_linf": 0.22051220216926312,
+      "M_norm_linf": 0.14105121411220978,
+      "H_minus_selector_linf": 3.7277236128376457e-07,
+      "M_component_minus_selector_linf": 2.40577604379566e-07,
+      "previous_H_difference_linf": 6.247815370619136e-07,
+      "previous_M_difference_linf": 3.60785563791044e-06
+    }
+  ],
+  "seconds": 11.779401625,
+  "interpretation": "Independent ADM checks apply only to these probes/steps; selectors elsewhere are not independent validation. A finite split transfer changes physical fields by interpolation error and does not solve the constraints."
+}

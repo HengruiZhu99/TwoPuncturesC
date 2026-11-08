@@ -1,0 +1,183 @@
+{
+  "status": "geometric-diagnostic-only-data-physically-unqualified",
+  "input_total_seed_mass": 0.3333333333333333,
+  "refined_hawking_to_input_mass_ratio": 0.9586362671615256,
+  "refined_relative_difference_from_input_mass": -0.04136373283847439,
+  "refined_sphere_minus_scri_limit": [
+    {
+      "radius": 0.94,
+      "difference": -1.0313545523277234e-05
+    },
+    {
+      "radius": 0.97,
+      "difference": -1.2254071883321949e-06
+    },
+    {
+      "radius": 0.99,
+      "difference": -4.393335439889512e-08
+    }
+  ],
+  "maximum_last_angular_change": 2.0832224834066437e-12,
+  "scri_angular_spread": 1.532107773982716e-14,
+  "historic_records": [
+    {
+      "stage": "binary-pilot-01",
+      "report_sha256": "c6111caa0056c80c615b526c8bc0b45473266e63fdc41503c19f401e595c282f",
+      "archive_sha256": "730b0c5670ba2ecc1a8d7bee037a2d074daa8aed1d64067a7718ff4e2f28a738",
+      "configuration": {
+        "binary": {
+          "total_mass": 0.3333333333333333,
+          "separation_over_mass": 12.0,
+          "chi": 0.7
+        },
+        "core": {
+          "radial_points": 12,
+          "polar_points": 16,
+          "mmax": 3,
+          "azimuth_points": 13,
+          "transverse_radius": 0.5
+        },
+        "shell": {
+          "radial_points": 20,
+          "lmax": 3,
+          "radial_bounds": [
+            0.4,
+            0.45,
+            0.6,
+            0.6402906611935943,
+            0.7302179958951958,
+            0.83,
+            0.9,
+            0.94,
+            0.97,
+            1.0
+          ]
+        },
+        "free_data": {
+          "outer_window": [
+            0.45,
+            0.6
+          ],
+          "companion_window": [
+            0.015,
+            0.04
+          ]
+        }
+      },
+      "ntheta": 36,
+      "nphi": 73,
+      "mean_8w": 63.84520376712598,
+      "mean_half_radial_Ahat": -62.486975133569246,
+      "hawking_mass_limit": 1.3582286335567346
+    },
+    {
+      "stage": "binary-core-zero-pilot",
+      "report_sha256": "85a1193c79d6a77f6f67db8d704fce39a48d656d9f2e1eb326c36220918ac575",
+      "archive_sha256": "b6251ead4c3dfac7a2d53f129a2a9e8c702bb524438d60895aefe7463b021f5b",
+      "configuration": {
+        "binary": {
+          "total_mass": 0.3333333333333333,
+          "separation_over_mass": 12.0,
+          "chi": 0.7
+        },
+        "core": {
+          "radial_points": 12,
+          "polar_points": 16,
+          "mmax": 3,
+          "azimuth_points": 13,
+          "transverse_radius": 0.5,
+          "radial_stretch": 1.0,
+          "polar_stretch": 0.0
+        },
+        "shell": {
+          "radial_points": 20,
+          "lmax": 3,
+          "radial_bounds": [
+            0.4,
+            0.45,
+            0.6,
+            0.6402906611935943,
+            0.7302179958951958,
+            0.83,
+            0.9,
+            0.94,
+            0.97,
+            1.0
+          ]
+        },
+        "free_data": {
+          "outer_window": [
+            0.45,
+            0.6
+          ],
+          "companion_window": [
+            0.015,
+            0.04
+          ],
+          "background_vector": "core-zero"
+        }
+      },
+      "ntheta": 36,
+      "nphi": 73,
+      "mean_8w": 61.16621952260127,
+      "mean_half_radial_Ahat": -59.8560338698187,
+      "hawking_mass_limit": 1.3101856527825646
+    },
+    {
+      "stage": "binary-refinement-01",
+      "report_sha256": "2400a04c979d8328e9759ab80e02ff3985f8e4c1a643d4f460a77c65fa5de9e1",
+      "archive_sha256": "5c752b8fc78b56dd8fba04149cb9e01fd6695117fce02f091cee17ef27f5963b",
+      "configuration": {
+        "binary": {
+          "total_mass": 0.3333333333333333,
+          "separation_over_mass": 12.0,
+          "chi": 0.7
+        },
+        "core": {
+          "radial_points": 40,
+          "polar_points": 52,
+          "mmax": 4,
+          "azimuth_points": 25,
+          "transverse_radius": 0.5,
+          "radial_stretch": 0.2,
+          "polar_stretch": 2.0,
+          "focus_order": 1
+        },
+        "shell": {
+          "radial_points": 36,
+          "lmax": 8,
+          "radial_bounds": [
+            0.4,
+            0.45,
+            0.6,
+            0.6402906611935943,
+            0.7302179958951958,
+            0.83,
+            0.9,
+            0.94,
+            0.97,
+            1.0
+          ]
+        },
+        "free_data": {
+          "outer_window": [
+            0.45,
+            0.6
+          ],
+          "companion_window": [
+            0.015,
+            0.04
+          ],
+          "background_vector": "core-zero",
+          "scalar_seed": "sum"
+        }
+      },
+      "ntheta": 36,
+      "nphi": 73,
+      "mean_8w": -0.4157684244664126,
+      "mean_half_radial_Ahat": 0.7353138468535878,
+      "hawking_mass_limit": 0.3195454223871752
+    }
+  ],
+  "interpretation": "The refined coordinate-sphere CMC-limit mass is near the total input seed mass, and the large scalar/curvature cancellation seen in the old coarse pilots is absent. Angular quadrature accuracy does not establish elliptic resolution convergence or physical constraint satisfaction. Historical pilots also differ in representation and, for the first pilot, vector boundary choice; this is not an isolated one-parameter mass-convergence test. No horizon mass, calibrated binding energy, eccentricity, or free-TT diagnosis is asserted."
+}

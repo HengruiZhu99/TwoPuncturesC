@@ -1,0 +1,78 @@
+{
+  "compatibility": {
+    "native": {
+      "clock": 9.127841543631657e-14,
+      "normal_defect": 6.041830624351692e-16,
+      "null": 8.881784197001248e-16,
+      "differential_D": 0,
+      "pole": 1.3322676295501882e-15,
+      "trace": 4.440892098500626e-16
+    },
+    "solved": {
+      "clock": 8.956711466647421e-11,
+      "normal_defect": 6.437231579358377e-16,
+      "null": 8.881784197001248e-16,
+      "differential_D": 0,
+      "pole": 7.07305991554108e-10,
+      "trace": 3.53652995777054e-10
+    },
+    "rhs_calls": 2,
+    "evolutions": 0
+  },
+  "gauge_checks": {
+    "all_volume_shift_bytes_identical": true,
+    "outer_lapse_bytes_identical": true,
+    "outer_lapse_difference_linf": 0.0,
+    "surface_lapse_shift_bytes_identical": true,
+    "D_minus_Lambda_initial_linf": 0.0,
+    "surface_materialization_max_change": 2.220446049250313e-16,
+    "surface_materialization_shift_max_change": 2.1374840744931666e-16,
+    "shift_normal_derivative_correction_linf": 8.918517974936283e-11,
+    "native_shift_normal_derivative_correction_linf": 6.994578106770459e-14,
+    "minimum_exported_chi": 0.013086016810969077,
+    "minimum_exported_alpha": 0.14503264674198646
+  },
+  "interfaces": {
+    "shell_internal_radial_interfaces_two_rows": {
+      "points": 38016,
+      "finite": true,
+      "rhs_candidate_linf": 24.07208643000318,
+      "rhs_difference_linf": 24.07208643000318,
+      "rhs_difference_rms": 0.22220584958345907,
+      "worst_difference_field": "D_y"
+    },
+    "shell_angular_interfaces_two_rows": {
+      "points": 69120,
+      "finite": true,
+      "rhs_candidate_linf": 1.6411670623782808,
+      "rhs_difference_linf": 5.427008714218973,
+      "rhs_difference_rms": 0.19910822105180215,
+      "worst_difference_field": "B_x"
+    },
+    "cartesian_block_boundaries_two_rows": {
+      "points": 41344,
+      "finite": true,
+      "rhs_candidate_linf": 1373.3168066586506,
+      "rhs_difference_linf": 1373.2842238539158,
+      "rhs_difference_rms": 10.438393009640933,
+      "worst_difference_field": "A_yz"
+    },
+    "core_shell_overlap_spherical_band": {
+      "points": 14488,
+      "finite": true,
+      "rhs_candidate_linf": 1.696224035794309,
+      "rhs_difference_linf": 7.060746694201628,
+      "rhs_difference_rms": 0.905550160558859,
+      "worst_difference_field": "B_x"
+    },
+    "outermost_six_radial_donors": {
+      "points": 5184,
+      "finite": true,
+      "rhs_candidate_linf": 0.552340815343454,
+      "rhs_difference_linf": 0.5523408270955144,
+      "rhs_difference_rms": 0.04014145022863838,
+      "worst_difference_field": "Lambda_x"
+    }
+  },
+  "bridge_sha": "59d8be4b429250bcbb32c455a2a84fc86123bd50d2085793637e73ed63f37a62"
+}

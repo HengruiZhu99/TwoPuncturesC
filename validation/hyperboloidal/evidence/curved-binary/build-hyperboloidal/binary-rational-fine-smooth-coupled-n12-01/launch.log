@@ -1,0 +1,28 @@
+Constructing complete N12 SMR mesh
+READY 229392 864
+native RHS complete clock=9.12784e-14 normal=6.04183e-16
+solved RHS complete clock=8.96826e-11 normal=7.03833e-16
+{
+  "status": "completed",
+  "seconds": 75.14729683300001,
+  "metrics": {
+    "native": {
+      "clock": 9.127841543631657e-14,
+      "normal_defect": 6.041830624351692e-16,
+      "null": 8.881784197001248e-16,
+      "differential_D": 0,
+      "pole": 1.3322676295501882e-15,
+      "trace": 4.440892098500626e-16
+    },
+    "solved": {
+      "clock": 8.968262823609589e-11,
+      "normal_defect": 7.038330086673446e-16,
+      "null": 8.881784197001248e-16,
+      "differential_D": 0,
+      "pole": 7.082203712371893e-10,
+      "trace": 3.5411018561859464e-10
+    },
+    "rhs_calls": 2,
+    "evolutions": 0
+  }
+}

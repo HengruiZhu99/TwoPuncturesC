@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/run_binary.py", line 99, in <module>
+    report = run(json.loads(args.configuration.read_text()), args.output, args.library,
+  File "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/run_binary.py", line 43, in run
+    problem = build_binary_problem(configuration)
+  File "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_binary_solver.py", line 35, in build_binary_problem
+    return BinaryHyperboloidalCTT(core, exterior, free)
+  File "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_binary_solver.py", line 84, in __init__
+    self.sf = free_data.sample(exterior.xyz.reshape(-1, 3))
+  File "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_hispid.py", line 278, in sample
+    free = self.reference.free_data(r)
+  File "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_reference.py", line 220, in free_data
+    r = self._radii(r)
+  File "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_reference.py", line 144, in _radii
+    raise ValueError('r must lie in the closed compact ball [0,1]')
+ValueError: r must lie in the closed compact ball [0,1]

@@ -1,0 +1,38 @@
+{
+  "binary": {
+    "total_mass": 0.3333333333333333,
+    "separation_over_mass": 12.0,
+    "chi": 0.7
+  },
+  "core": {
+    "radial_points": 40,
+    "polar_points": 52,
+    "mmax": 4,
+    "azimuth_points": 25,
+    "transverse_radius": 0.5,
+    "radial_stretch": 0.2,
+    "polar_stretch": 2.0,
+    "focus_order": 1
+  },
+  "shell": {
+    "radial_points": 36,
+    "lmax": 8
+  },
+  "free_data": {
+    "outer_window": [
+      0.45,
+      0.6
+    ],
+    "companion_window": [
+      0.015,
+      0.04
+    ],
+    "background_vector": "core-zero",
+    "scalar_seed": "sum",
+    "scalar_outer_window": [
+      0.6,
+      0.6402906611935943
+    ]
+  },
+  "core_log_profile": "global"
+}

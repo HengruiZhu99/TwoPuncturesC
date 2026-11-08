@@ -1,0 +1,322 @@
+{
+  "qualification": "Unqualified initial-data truncation diagnostics only. Two resolutions do not establish asymptotic convergence; the optional third curve is a scalar-split change at fixed finer resolution, not a three-level convergence series. No L2, spherical maximum, horizon excision or evolution claim.",
+  "script_sha256": "a98049c7c34638c826063a09493b5f9ea0c8ffe66cfd0c9b8c5d789364a9ba6b",
+  "mass": 0.3333333333333333,
+  "compact_scale_k": 0.10116863541976967,
+  "normalization_source_sha256": {
+    "hyperboloidal_reference.py": "cef7a22b9d55ff5ca3f02e0705a415197d7383d9d066046b13e85e2b5c1ca753",
+    "hyperboloidal_hispid.py": "a89e2c45b544f1609dee938a1f1f7abf851ff3ad412246a31c142149330c33da",
+    "hyperboloidal_binary_sampler.py": "14b92781f3d23175204de1a60cc8062437460e23c933f2b7113f6888fe025728",
+    "hyperboloidal_curved_verify.py": "a82890bc2f985c0a35bdb625b8c662c957b0306e40a40ffc285c70b396a437d4"
+  },
+  "coordinate_normalization": "core affine map x=k X; rho/(k M)=|X-X_p|/M",
+  "constraint_normalization": "Physical H=R+K^2-KijK^ij; physical momentum norm=sqrt(gamma^ij M_i M_j), M_i=D_j K^j_i-D_i K. Both have inverse-length-squared dimension; multiply by total seed mass M squared. No extra k squared.",
+  "observer_base_step": 2.5e-05,
+  "observer_actual_step_range": [
+    5e-06,
+    2.5e-05
+  ],
+  "points_identical": true,
+  "free_data_identical_for_refinement_pair": true,
+  "includes_distinct_scalar_split_change": true,
+  "samples_per_radius": [
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+  ],
+  "directions_per_hole": 3,
+  "holes": 2,
+  "compact_radii": [
+    0.002,
+    0.004,
+    0.006,
+    0.0083,
+    0.01,
+    0.0125,
+    0.017,
+    0.025,
+    0.035,
+    0.041,
+    0.06
+  ],
+  "rho_over_kM": [
+    0.05930691834583668,
+    0.11861383669167336,
+    0.17792075503751004,
+    0.24612371113522222,
+    0.2965345917291834,
+    0.37066823966147927,
+    0.5041088059396118,
+    0.7413364793229585,
+    1.037871071052142,
+    1.2157918260896519,
+    1.7792075503751001
+  ],
+  "curves": [
+    {
+      "stage": "binary-focus-cap-one-sum-01",
+      "configuration": {
+        "binary": {
+          "total_mass": 0.3333333333333333,
+          "separation_over_mass": 12.0,
+          "chi": 0.7
+        },
+        "core": {
+          "radial_points": 28,
+          "polar_points": 36,
+          "mmax": 4,
+          "azimuth_points": 17,
+          "transverse_radius": 0.5,
+          "radial_stretch": 0.2,
+          "polar_stretch": 2.0,
+          "focus_order": 1
+        },
+        "shell": {
+          "radial_points": 30,
+          "lmax": 4,
+          "radial_bounds": [
+            0.4,
+            0.45,
+            0.6,
+            0.6402906611935943,
+            0.7302179958951958,
+            0.83,
+            0.9,
+            0.94,
+            0.97,
+            1.0
+          ]
+        },
+        "free_data": {
+          "outer_window": [
+            0.45,
+            0.6
+          ],
+          "companion_window": [
+            0.015,
+            0.04
+          ],
+          "background_vector": "core-zero",
+          "scalar_seed": "sum"
+        }
+      },
+      "hashes": {
+        "solution_sha256": "f779eb40e20673d73139889ba14043e1a35af6e83d0d4005be71a88257b7847a",
+        "solve_report_sha256": "e873306a19b9ba96cc43abdc07598655e91393e7da628ef24190b772630c7152",
+        "validation_report_sha256": "7d1af29dd057ada8ef52d7ac62b09ee628ff14721fb878f120b4f2cdd213c24b",
+        "profiles_sha256": "8b4d4d3f4a91d3a51efcf9cf2027d5b379a670c23d109e0005d71ff62033ab8b"
+      },
+      "comparison_role": "matched refinement pair",
+      "M2_H_max": [
+        0.004009447815308382,
+        0.017131032206865824,
+        0.04020403130100389,
+        0.055159675083109296,
+        0.06558331263930797,
+        0.09084977915317892,
+        0.08908013010123626,
+        0.10797676086673712,
+        0.1237228948388841,
+        0.07132997244041737,
+        0.09514059223878914
+      ],
+      "M2_Mnorm_max": [
+        8.153497155705849e-05,
+        0.001195314775152716,
+        0.014481814415868481,
+        0.06261078484339226,
+        0.047394565660919354,
+        0.06842401778959502,
+        0.030310814548301982,
+        0.02747103419923729,
+        0.02401662241918096,
+        0.005156065489440682,
+        0.010355987673428354
+      ]
+    },
+    {
+      "stage": "binary-refinement-01",
+      "configuration": {
+        "binary": {
+          "total_mass": 0.3333333333333333,
+          "separation_over_mass": 12.0,
+          "chi": 0.7
+        },
+        "core": {
+          "radial_points": 40,
+          "polar_points": 52,
+          "mmax": 4,
+          "azimuth_points": 25,
+          "transverse_radius": 0.5,
+          "radial_stretch": 0.2,
+          "polar_stretch": 2.0,
+          "focus_order": 1
+        },
+        "shell": {
+          "radial_points": 36,
+          "lmax": 8,
+          "radial_bounds": [
+            0.4,
+            0.45,
+            0.6,
+            0.6402906611935943,
+            0.7302179958951958,
+            0.83,
+            0.9,
+            0.94,
+            0.97,
+            1.0
+          ]
+        },
+        "free_data": {
+          "outer_window": [
+            0.45,
+            0.6
+          ],
+          "companion_window": [
+            0.015,
+            0.04
+          ],
+          "background_vector": "core-zero",
+          "scalar_seed": "sum"
+        }
+      },
+      "hashes": {
+        "solution_sha256": "5c752b8fc78b56dd8fba04149cb9e01fd6695117fce02f091cee17ef27f5963b",
+        "solve_report_sha256": "59188382036b64982493d3ec745f2d7fce3992383ed61ad34d9afc0574ff926d",
+        "validation_report_sha256": "cb671a5d3ebca389abd3eb1464fcfe63473e41dee606a2bb5477303a5c2e333b",
+        "profiles_sha256": "9f67d98ec86f0194f8d7dd47f696370bb7d37497953e024e8fb866b7c38facbf"
+      },
+      "comparison_role": "matched refinement pair",
+      "M2_H_max": [
+        0.0012116423180629837,
+        0.006726077202599582,
+        0.013165660426910314,
+        0.026428138368760516,
+        0.025686654650467388,
+        0.03462565775944901,
+        0.04615164222135353,
+        0.02079001788776633,
+        0.06347904281534775,
+        0.058408071289696974,
+        0.042533476768883194
+      ],
+      "M2_Mnorm_max": [
+        3.489759333224173e-05,
+        0.00043920545561917934,
+        0.007026278204409542,
+        0.04310501979585763,
+        0.023868842392721534,
+        0.02838581157686776,
+        0.02453941948963373,
+        0.0032705299785427246,
+        0.012659588543762796,
+        0.004100156047420239,
+        0.0007307928464120824
+      ]
+    },
+    {
+      "stage": "binary-scalar-window-01",
+      "configuration": {
+        "binary": {
+          "total_mass": 0.3333333333333333,
+          "separation_over_mass": 12.0,
+          "chi": 0.7
+        },
+        "core": {
+          "radial_points": 40,
+          "polar_points": 52,
+          "mmax": 4,
+          "azimuth_points": 25,
+          "transverse_radius": 0.5,
+          "radial_stretch": 0.2,
+          "polar_stretch": 2.0,
+          "focus_order": 1
+        },
+        "shell": {
+          "radial_points": 36,
+          "lmax": 8,
+          "radial_bounds": [
+            0.4,
+            0.45,
+            0.6,
+            0.6402906611935943,
+            0.7302179958951958,
+            0.83,
+            0.9,
+            0.94,
+            0.97,
+            1.0
+          ]
+        },
+        "free_data": {
+          "outer_window": [
+            0.45,
+            0.6
+          ],
+          "companion_window": [
+            0.015,
+            0.04
+          ],
+          "background_vector": "core-zero",
+          "scalar_seed": "sum",
+          "scalar_outer_window": [
+            0.6,
+            0.6402906611935943
+          ]
+        }
+      },
+      "hashes": {
+        "solution_sha256": "eb717d625bf06499874649aa1c365a015a2e1aca3f9c6a9f119cb795f4d0b189",
+        "solve_report_sha256": "14ef1f099da96fcc0986a0ca00ecca9fad0309632f3af97b176a131d8c5fe47f",
+        "validation_report_sha256": "edbab07196bf0bb397b49982b8e7f501efc0ee98eee7a498c0d03de23c05b7a0",
+        "profiles_sha256": "99b2c58ff3433c8841a086247e70ad707dd19fa6792baca7d6a61734333d44c1"
+      },
+      "comparison_role": "same-fine-grid scalar split change",
+      "M2_H_max": [
+        0.00011207262850131281,
+        0.00048657726409709025,
+        0.0018360264758980646,
+        0.002178997441991607,
+        0.003947854373649208,
+        0.0033454582720687056,
+        0.008219157174208291,
+        0.004441580884408133,
+        0.02429391262780609,
+        0.0203837151812041,
+        0.001299037035226368
+      ],
+      "M2_Mnorm_max": [
+        3.4875737141817124e-05,
+        0.0004387347307893946,
+        0.007016238187984107,
+        0.043020234085805964,
+        0.023815000995473935,
+        0.028328620132218194,
+        0.024458426341165858,
+        0.0032610456854299534,
+        0.01259680312658862,
+        0.004078623794191534,
+        0.0007285392769965551
+      ]
+    }
+  ],
+  "figures": {
+    ".png": {
+      "file": "binary-refinement-constraints.png",
+      "sha256": "4d3927cb6af0162e4b69f00fc9df2e5de401401d7efdcf84553060d5886002c0"
+    },
+    ".pdf": {
+      "file": "binary-refinement-constraints.pdf",
+      "sha256": "4671127554c0f1ebd7ef69222699c8406f362119eace7293be69fc25ceaa8eed"
+    }
+  }
+}

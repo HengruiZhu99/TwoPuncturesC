@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_hyperboloidal_fastflow.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "seconds": 15.496477042,
+  "source_sha256": {
+    "src/hyperboloidal_fastflow_bridge.cpp": "7789245871cf9e9ecab1be6371f04e23dcd23a2bf8ff2bf838a387e943507cb1",
+    "tests/test_hyperboloidal_fastflow.py": "6889b59748cff8a48cd4ab081921f2ce93a0c1aa352802ec6bff8d2bf5e7693e"
+  },
+  "qualification": "Exact isolated Kerr callback bridge regression only; no new binary horizon search or evolution."
+}

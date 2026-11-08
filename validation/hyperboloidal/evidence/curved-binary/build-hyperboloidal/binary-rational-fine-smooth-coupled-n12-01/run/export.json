@@ -1,0 +1,26 @@
+{
+  "minimum_chi": 0.013086020037929339,
+  "max_field_absolute_difference": 12.842909646143925,
+  "max_surface_absolute_difference": 4.153945559354025e-32,
+  "geometry_fields": "chi, determinant-normalized gt, Abar, K+3, contracted Lambda from full curved Cartesian CTT data",
+  "gauge": "precollapsed-core; native shift; B=0, D=Lambda initially, J=0; no angular projection",
+  "qualification": "initial-state export only; discrete surface/adjacent-row compatibility requires actual production RHS audit",
+  "vector_boundary_free_data": {
+    "mode": "core-zero",
+    "unknown_outer_boundary": "zero Cartesian vector correction",
+    "total_outer_boundary": "W=-v_core*x",
+    "qualification": "explicit vector boundary free data; no curved-binary gauge equivalence is asserted",
+    "core_dilation": 199.8405270279532
+  },
+  "scalar_seed_split": {
+    "mode": "sum",
+    "inner_formula": "psi_compact=(1+sum((psi_native_a-1)))/sqrt(k)",
+    "native_formula_source": "src/HiSpID_geometry_kernels.hpp:255, background_geometry",
+    "outer_matching": "phi0=1+Fs*(sqrt(Omega)*psi_seed-1); scalar Fs may differ from metric F",
+    "qualification": "analytic scalar split only; exact correction shift preserves total phi, continuum equations, and physical export",
+    "outer_window": [
+      0.6,
+      0.6402906611935943
+    ]
+  }
+}

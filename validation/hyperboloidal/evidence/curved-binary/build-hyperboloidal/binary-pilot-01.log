@@ -1,0 +1,92 @@
+{"iteration": 0, "residual_linf": 55.756963486222624, "residual_l2": 136.3722611879232, "physical_H_linf": 4.326439069338994, "physical_M_covector_linf": 19.39851972294099, "boundary_linf": 0.022000240837482643, "stopping_criterion": "physical", "elapsed_seconds": 1.8343315}
+{"iteration": 1, "residual_linf": 1.2110365558387852, "residual_l2": 6.556849397308933, "physical_H_linf": 8.569663047926957, "physical_M_covector_linf": 10.863197832906016, "boundary_linf": 0.7804117795397625, "stopping_criterion": "physical", "elapsed_seconds": 3.5874782499999998}
+{"iteration": 2, "residual_linf": 1.3782572265553699, "residual_l2": 4.446341400726867, "physical_H_linf": 4.64057565233644, "physical_M_covector_linf": 8.99255522591249, "boundary_linf": 0.3987131748928663, "stopping_criterion": "physical", "elapsed_seconds": 7.127649125}
+{"iteration": 3, "residual_linf": 1.3861332968132225, "residual_l2": 3.56743053846637, "physical_H_linf": 2.947623331266921, "physical_M_covector_linf": 8.089009511571733, "boundary_linf": 0.20479372996150147, "stopping_criterion": "physical", "elapsed_seconds": 10.579915292}
+{"iteration": 4, "residual_linf": 1.04854373430922, "residual_l2": 2.483477185517883, "physical_H_linf": 1.5297122635687623, "physical_M_covector_linf": 7.2483780095739725, "boundary_linf": 0.007665972600165105, "stopping_criterion": "physical", "elapsed_seconds": 13.724592334}
+{"iteration": 5, "residual_linf": 0.006541608706896795, "residual_l2": 0.027099742192711364, "physical_H_linf": 1.4779874481078694, "physical_M_covector_linf": 7.212696860694552, "boundary_linf": 0.006541608706896795, "stopping_criterion": "physical", "elapsed_seconds": 15.89368225}
+{"iteration": 6, "residual_linf": 2.8409239693336433e-05, "residual_l2": 7.640997842745498e-05, "physical_H_linf": 1.4775585699611353, "physical_M_covector_linf": 7.212527960716853, "boundary_linf": 4.716782159519539e-06, "stopping_criterion": "physical", "elapsed_seconds": 20.361435459}
+{"iteration": 7, "residual_linf": 3.596738369360497e-08, "residual_l2": 5.1451154942803434e-08, "physical_H_linf": 1.4775588824467802, "physical_M_covector_linf": 7.212528290152793, "boundary_linf": 1.2446719210856827e-09, "stopping_criterion": "physical", "elapsed_seconds": 25.584264417}
+{"iteration": 8, "residual_linf": 3.579755232473704e-08, "residual_l2": 5.129229880546763e-08, "physical_H_linf": 1.477558882446782, "physical_M_covector_linf": 7.212528290152752, "boundary_linf": 1.2446434993762523e-09, "stopping_criterion": "physical", "elapsed_seconds": 32.713174375}
+{"iteration": 9, "residual_linf": 3.5140183219522436e-08, "residual_l2": 5.002168980452734e-08, "physical_H_linf": 1.4775588824467842, "physical_M_covector_linf": 7.212528290152726, "boundary_linf": 1.2356338174868142e-09, "stopping_criterion": "physical", "elapsed_seconds": 39.819195834}
+{"iteration": 10, "residual_linf": 3.02851831935791e-08, "residual_l2": 4.275032479204816e-08, "physical_H_linf": 1.4775588824352461, "physical_M_covector_linf": 7.212528290100488, "boundary_linf": 9.306972970080096e-10, "stopping_criterion": "physical", "elapsed_seconds": 46.195341334}
+{
+  "configuration": {
+    "binary": {
+      "total_mass": 0.3333333333333333,
+      "separation_over_mass": 12.0,
+      "chi": 0.7
+    },
+    "core": {
+      "radial_points": 12,
+      "polar_points": 16,
+      "mmax": 3,
+      "azimuth_points": 13,
+      "transverse_radius": 0.5
+    },
+    "shell": {
+      "radial_points": 20,
+      "lmax": 3,
+      "radial_bounds": [
+        0.4,
+        0.45,
+        0.6,
+        0.6402906611935943,
+        0.7302179958951958,
+        0.83,
+        0.9,
+        0.94,
+        0.97,
+        1.0
+      ]
+    },
+    "free_data": {
+      "outer_window": [
+        0.45,
+        0.6
+      ],
+      "companion_window": [
+        0.015,
+        0.04
+      ]
+    }
+  },
+  "orbit": {
+    "total_rest_seed_mass": 0.3333333333333333,
+    "separation": 4.0,
+    "separation_over_mass": 12.0,
+    "chi_seed": 0.7,
+    "tangential_momentum": 0.027298887251169655,
+    "radial_momentum": -0.00015432098765432098,
+    "velocity": [
+      -0.0009137495127780268,
+      0.16163935511489788,
+      0.0
+    ],
+    "input_orbital_angular_momentum": 0.10919554900467862,
+    "input_spin_angular_momentum": 0.03888888888888888,
+    "input_total_angular_momentum": 0.1480844378935675,
+    "tangential_order": "3.5PN equal aligned Eq. A2, arXiv:1810.00036",
+    "radial_order": "leading quadrupole radiation reaction",
+    "calibration": "PN-to-Liu coordinate mapping, binary horizon charges, and eccentricity unevaluated",
+    "eccentricity": null
+  },
+  "unknowns": 16896,
+  "core_points": 2496,
+  "shell_points": 14040,
+  "scalar_split": "full native unboosted Liu phi0 with analytic jets",
+  "vector_split": "analytic fixed local logarithmic parametrix plus solved remainder",
+  "equation": "unmodified curved vacuum CTT; no inner source suppression or metric flattening",
+  "stopping": "physical",
+  "tolerance": 1e-08,
+  "native_krylov_sha256": "201be1ef6675cae4b4e8228226dd8fc508bb30e1fc4daf1f0f5cf0ed0d826b8f",
+  "failure": "Newton line search failed: {'iteration': 10, 'residual_linf': 3.02851831935791e-08, 'residual_l2': 4.275032479204816e-08, 'physical_H_linf': 1.4775588824352461, 'physical_M_covector_linf': 7.212528290100488, 'boundary_linf': 9.306972970080096e-10, 'stopping_criterion': 'physical', 'status': 0, 'iterations': 51, 'operator_calls': 53, 'preconditioner_calls': 51, 'recurrence_residual': 7.433951021955097e-14, 'true_residual': 7.433971264534431e-14, 'relative_residual': 1.7389274352173574e-06, 'true_linear_relative_residual': 1.7389274352173403e-06}",
+  "status": "failed",
+  "seconds": 53.344977334,
+  "physical_residuals": {
+    "physical_H_linf": 1.4775588824352461,
+    "physical_M_covector_linf": 7.212528290100488,
+    "boundary_linf": 9.306972970080096e-10
+  },
+  "native_weighted_linf": 3.02851831935791e-08,
+  "minimum_phi": 1.0
+}

@@ -1,0 +1,17 @@
+{
+  "status": "bounded-axis-fix-working-candidate-not-physical-acceptance",
+  "archive": "build-hyperboloidal/axis-fix/vector-56x72/smooth-export-01/solution.npz",
+  "sha256": "47a7f99ae8895259042483ba8b353057c844ae5e15c9e18bfc1b429fc96dcf70",
+  "raw_numerical_arrays_unchanged": true,
+  "core": "56x72,m6,vector-only-low-mode-correction",
+  "shell": "N44,ell10",
+  "C6_blend": [
+    0.41,
+    0.49
+  ],
+  "independent_shared_plan_H": 0.00011705586372723342,
+  "independent_shared_plan_Mnorm": 0.00040157343612898846,
+  "independent_dense_export_H": 0.00011768848336857207,
+  "independent_dense_export_Mnorm": 0.0005740765802470748,
+  "qualification": "Bounded sampled refinement and initial boundary compatibility; no global error bound, horizon calibration, eccentricity or evolution acceptance."
+}

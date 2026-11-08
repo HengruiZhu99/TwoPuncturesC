@@ -1,0 +1,41 @@
+{
+  "stage": "selectors",
+  "fixed": {
+    "old": {
+      "H_linf": 0.21864523203135053,
+      "M_norm_linf": 0.3871821160143749
+    },
+    "new": {
+      "H_linf": 0.22051222055035902,
+      "M_norm_linf": 0.14105121445548208
+    },
+    "old_vs_saved_ADM_finest_Mnorm_linf": 3.285596478219688e-08
+  },
+  "dense": {
+    "old": {
+      "H_linf": 0.35251149713277113,
+      "M_norm_linf": 0.37605086245643254
+    },
+    "new": {
+      "H_linf": 0.35250940956732246,
+      "M_norm_linf": 0.12346497205218826
+    }
+  },
+  "overlap": {
+    "old": {
+      "W_linf": 0.000527044339175109,
+      "normal_dW_linf": 0.017548638273959704,
+      "Ahat_linf": 0.026328668416672363
+    },
+    "new": {
+      "W_linf": 0.023220795219745904,
+      "normal_dW_linf": 0.8914843556673677,
+      "Ahat_linf": 0.9052823983968752
+    }
+  }
+}
+{"stage": "independent", "base_step": 0.0002, "H_linf": 0.22051232838590276, "M_norm_linf": 0.1410498499745183, "H_minus_selector_linf": 0.0001685577956910138, "M_component_minus_selector_linf": 0.0009832517113541467}
+{"stage": "independent", "base_step": 0.0001, "H_linf": 0.22051222881523527, "M_norm_linf": 0.14105112802124983, "H_minus_selector_linf": 1.0531546121504293e-05, "M_component_minus_selector_linf": 6.15517087391021e-05, "previous_H_difference_linf": 0.0001580262495695095, "previous_M_difference_linf": 0.0009217000026150446}
+{"stage": "independent", "base_step": 5e-05, "H_linf": 0.22051221592391643, "M_norm_linf": 0.14105120903476392, "H_minus_selector_linf": 6.591353981382053e-07, "M_component_minus_selector_linf": 3.848433242290006e-06, "previous_H_difference_linf": 9.872410723366087e-06, "previous_M_difference_linf": 5.770327549681209e-05}
+{"stage": "independent", "base_step": 2.5e-05, "H_linf": 0.22051220216926312, "M_norm_linf": 0.14105121411220978, "H_minus_selector_linf": 3.7277236128376457e-07, "M_component_minus_selector_linf": 2.40577604379566e-07, "previous_H_difference_linf": 6.247815370619136e-07, "previous_M_difference_linf": 3.60785563791044e-06}
+{"stage": "finished", "seconds": 11.779401625}

@@ -1,0 +1,29 @@
+test_complete_jvp_amplitude_sequence_and_boundary_coupling (test_hyperboloidal_binary_solver.CompositeBinaryTests) ... ok
+test_constrained_low_modes_coupled_system (test_hyperboloidal_binary_solver.CompositeBinaryTests) ... ok
+test_focus_order_one_manufactured_full_system (test_hyperboloidal_binary_solver.CompositeBinaryTests) ... ok
+test_forced_solve_and_physical_stopping_rejection (test_hyperboloidal_binary_solver.CompositeBinaryTests) ... ok
+test_manufactured_residual_interfaces_and_curvature (test_hyperboloidal_binary_solver.CompositeBinaryTests) ... ok
+test_native_vector_tau_retains_scalar_pde_weights (test_hyperboloidal_binary_solver.CompositeBinaryTests) ... ok
+test_outer_chart_rejects_incompatible_free_jets (test_hyperboloidal_binary_solver.CompositeBinaryTests) ... ok
+test_patch_specific_splits_match_total_fields_and_jacobian (test_hyperboloidal_binary_solver.CompositeBinaryTests) ... ok
+test_vector_only_basis_coupled_equations_jacobian_and_solve (test_hyperboloidal_binary_solver.CompositeBinaryTests) ... ok
+test_changed_companion_free_metric_rejects_split_continuation (test_hyperboloidal_binary_transfer.BinaryTransferTests) ... ok
+test_componentwise_basis_transfer_preserves_each_nodal_field (test_hyperboloidal_binary_transfer.BinaryTransferTests) ... ok
+test_core_only_global_split_preserves_shell_and_core_total_fields (test_hyperboloidal_binary_transfer.BinaryTransferTests) ... ok
+test_focus_factor_and_analytic_splits_preserve_nodal_total_fields (test_hyperboloidal_binary_transfer.BinaryTransferTests) ... ok
+test_global_log_profile_change_alone_preserves_total_nodal_vector (test_hyperboloidal_binary_transfer.BinaryTransferTests) ... ok
+test_archive_reconstruction_preserves_fields (test_hyperboloidal_binary_sampler.BinarySamplerTests) ... ok
+test_chart_selection_tracks_interpolation_side_at_join (test_hyperboloidal_binary_sampler.BinarySamplerTests) ... ok
+test_exact_scri_and_nonspherical_outer_chart (test_hyperboloidal_binary_sampler.BinarySamplerTests) ... ok
+test_explicit_patch_keeps_overlap_mismatch_visible (test_hyperboloidal_binary_sampler.BinarySamplerTests) ... ok
+test_locally_scaled_observer_agrees_with_separate_calls (test_hyperboloidal_binary_sampler.BinarySamplerTests) ... ok
+test_Ahat_and_evolution_roundtrip_use_total_W (test_hyperboloidal_binary_blend.BinaryBlendTests) ... ok
+test_archive_configuration_and_explicit_override (test_hyperboloidal_binary_blend.BinaryBlendTests) ... ok
+test_cartesian_product_jets_and_raw_baseline_consistency (test_hyperboloidal_binary_blend.BinaryBlendTests) ... ok
+test_default_and_explicit_patch_are_preserved (test_hyperboloidal_binary_blend.BinaryBlendTests) ... ok
+test_invalid_intervals (test_hyperboloidal_binary_blend.BinaryBlendTests) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 41.995s
+
+OK

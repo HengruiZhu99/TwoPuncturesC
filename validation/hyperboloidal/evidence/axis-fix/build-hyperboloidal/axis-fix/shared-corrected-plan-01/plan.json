@@ -1,0 +1,244 @@
+{
+  "compact_scale_k": 0.10116863541976967,
+  "puncture_half_separation": 0.20233727083953934,
+  "points": 41983,
+  "distinct_positions": 41983,
+  "family_counts": {
+    "fixed_r_physical_angle": 5994,
+    "radial_mid_native_polar": 7312,
+    "radial_mid_polar_mid": 7440,
+    "radial_mid_fixed_angle": 5136,
+    "fixed_r_polar_mid": 4488,
+    "fixed_r_polar_cap": 10656,
+    "two_puncture_neighborhood": 660,
+    "interpuncture_rod": 297
+  },
+  "maximum_selector_points": 45000,
+  "maximum_independent_extrema": 24,
+  "observer_steps": [
+    0.0002,
+    0.0001,
+    5e-05,
+    2.5e-05
+  ],
+  "probe_policy": "One shared union across all declared core resolutions; exact radial computational midpoints, polar root/midpoint/end-cap coverage, fixed/shrinking physical angles, both punctures, t=0 rod; no symmetry projection.",
+  "qualification": "Finite bounded sample coverage, not global bounds or acceptance.",
+  "configurations": [
+    {
+      "binary": {
+        "total_mass": 0.3333333333333333,
+        "separation_over_mass": 12.0,
+        "chi": 0.7
+      },
+      "core": {
+        "radial_points": 40,
+        "polar_points": 52,
+        "mmax": 4,
+        "azimuth_points": 25,
+        "transverse_radius": 0.5,
+        "radial_stretch": 0.2,
+        "polar_stretch": 2.0,
+        "focus_order": 1,
+        "constrained_low_modes": true
+      },
+      "shell": {
+        "radial_points": 44,
+        "lmax": 10,
+        "radial_bounds": [
+          0.4,
+          0.45,
+          0.6,
+          0.6402906611935943,
+          0.7302179958951958,
+          0.83,
+          0.9,
+          0.94,
+          0.97,
+          1.0
+        ]
+      },
+      "free_data": {
+        "outer_window": [
+          0.45,
+          0.6
+        ],
+        "companion_window": [
+          0.015,
+          0.04
+        ],
+        "background_vector": "core-zero",
+        "scalar_seed": "sum",
+        "scalar_outer_window": [
+          0.6,
+          0.6402906611935943
+        ],
+        "companion_profile": "rational4"
+      },
+      "core_log_profile": "global"
+    },
+    {
+      "binary": {
+        "total_mass": 0.3333333333333333,
+        "separation_over_mass": 12.0,
+        "chi": 0.7
+      },
+      "core": {
+        "radial_points": 48,
+        "polar_points": 62,
+        "mmax": 5,
+        "azimuth_points": 29,
+        "transverse_radius": 0.5,
+        "radial_stretch": 0.2,
+        "polar_stretch": 2.0,
+        "focus_order": 1,
+        "constrained_low_modes": true
+      },
+      "shell": {
+        "radial_points": 44,
+        "lmax": 10,
+        "radial_bounds": [
+          0.4,
+          0.45,
+          0.6,
+          0.6402906611935943,
+          0.7302179958951958,
+          0.83,
+          0.9,
+          0.94,
+          0.97,
+          1.0
+        ]
+      },
+      "free_data": {
+        "outer_window": [
+          0.45,
+          0.6
+        ],
+        "companion_window": [
+          0.015,
+          0.04
+        ],
+        "background_vector": "core-zero",
+        "scalar_seed": "sum",
+        "scalar_outer_window": [
+          0.6,
+          0.6402906611935943
+        ],
+        "companion_profile": "rational4"
+      },
+      "core_log_profile": "global"
+    },
+    {
+      "binary": {
+        "total_mass": 0.3333333333333333,
+        "separation_over_mass": 12.0,
+        "chi": 0.7
+      },
+      "core": {
+        "radial_points": 56,
+        "polar_points": 72,
+        "mmax": 6,
+        "azimuth_points": 33,
+        "transverse_radius": 0.5,
+        "radial_stretch": 0.2,
+        "polar_stretch": 2.0,
+        "focus_order": 1,
+        "constrained_low_modes": true
+      },
+      "shell": {
+        "radial_points": 44,
+        "lmax": 10,
+        "radial_bounds": [
+          0.4,
+          0.45,
+          0.6,
+          0.6402906611935943,
+          0.7302179958951958,
+          0.83,
+          0.9,
+          0.94,
+          0.97,
+          1.0
+        ]
+      },
+      "free_data": {
+        "outer_window": [
+          0.45,
+          0.6
+        ],
+        "companion_window": [
+          0.015,
+          0.04
+        ],
+        "background_vector": "core-zero",
+        "scalar_seed": "sum",
+        "scalar_outer_window": [
+          0.6,
+          0.6402906611935943
+        ],
+        "companion_profile": "rational4"
+      },
+      "core_log_profile": "global"
+    }
+  ],
+  "invariant": {
+    "binary": {
+      "total_mass": 0.3333333333333333,
+      "separation_over_mass": 12.0,
+      "chi": 0.7
+    },
+    "core": {
+      "transverse_radius": 0.5,
+      "radial_stretch": 0.2,
+      "polar_stretch": 2.0,
+      "focus_order": 1
+    },
+    "shell": {
+      "radial_points": 44,
+      "lmax": 10,
+      "radial_bounds": [
+        0.4,
+        0.45,
+        0.6,
+        0.6402906611935943,
+        0.7302179958951958,
+        0.83,
+        0.9,
+        0.94,
+        0.97,
+        1.0
+      ]
+    },
+    "free_data": {
+      "outer_window": [
+        0.45,
+        0.6
+      ],
+      "companion_window": [
+        0.015,
+        0.04
+      ],
+      "background_vector": "core-zero",
+      "scalar_seed": "sum",
+      "scalar_outer_window": [
+        0.6,
+        0.6402906611935943
+      ],
+      "companion_profile": "rational4"
+    },
+    "core_log_profile": "global",
+    "sampling": {
+      "blend_radii": [
+        0.41,
+        0.49
+      ]
+    }
+  },
+  "source_configs": {
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/configurations/corrected-40x52.json": "a0347e158c1819accd99a201071022abe0ff7a67fd6e894562301766debbd7e9",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/configurations/corrected-48x62.json": "07bfaff0fa58e60cd9be05a9eb014ef009215451d1dcf5c5090037d88ba30d82",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/configurations/corrected-56x72.json": "144c781c679347cd5067addf89609bd64abdc13ffcdab83d8b43f2675a72c43a"
+  },
+  "script_sha256": "5e0d01a8beedd78ebaa413348afc045d9a74b81bc73e70aae0af1d9051bedf6c",
+  "plan_sha256": "5fe12fe3610e9e5dabc101a770c3ed22dbc043182be59e8a4527089443c09743"
+}

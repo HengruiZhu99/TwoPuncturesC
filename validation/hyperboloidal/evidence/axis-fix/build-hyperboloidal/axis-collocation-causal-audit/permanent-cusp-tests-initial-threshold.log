@@ -1,0 +1,16 @@
+test_cartesian_reference_laplacian_and_mixed_vector_terms (test_hyperboloidal_axis_cusp.AxisCuspTests) ... ok
+test_focus_lift_satisfies_raw_numerator_conditions (test_hyperboloidal_axis_cusp.AxisCuspTests) ... ok
+test_radial_midpoint_full_vector_operator_and_refinement (test_hyperboloidal_axis_cusp.AxisCuspTests) ... FAIL
+
+======================================================================
+FAIL: test_radial_midpoint_full_vector_operator_and_refinement (test_hyperboloidal_axis_cusp.AxisCuspTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/tests/test_hyperboloidal_axis_cusp.py", line 141, in test_radial_midpoint_full_vector_operator_and_refinement
+    self.assertLess(errors[size,low],errors[size,False]/100)
+AssertionError: np.float64(0.0038143635565415224) not less than np.float64(0.0032832278540361106)
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.047s
+
+FAILED (failures=1)

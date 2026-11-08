@@ -1,0 +1,28 @@
+{
+  "command": [
+    "/Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/bin/python",
+    "-m",
+    "hyperboloidal_fastflow",
+    "--solution",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-rational-companion-01/solution.npz",
+    "--output",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-rational-companion-01/fastflow-diagnostic-01",
+    "--lmax",
+    "8",
+    "--ntheta",
+    "12",
+    "--iterations",
+    "300",
+    "--seconds",
+    "240",
+    "--flow-alpha",
+    ".02"
+  ],
+  "environment": {
+    "PYTHONPATH": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-rational-companion-01-fastflow-launch-01/source_snapshot/python",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  }
+}

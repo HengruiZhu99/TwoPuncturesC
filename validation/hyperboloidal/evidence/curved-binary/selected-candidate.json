@@ -1,0 +1,35 @@
+{
+  "status": "selected-working-candidate-not-physically-accepted",
+  "archive": "build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/solution.npz",
+  "archive_sha256": "b08c8161acbf1d870dc8a91b7d2b590f26f7e53447153e2c4659e965fedf1d11",
+  "parent_archive": "build-hyperboloidal/binary-rational-refinement-01/solution.npz",
+  "configuration": "core56x72,mmax6; shell44,lmax10; rational4 companion free data; global core logarithm; total-field C6 blend [.41,.49]",
+  "normalization": "Constraint values are raw physical H and sqrt(gamma^ij M_i M_j); multiply by input M0^2=1/9 for dimensionless values.",
+  "reports": {
+    "nonlinear": "build-hyperboloidal/binary-rational-refinement-01/report.json",
+    "export_receipt": "build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/export-receipt.json",
+    "fixed_physical": "build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/independent-validation-01/report.json",
+    "stratified_physical": "build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/stratified-scan-01/report.json",
+    "dedicated_blend_band": "build-hyperboloidal/pu-refinement-export-audit/fine01/report.json",
+    "near_axis_peak": "build-hyperboloidal/pu-refinement-export-audit/fine-axis01/report.json",
+    "matched_coarse_axis": "build-hyperboloidal/pu-refinement-export-audit/coarse-axis01/report.json",
+    "axis_branch_cause": "build-hyperboloidal/pu-refinement-export-audit/fine-axis-branches01/report.json",
+    "all_shell_joins": "build-hyperboloidal/all-shell-joins-audit/fine01/report.json",
+    "complete_N12_RHS": "build-hyperboloidal/binary-rational-fine-smooth-coupled-n12-01/diagnostic-summary.json",
+    "complete_N12_timing": "build-hyperboloidal/binary-rational-fine-smooth-coupled-n12-01/timing.json",
+    "hawking_mass": "build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/hawking-mass-01/report.json",
+    "coarse_horizon_l8": "build-hyperboloidal/binary-rational-companion-01/fastflow-diagnostic-01/history-analysis.json",
+    "coarse_horizon_l12": "build-hyperboloidal/binary-rational-companion-01/fastflow-angular12-hole0-01/comparison.json",
+    "matched_fixed_probe_figure": "figures/smooth-export-refinement-01/figure-provenance.json",
+    "axis_decomposition": "build-hyperboloidal/pu-refinement-export-audit/fine-decomposition01/report.json",
+    "actual_export_comparison": "build-hyperboloidal/pu-refinement-export-audit/comparison.json"
+  },
+  "material_limitations": [
+    "Near-axis momentum peak0.01445859865 at r=.43, angle.01 is independently reproduced at four FD steps; matching coarse peak0.02196914397 decreases only1.52fold. Generic scan maxima miss it.",
+    "Branchwise probes identify an inherited core angular feature rather than a peak created solely by the PU blend. No global physical constraint convergence or accepted export.",
+    "Shell joins were checked in finite directions/steps; finite second-derivative mismatches and roundoff floors remain documented. No generic global C2 claim.",
+    "The complete N12 shared CPU RHS tests scri/export compatibility only; no timestep, interior resolution, resident GPU/MPI or stability qualification.",
+    "Both N40 lmax8 horizon searches and one controlled lmax12 check failed the unchanged RMS expansion tolerance. No fine-candidate horizon search, accepted individual masses/spins, calibrated eccentricity or binary evolution."
+  ],
+  "validation_equivalence": "Dedicated PU band/axis controls use the parent coefficient archive with explicit blend_radii=[.41,.49] and the frozen actual C6 sampler. The selected smooth-export archive stores the same sampling option; export receipt proves numerical arrays unchanged. This metadata distinction is not a different physical field."
+}

@@ -1,0 +1,128 @@
+{
+  "qualification": "provisional first accepted Newton iterate; not nonlinearly converged or physically qualified",
+  "runs": {
+    "legacy_coarse": {
+      "archive": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-pilot-01/solution.npz",
+      "H_linf": 7.570042388194893,
+      "M_covector_linf": 101.94681178024703,
+      "M_norm_linf": 5.727178693084346,
+      "overlap": {
+        "phi_linf": 0.058749225086387025,
+        "W_linf": 27.09325300148997,
+        "grad_phi_linf": 1.0693810757992113,
+        "grad_W_linf": 1999.4654995790954,
+        "Ahat_linf": 2203.9501280115132,
+        "normal_phi_derivative_linf": 1.419937268729541,
+        "normal_W_derivative_linf": 2566.8961396728937,
+        "radii": [
+          0.411,
+          0.447,
+          0.489
+        ],
+        "note": "Both patches sampled at identical independent overlap points; no blending."
+      },
+      "last_observer_difference": {
+        "coarse_step": 5e-05,
+        "fine_step": 2.5e-05,
+        "H_difference_linf": 8.41986192224144e-06,
+        "M_difference_linf": 1.2475085593877111e-05
+      },
+      "scri": {
+        "outer_robin_linf": 1.3855583347321954e-12,
+        "phi_minus_one_linf": 0.0,
+        "phi_gradient_linf": 0.0,
+        "phi_hessian_linf": 0.0,
+        "null_normal_linf": 2.220446049250313e-16,
+        "leading_umbilic_shear_linf": 2.220446049250313e-16,
+        "Ahat_trace_linf": 3.552713678800501e-14,
+        "Ahat_linf": 140.8481183793685,
+        "W_linf": 0.0,
+        "outer_w_min": 6.724917272039864,
+        "outer_w_max": 9.151034853607026,
+        "note": "Actual solved angular data. Production tensor-pole/clock/D compatibility is a separate audit; no Bondi-mass formula is assumed here."
+      }
+    },
+    "core_zero_coarse": {
+      "archive": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-core-zero-pilot/solution.npz",
+      "H_linf": 7.594923941201351,
+      "M_covector_linf": 100.69465560338979,
+      "M_norm_linf": 5.517321044652279,
+      "overlap": {
+        "phi_linf": 0.0614311819531439,
+        "W_linf": 30.88136537896229,
+        "grad_phi_linf": 1.0981331957938252,
+        "grad_W_linf": 2028.7810845566414,
+        "Ahat_linf": 2250.15581247946,
+        "normal_phi_derivative_linf": 1.4710877198597876,
+        "normal_W_derivative_linf": 2516.9402251762226,
+        "radii": [
+          0.411,
+          0.447,
+          0.489
+        ],
+        "note": "Both patches sampled at identical independent overlap points; no blending."
+      },
+      "last_observer_difference": {
+        "coarse_step": 5e-05,
+        "fine_step": 2.5e-05,
+        "H_difference_linf": 8.379802277435223e-06,
+        "M_difference_linf": 1.2604252237480296e-05
+      },
+      "scri": {
+        "outer_robin_linf": 4.68247662865906e-12,
+        "phi_minus_one_linf": 0.0,
+        "phi_gradient_linf": 0.0,
+        "phi_hessian_linf": 0.0,
+        "null_normal_linf": 2.220446049250313e-16,
+        "leading_umbilic_shear_linf": 2.220446049250313e-16,
+        "Ahat_trace_linf": 2.2737367544323206e-13,
+        "Ahat_linf": 134.51655677134352,
+        "W_linf": 198.73443748065375,
+        "outer_w_min": 6.3637746575269265,
+        "outer_w_max": 8.684710662973401,
+        "note": "Actual solved angular data. Production tensor-pole/clock/D compatibility is a separate audit; no Bondi-mass formula is assumed here."
+      }
+    },
+    "cap_one_first_iterate": {
+      "archive": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-focus-cap-one-01/accepted-iteration-01.npz",
+      "H_linf": 6.297625100333145,
+      "M_covector_linf": 21.189130128798574,
+      "M_norm_linf": 0.5639376674068939,
+      "overlap": {
+        "phi_linf": 0.029248630272021625,
+        "W_linf": 0.10823986903379812,
+        "grad_phi_linf": 0.8507957110606803,
+        "grad_W_linf": 2.5012355444237317,
+        "Ahat_linf": 3.5149537657766654,
+        "normal_phi_derivative_linf": 0.9450480170698705,
+        "normal_W_derivative_linf": 2.599599954017819,
+        "radii": [
+          0.411,
+          0.447,
+          0.489
+        ],
+        "note": "Both patches sampled at identical independent overlap points; no blending."
+      },
+      "last_observer_difference": {
+        "coarse_step": 5e-05,
+        "fine_step": 2.5e-05,
+        "H_difference_linf": 1.0622327260173775e-05,
+        "M_difference_linf": 1.5114770682611578e-05
+      },
+      "scri": {
+        "outer_robin_linf": 1.0462186672555163e-12,
+        "phi_minus_one_linf": 0.0,
+        "phi_gradient_linf": 0.0,
+        "phi_hessian_linf": 0.0,
+        "null_normal_linf": 2.220446049250313e-16,
+        "leading_umbilic_shear_linf": 2.220446049250313e-16,
+        "Ahat_trace_linf": 2.8421709430404007e-13,
+        "Ahat_linf": 4.317873349595004,
+        "W_linf": 198.73443748065375,
+        "outer_w_min": -0.12612249441726164,
+        "outer_w_max": -0.0028389844870270794,
+        "note": "Actual solved angular data. Production tensor-pole/clock/D compatibility is a separate audit; no Bondi-mass formula is assumed here."
+      }
+    }
+  }
+}

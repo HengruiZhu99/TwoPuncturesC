@@ -1,0 +1,308 @@
+{
+  "configuration": {
+    "binary": {
+      "total_mass": 0.3333333333333333,
+      "separation_over_mass": 12.0,
+      "chi": 0.7
+    },
+    "core": {
+      "radial_points": 12,
+      "polar_points": 16,
+      "mmax": 3,
+      "azimuth_points": 13,
+      "transverse_radius": 0.5,
+      "radial_stretch": 1.0,
+      "polar_stretch": 0.0
+    },
+    "shell": {
+      "radial_points": 20,
+      "lmax": 3,
+      "radial_bounds": [
+        0.4,
+        0.45,
+        0.6,
+        0.6402906611935943,
+        0.7302179958951958,
+        0.83,
+        0.9,
+        0.94,
+        0.97,
+        1.0
+      ]
+    },
+    "free_data": {
+      "outer_window": [
+        0.45,
+        0.6
+      ],
+      "companion_window": [
+        0.015,
+        0.04
+      ],
+      "background_vector": "core-zero"
+    }
+  },
+  "orbit": {
+    "total_rest_seed_mass": 0.3333333333333333,
+    "separation": 4.0,
+    "separation_over_mass": 12.0,
+    "chi_seed": 0.7,
+    "tangential_momentum": 0.027298887251169655,
+    "radial_momentum": -0.00015432098765432098,
+    "velocity": [
+      -0.0009137495127780268,
+      0.16163935511489788,
+      0.0
+    ],
+    "input_orbital_angular_momentum": 0.10919554900467862,
+    "input_spin_angular_momentum": 0.03888888888888888,
+    "input_total_angular_momentum": 0.1480844378935675,
+    "tangential_order": "3.5PN equal aligned Eq. A2, arXiv:1810.00036",
+    "radial_order": "leading quadrupole radiation reaction",
+    "calibration": "PN-to-Liu coordinate mapping, binary horizon charges, and eccentricity unevaluated",
+    "eccentricity": null
+  },
+  "unknowns": 16896,
+  "core_points": 2496,
+  "shell_points": 14040,
+  "scalar_split": "full native unboosted Liu phi0 with analytic jets",
+  "vector_split": "analytic fixed local logarithmic parametrix plus solved remainder",
+  "equation": "unmodified curved vacuum CTT; no inner source suppression or metric flattening",
+  "stopping": "native",
+  "tolerance": 1e-07,
+  "initial_archive": null,
+  "native_krylov_sha256": "201be1ef6675cae4b4e8228226dd8fc508bb30e1fc4daf1f0f5cf0ed0d826b8f",
+  "bridge_source_sha256": {
+    "src/hyperboloidal_hispid_bridge.cpp": "8e39f2181aaaacca84f39fb5bb33ee6ffe4718531e5c01738e06b6b5b3a69dce",
+    "src/HiSpID_geometry_kernels.hpp": "1b1532f47910bcef8bde3e1f72ae19b999874fb8a1b604085cbd44e5c1e1f338",
+    "src/HiSpID_geometry_types.hpp": "35ddf5e46531a1ff526ac67c3d63cf0d87e4fd5b178dda6b236c3bf9934e4753",
+    "src/HiSpID_jets.hpp": "ab752f453e6a6fa16cb861edba6cb9736f48a34719e6a81091154611ef4b6449",
+    "src/HiSpID_trumpet.hpp": "48ed6a44cc5fe84d914361956ef87fb542cba58408f7ab4d017422ea52146789",
+    "include/HiSpID.h": "1ca44210c17ceddab1cdf3eea88f12bb1b79ca1a7f3b3b396ab5c6a4105b9a0a"
+  },
+  "implementation_sha256": {
+    "hyperboloidal_binary_sampler.py": "14b92781f3d23175204de1a60cc8062437460e23c933f2b7113f6888fe025728",
+    "hyperboloidal_binary_solver.py": "15056f86179a3dcb15f46c8f0e6ba8954c4adc5ca39da58ebe416a468d72b761",
+    "hyperboloidal_curved.py": "4289af3d1bbcf7373f2079ddf1a263b4e4ba7f66409d7f5a3fd6075855901749",
+    "hyperboloidal_curved_verify.py": "a82890bc2f985c0a35bdb625b8c662c957b0306e40a40ffc285c70b396a437d4",
+    "hyperboloidal_evolution_export.py": "b1988c82654395e723bb0ac245f3c1cf0b3e0835e7382a02c7380c85e278d1c8",
+    "hyperboloidal_fastflow.py": "2fa04b5a5a3db230a2f1173d3f5f2c7e5a896278a7063d41c8a2f0d6cabe1f5f",
+    "hyperboloidal_grid.py": "a0ad2942651efc2f6083e81000a40c01cffe6656548804ea20d513b1f95df096",
+    "hyperboloidal_hispid.py": "9dad386f80c278a99f6201c53ad33fd5685b1a0baa1734bd8ab5b78b3e7674ea",
+    "hyperboloidal_prolate.py": "421265511f35f9a8c376afcc03ad21c872971d77479ce6271f6818d64ad84c51",
+    "hyperboloidal_puncture_log.py": "65950c52b155a73b8caecb126c3875bc642560e4963632768ee94cc88b812be1",
+    "hyperboloidal_radial.py": "ff66022dfd99896693278d721b23c461d78b521c1ca03829ae5f15327097c82c",
+    "hyperboloidal_reference.py": "cef7a22b9d55ff5ca3f02e0705a415197d7383d9d066046b13e85e2b5c1ca753",
+    "hyperboloidal_solver.py": "c832acd49f2c3f466e471911c28af63e34ecfb2a51cf0e8c3128d2b5a89f7efc",
+    "hyperboloidal_spherical_patch.py": "f82212122a1e75439caffa149d12c0532a86982169389c7f0eef353d26f748db",
+    "hyperboloidal_vector_background.py": "aa063b221a23369c64eef28c1380b26d6a5d3f5315ebbe484915f9a304a6815f",
+    "hyperboloidal_verify.py": "c8ccca793eb3792476a178cf582866da233edc277eb09de594808dc3e0deb8cd"
+  },
+  "status": "converged",
+  "seconds": 48.785699625,
+  "history": [
+    {
+      "iteration": 0,
+      "residual_linf": 11.301535461632538,
+      "residual_l2": 31.697378496347053,
+      "stopping_criterion": "native",
+      "status": 0,
+      "iterations": 21,
+      "operator_calls": 23,
+      "preconditioner_calls": 21,
+      "recurrence_residual": 0.8944774087436161,
+      "true_residual": 0.8944774087258339,
+      "relative_residual": 0.028219286614787974,
+      "true_linear_relative_residual": 0.02821928661478797,
+      "step_factor": 1.0
+    },
+    {
+      "iteration": 1,
+      "residual_linf": 0.7575076799257159,
+      "residual_l2": 2.0038915529377515,
+      "stopping_criterion": "native",
+      "status": 0,
+      "iterations": 31,
+      "operator_calls": 33,
+      "preconditioner_calls": 31,
+      "recurrence_residual": 0.01643744471104462,
+      "true_residual": 0.016437444758068742,
+      "relative_residual": 0.00820276163845847,
+      "true_linear_relative_residual": 0.00820276163845847,
+      "step_factor": 0.25
+    },
+    {
+      "iteration": 2,
+      "residual_linf": 0.6121773223850238,
+      "residual_l2": 1.9641077409166137,
+      "stopping_criterion": "native",
+      "status": 0,
+      "iterations": 31,
+      "operator_calls": 33,
+      "preconditioner_calls": 31,
+      "recurrence_residual": 0.014083069865264001,
+      "true_residual": 0.014083069741107618,
+      "relative_residual": 0.007170212431694461,
+      "true_linear_relative_residual": 0.007170212431694468,
+      "step_factor": 0.125
+    },
+    {
+      "iteration": 3,
+      "residual_linf": 0.6103390762733205,
+      "residual_l2": 1.842379837096589,
+      "stopping_criterion": "native",
+      "status": 0,
+      "iterations": 31,
+      "operator_calls": 33,
+      "preconditioner_calls": 31,
+      "recurrence_residual": 0.012972586709713666,
+      "true_residual": 0.012972587182455374,
+      "relative_residual": 0.007041212089521625,
+      "true_linear_relative_residual": 0.007041212089521626,
+      "step_factor": 0.125
+    },
+    {
+      "iteration": 4,
+      "residual_linf": 0.5977289848489802,
+      "residual_l2": 1.7243766551642978,
+      "stopping_criterion": "native",
+      "status": 0,
+      "iterations": 31,
+      "operator_calls": 33,
+      "preconditioner_calls": 31,
+      "recurrence_residual": 0.01188725785949713,
+      "true_residual": 0.011887258095479074,
+      "relative_residual": 0.006893655199911348,
+      "true_linear_relative_residual": 0.006893655199911343,
+      "step_factor": 0.25
+    },
+    {
+      "iteration": 5,
+      "residual_linf": 0.6627917324206155,
+      "residual_l2": 1.7129787481108767,
+      "stopping_criterion": "native",
+      "status": 0,
+      "iterations": 30,
+      "operator_calls": 32,
+      "preconditioner_calls": 30,
+      "recurrence_residual": 0.01216179892968174,
+      "true_residual": 0.012161798894504802,
+      "relative_residual": 0.0070997955508305035,
+      "true_linear_relative_residual": 0.007099795550830515,
+      "step_factor": 0.25
+    },
+    {
+      "iteration": 6,
+      "residual_linf": 0.642211790671215,
+      "residual_l2": 1.592956143093779,
+      "stopping_criterion": "native",
+      "status": 0,
+      "iterations": 30,
+      "operator_calls": 32,
+      "preconditioner_calls": 30,
+      "recurrence_residual": 0.009698045322915577,
+      "true_residual": 0.009698045187286066,
+      "relative_residual": 0.006088080471852101,
+      "true_linear_relative_residual": 0.006088080471852122,
+      "step_factor": 0.25
+    },
+    {
+      "iteration": 7,
+      "residual_linf": 0.5755604297958864,
+      "residual_l2": 1.4010663404143653,
+      "stopping_criterion": "native",
+      "status": 0,
+      "iterations": 29,
+      "operator_calls": 31,
+      "preconditioner_calls": 29,
+      "recurrence_residual": 0.01020793361048525,
+      "true_residual": 0.01020793361975288,
+      "relative_residual": 0.007285831744936422,
+      "true_linear_relative_residual": 0.007285831744936455,
+      "step_factor": 0.5
+    },
+    {
+      "iteration": 8,
+      "residual_linf": 0.5226924187368837,
+      "residual_l2": 1.2358570763672476,
+      "stopping_criterion": "native",
+      "status": 0,
+      "iterations": 27,
+      "operator_calls": 29,
+      "preconditioner_calls": 27,
+      "recurrence_residual": 0.008219063362115184,
+      "true_residual": 0.008219063382982748,
+      "relative_residual": 0.006650496679715069,
+      "true_linear_relative_residual": 0.006650496679715069,
+      "step_factor": 1.0
+    },
+    {
+      "iteration": 9,
+      "residual_linf": 0.2928961221661858,
+      "residual_l2": 0.6880020879565308,
+      "stopping_criterion": "native",
+      "status": 0,
+      "iterations": 16,
+      "operator_calls": 18,
+      "preconditioner_calls": 16,
+      "recurrence_residual": 0.00297250999681698,
+      "true_residual": 0.0029725099958228737,
+      "relative_residual": 0.0043204956029300355,
+      "true_linear_relative_residual": 0.004320495602930069,
+      "step_factor": 1.0
+    },
+    {
+      "iteration": 10,
+      "residual_linf": 0.0009312769921869801,
+      "residual_l2": 0.0030128705606829445,
+      "stopping_criterion": "native",
+      "status": 0,
+      "iterations": 43,
+      "operator_calls": 45,
+      "preconditioner_calls": 43,
+      "recurrence_residual": 8.234432042625166e-07,
+      "true_residual": 8.234432188358231e-07,
+      "relative_residual": 0.0002733085282791487,
+      "true_linear_relative_residual": 0.0002733085282791486,
+      "step_factor": 1.0
+    },
+    {
+      "iteration": 11,
+      "residual_linf": 3.4964263875159746e-06,
+      "residual_l2": 8.643711249301817e-06,
+      "stopping_criterion": "native",
+      "status": 0,
+      "iterations": 46,
+      "operator_calls": 48,
+      "preconditioner_calls": 46,
+      "recurrence_residual": 1.1112046668912499e-10,
+      "true_residual": 1.1112039709049343e-10,
+      "relative_residual": 1.2855635025923515e-05,
+      "true_linear_relative_residual": 1.2855635025923618e-05,
+      "step_factor": 1.0
+    },
+    {
+      "iteration": 12,
+      "residual_linf": 4.073770506293001e-09,
+      "residual_l2": 8.435870196312457e-09,
+      "stopping_criterion": "native"
+    }
+  ],
+  "physical_residuals": {
+    "physical_H_linf": 1.1847767722433864,
+    "physical_M_covector_linf": 7.186985532435829,
+    "boundary_linf": 1.258892434741199e-10
+  },
+  "native_weighted_linf": 4.073770506293001e-09,
+  "minimum_phi": 1.0,
+  "source_changes_during_run": {
+    "hyperboloidal_binary_solver.py": "846be29916d81b61dcc3d03ffdc97c69e4990cc1201761cf52d3991f1e58990e"
+  },
+  "vector_boundary": {
+    "mode": "core-zero",
+    "unknown_outer_boundary": "zero Cartesian vector correction",
+    "total_outer_boundary": "W=-v_core*x",
+    "qualification": "explicit vector boundary free data; no curved-binary gauge equivalence is asserted",
+    "core_dilation": 199.8405270279532
+  }
+}

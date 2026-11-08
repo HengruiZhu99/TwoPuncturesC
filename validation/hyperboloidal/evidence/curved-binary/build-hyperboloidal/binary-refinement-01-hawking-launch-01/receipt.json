@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "returncode": 0,
+  "seconds": 10.331431292000001,
+  "command": [
+    "/Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/bin/python",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-refinement-01-hawking-launch-01/source_snapshot/validation/hyperboloidal/diagnose_hawking_mass.py",
+    "--archive",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-refinement-01/solution.npz",
+    "--output",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-refinement-01/hawking-diagnostic-01",
+    "--radii",
+    ".94",
+    ".97",
+    ".99",
+    "--orders",
+    "12",
+    "24",
+    "36"
+  ]
+}

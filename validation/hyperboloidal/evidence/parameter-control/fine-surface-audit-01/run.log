@@ -1,0 +1,64 @@
+/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/fine-surface-audit-01/audit.py:24: RuntimeWarning: divide by zero encountered in matmul
+  r=Y@c;rt=Yt@c;rp=Yp@c;rtt=Ytt@c;rtp=Ytp@c;rpp=-(Y*orders**2)@c
+/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/fine-surface-audit-01/audit.py:24: RuntimeWarning: overflow encountered in matmul
+  r=Y@c;rt=Yt@c;rp=Yp@c;rtt=Ytt@c;rtp=Ytp@c;rpp=-(Y*orders**2)@c
+/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/fine-surface-audit-01/audit.py:24: RuntimeWarning: invalid value encountered in matmul
+  r=Y@c;rt=Yt@c;rp=Yp@c;rtt=Ytt@c;rtp=Ytp@c;rpp=-(Y*orders**2)@c
+{
+  "native_reported_rms": 2.1279856450399004e-07,
+  "independent": {
+    "rms": 2.1279856428696296e-07,
+    "linf": 6.842074900346301e-07,
+    "maximum_xyz": [
+      0.2085020732496181,
+      -0.0025535447676049683,
+      0.0022149887696009322
+    ],
+    "maximum_theta": 1.250294703417273,
+    "maximum_phi": 5.890486225480862
+  },
+  "native_independent_difference_linf": 5.776867943878981e-14,
+  "area": 1.2333312531515521,
+  "metric_FD": [
+    {
+      "step": 8e-07,
+      "rms": 2.127960798383964e-07,
+      "linf": 6.840940025929637e-07,
+      "maximum_xyz": [
+        0.2085020732496181,
+        -0.0025535447676049683,
+        0.0022149887696009322
+      ],
+      "maximum_theta": 1.250294703417273,
+      "maximum_phi": 5.890486225480862,
+      "difference_from_analytic_linf": 1.7744250513374027e-10
+    },
+    {
+      "step": 4e-07,
+      "rms": 2.127889712251746e-07,
+      "linf": 6.842904843751968e-07,
+      "maximum_xyz": [
+        0.20850207324961817,
+        -0.0025535447676049952,
+        -0.0022149887696009548
+      ],
+      "maximum_theta": 1.8912979501725202,
+      "maximum_phi": 5.890486225480862,
+      "difference_from_analytic_linf": 5.234972455525622e-10
+    },
+    {
+      "step": 2e-07,
+      "rms": 2.1280252053749676e-07,
+      "linf": 6.847221250359109e-07,
+      "maximum_xyz": [
+        0.2085020732496181,
+        -0.0025535447676049683,
+        0.0022149887696009322
+      ],
+      "maximum_theta": 1.250294703417273,
+      "maximum_phi": 5.890486225480862,
+      "difference_from_analytic_linf": 5.547944326167453e-10
+    }
+  ],
+  "source_sha256": "b810c7611f2bd005adfdb4da17b93fe308b715a0eb9f12bb575963e36c5022df"
+}

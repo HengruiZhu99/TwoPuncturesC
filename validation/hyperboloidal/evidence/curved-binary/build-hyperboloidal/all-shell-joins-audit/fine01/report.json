@@ -1,0 +1,843 @@
+{
+  "status": "bounded-join-crossing-diagnostic-not-global-C2-or-evolution-qualification",
+  "archive": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/solution.npz",
+  "archive_sha256": "b08c8161acbf1d870dc8a91b7d2b590f26f7e53447153e2c4659e965fedf1d11",
+  "export_receipt_sha256": "7a7dff59b1e591b9faead591cf6f3bde2a0ec48b83b0785b2508d45792d13693",
+  "configuration": {
+    "binary": {
+      "total_mass": 0.3333333333333333,
+      "separation_over_mass": 12.0,
+      "chi": 0.7
+    },
+    "core": {
+      "radial_points": 56,
+      "polar_points": 72,
+      "mmax": 6,
+      "azimuth_points": 33,
+      "transverse_radius": 0.5,
+      "radial_stretch": 0.2,
+      "polar_stretch": 2.0,
+      "focus_order": 1
+    },
+    "shell": {
+      "radial_points": 44,
+      "lmax": 10,
+      "radial_bounds": [
+        0.4,
+        0.45,
+        0.6,
+        0.6402906611935943,
+        0.7302179958951958,
+        0.83,
+        0.9,
+        0.94,
+        0.97,
+        1.0
+      ]
+    },
+    "free_data": {
+      "outer_window": [
+        0.45,
+        0.6
+      ],
+      "companion_window": [
+        0.015,
+        0.04
+      ],
+      "background_vector": "core-zero",
+      "scalar_seed": "sum",
+      "scalar_outer_window": [
+        0.6,
+        0.6402906611935943
+      ],
+      "companion_profile": "rational4"
+    },
+    "core_log_profile": "global",
+    "sampling": {
+      "blend_radii": [
+        0.41,
+        0.49
+      ]
+    }
+  },
+  "automatic_blend_radii": [
+    0.41,
+    0.49
+  ],
+  "normalization": "Raw physical H and sqrt(gamma^ij M_i M_j); no M0^2 scaling.",
+  "method": "All internal shell joins; six Cartesian axes and six declared nonsymmetric directions; actual automatic sampler; Cartesian ADM FD4 crossing joins at four fixed spacings. No explicit-patch bypass or shell-margin clipping.",
+  "independent_steps": [
+    {
+      "step": 0.0002,
+      "H_linf": 0.00010578309438565101,
+      "M_norm_linf": 0.0006044522280549304,
+      "by_join": [
+        {
+          "radius": 0.45,
+          "H_linf": 0.00010578309438565101,
+          "M_norm_linf": 0.0006044522280549304,
+          "M_covector_linf": 0.006532282700553068
+        },
+        {
+          "radius": 0.6,
+          "H_linf": 1.9233202730100763e-07,
+          "M_norm_linf": 9.373864173012007e-08,
+          "M_covector_linf": 9.855907103689867e-07
+        },
+        {
+          "radius": 0.6402906611935943,
+          "H_linf": 1.0606649835986613e-08,
+          "M_norm_linf": 4.376092755173814e-08,
+          "M_covector_linf": 4.5790039090044407e-07
+        },
+        {
+          "radius": 0.7302179958951958,
+          "H_linf": 1.2161621735567728e-08,
+          "M_norm_linf": 9.331016813311154e-09,
+          "M_covector_linf": 9.681535677436337e-08
+        },
+        {
+          "radius": 0.83,
+          "H_linf": 3.151635508125139e-09,
+          "M_norm_linf": 9.923203727258251e-08,
+          "M_covector_linf": 1.022115185378425e-06
+        },
+        {
+          "radius": 0.9,
+          "H_linf": 2.92966539916506e-09,
+          "M_norm_linf": 1.901352656641185e-09,
+          "M_covector_linf": 2.1113425674457176e-08
+        },
+        {
+          "radius": 0.94,
+          "H_linf": 2.9735405249198266e-09,
+          "M_norm_linf": 6.798428187144754e-10,
+          "M_covector_linf": 1.1664248233955732e-08
+        },
+        {
+          "radius": 0.97,
+          "H_linf": 5.6811013671165256e-08,
+          "M_norm_linf": 2.6785536105560464e-11,
+          "M_covector_linf": 9.027729674926377e-10
+        }
+      ]
+    },
+    {
+      "step": 0.0001,
+      "H_linf": 0.0001057804622630259,
+      "M_norm_linf": 0.0006044522210167109,
+      "by_join": [
+        {
+          "radius": 0.45,
+          "H_linf": 0.0001057804622630259,
+          "M_norm_linf": 0.0006044522210167109,
+          "M_covector_linf": 0.006532282624440378,
+          "H_previous_step_difference_linf": 1.523925291928058e-08,
+          "M_previous_step_difference_linf": 4.027694840770161e-10
+        },
+        {
+          "radius": 0.6,
+          "H_linf": 1.9308636987381772e-07,
+          "M_norm_linf": 9.37453337725414e-08,
+          "M_covector_linf": 9.856610573713916e-07,
+          "H_previous_step_difference_linf": 3.7848820586217466e-08,
+          "M_previous_step_difference_linf": 7.037601947732481e-11
+        },
+        {
+          "radius": 0.6402906611935943,
+          "H_linf": 1.7587258269438845e-08,
+          "M_norm_linf": 4.37608676903053e-08,
+          "M_covector_linf": 4.578997660566156e-07,
+          "H_previous_step_difference_linf": 1.2303145358664823e-08,
+          "M_previous_step_difference_linf": 2.6112044443473645e-12
+        },
+        {
+          "radius": 0.7302179958951958,
+          "H_linf": 3.7360819754889015e-08,
+          "M_norm_linf": 9.330795755043523e-09,
+          "M_covector_linf": 9.681306816706656e-08,
+          "H_previous_step_difference_linf": 2.5973393796152724e-08,
+          "M_previous_step_difference_linf": 4.6108551547165144e-12
+        },
+        {
+          "radius": 0.83,
+          "H_linf": 1.3714643087858747e-08,
+          "M_norm_linf": 9.923383706078274e-08,
+          "M_covector_linf": 1.022133744754683e-06,
+          "H_previous_step_difference_linf": 1.0563007579733608e-08,
+          "M_previous_step_difference_linf": 1.4265900460941339e-08
+        },
+        {
+          "radius": 0.9,
+          "H_linf": 1.045422770573623e-08,
+          "M_norm_linf": 1.390476450101796e-09,
+          "M_covector_linf": 1.5165902311764512e-08,
+          "H_previous_step_difference_linf": 8.560645525790278e-09,
+          "M_previous_step_difference_linf": 5.952884407633974e-09
+        },
+        {
+          "radius": 0.94,
+          "H_linf": 1.399157323334066e-08,
+          "M_norm_linf": 3.4774474501785715e-10,
+          "M_covector_linf": 5.920220758071082e-09,
+          "H_previous_step_difference_linf": 1.1022447843345162e-08,
+          "M_previous_step_difference_linf": 5.7443898526798876e-09
+        },
+        {
+          "radius": 0.97,
+          "H_linf": 6.817748143816971e-09,
+          "M_norm_linf": 2.4218200796783133e-11,
+          "M_covector_linf": 8.141398666339228e-10,
+          "H_previous_step_difference_linf": 5.3290318824394944e-08,
+          "M_previous_step_difference_linf": 1.1451106729509775e-10
+        }
+      ]
+    },
+    {
+      "step": 5e-05,
+      "H_linf": 0.00010578696090738908,
+      "M_norm_linf": 0.0006044522232362283,
+      "by_join": [
+        {
+          "radius": 0.45,
+          "H_linf": 0.00010578696090738908,
+          "M_norm_linf": 0.0006044522232362283,
+          "M_covector_linf": 0.006532282648425778,
+          "H_previous_step_difference_linf": 4.928840240006442e-08,
+          "M_previous_step_difference_linf": 2.077902737298177e-10
+        },
+        {
+          "radius": 0.6,
+          "H_linf": 2.1239151399185768e-07,
+          "M_norm_linf": 9.373217364406874e-08,
+          "M_covector_linf": 9.855227944020883e-07,
+          "H_previous_step_difference_linf": 1.667377963602117e-07,
+          "M_previous_step_difference_linf": 1.382884746576596e-10
+        },
+        {
+          "radius": 0.6402906611935943,
+          "H_linf": 5.4922178031097416e-08,
+          "M_norm_linf": 4.3760648481795726e-08,
+          "M_covector_linf": 4.5789750410374787e-07,
+          "H_previous_step_difference_linf": 3.868170322285602e-08,
+          "M_previous_step_difference_linf": 1.0295463971848638e-11
+        },
+        {
+          "radius": 0.7302179958951958,
+          "H_linf": 9.494563743996754e-08,
+          "M_norm_linf": 9.330214229846718e-09,
+          "M_covector_linf": 9.680705285917281e-08,
+          "H_previous_step_difference_linf": 5.997298546297635e-08,
+          "M_previous_step_difference_linf": 1.0363391731143395e-11
+        },
+        {
+          "radius": 0.83,
+          "H_linf": 6.691669796055066e-08,
+          "M_norm_linf": 9.923372069085534e-08,
+          "M_covector_linf": 1.022132494199468e-06,
+          "H_previous_step_difference_linf": 5.320205487269192e-08,
+          "M_previous_step_difference_linf": 1.0003944339587179e-09
+        },
+        {
+          "radius": 0.9,
+          "H_linf": 5.1218872698655105e-08,
+          "M_norm_linf": 1.3590562682814988e-09,
+          "M_covector_linf": 1.4794618863334108e-08,
+          "H_previous_step_difference_linf": 4.2752564155534856e-08,
+          "M_previous_step_difference_linf": 3.743139131984208e-10
+        },
+        {
+          "radius": 0.94,
+          "H_linf": 2.4422779354438262e-08,
+          "M_norm_linf": 3.2692927058902175e-10,
+          "M_covector_linf": 5.559659399523298e-09,
+          "H_previous_step_difference_linf": 1.5239704609371074e-08,
+          "M_previous_step_difference_linf": 3.615490129504906e-10
+        },
+        {
+          "radius": 0.97,
+          "H_linf": 3.335406439930466e-08,
+          "M_norm_linf": 2.4038554140294825e-11,
+          "M_covector_linf": 8.077449820120819e-10,
+          "H_previous_step_difference_linf": 2.69943702946307e-08,
+          "M_previous_step_difference_linf": 6.693312570860144e-12
+        }
+      ]
+    },
+    {
+      "step": 2.5e-05,
+      "H_linf": 0.00010570522977136604,
+      "M_norm_linf": 0.0006044522184895643,
+      "by_join": [
+        {
+          "radius": 0.45,
+          "H_linf": 0.00010570522977136604,
+          "M_norm_linf": 0.0006044522184895643,
+          "M_covector_linf": 0.0065322825971295614,
+          "H_previous_step_difference_linf": 2.544488944165803e-07,
+          "M_previous_step_difference_linf": 7.913503471253475e-10
+        },
+        {
+          "radius": 0.6,
+          "H_linf": 3.521649221843163e-07,
+          "M_norm_linf": 9.374988865540565e-08,
+          "M_covector_linf": 9.857089234993113e-07,
+          "H_previous_step_difference_linf": 2.221348822671441e-07,
+          "M_previous_step_difference_linf": 1.8623861557363952e-10
+        },
+        {
+          "radius": 0.6402906611935943,
+          "H_linf": 2.5897896872103205e-07,
+          "M_norm_linf": 4.376009687636953e-08,
+          "M_covector_linf": 4.5789181947898576e-07,
+          "H_previous_step_difference_linf": 2.0405679068993464e-07,
+          "M_previous_step_difference_linf": 2.2447173492504475e-11
+        },
+        {
+          "radius": 0.7302179958951958,
+          "H_linf": 3.698906379090407e-07,
+          "M_norm_linf": 9.329290239790488e-09,
+          "M_covector_linf": 9.679750091061635e-08,
+          "H_previous_step_difference_linf": 2.7494500046907317e-07,
+          "M_previous_step_difference_linf": 4.8872456808509573e-11
+        },
+        {
+          "radius": 0.83,
+          "H_linf": 1.7782241190644754e-07,
+          "M_norm_linf": 9.923349675483681e-08,
+          "M_covector_linf": 1.0221304620472438e-06,
+          "H_previous_step_difference_linf": 1.6494748256157266e-07,
+          "M_previous_step_difference_linf": 3.126459091618017e-10
+        },
+        {
+          "radius": 0.9,
+          "H_linf": 2.1350841450384905e-07,
+          "M_norm_linf": 1.3567352346563426e-09,
+          "M_covector_linf": 1.4777977952462606e-08,
+          "H_previous_step_difference_linf": 1.6228954180519395e-07,
+          "M_previous_step_difference_linf": 1.8411228097647836e-10
+        },
+        {
+          "radius": 0.94,
+          "H_linf": 2.6941973807481645e-07,
+          "M_norm_linf": 3.2629237863583423e-10,
+          "M_covector_linf": 5.546869630279616e-09,
+          "H_previous_step_difference_linf": 2.5000493142357527e-07,
+          "M_previous_step_difference_linf": 6.288303211476887e-11
+        },
+        {
+          "radius": 0.97,
+          "H_linf": 9.288582614175311e-08,
+          "M_norm_linf": 2.401341828975922e-11,
+          "M_covector_linf": 8.066791679084417e-10,
+          "H_previous_step_difference_linf": 6.504444538535381e-08,
+          "M_previous_step_difference_linf": 9.372058684675721e-12
+        }
+      ]
+    }
+  ],
+  "one_sided_limits": [
+    {
+      "epsilon": 1e-08,
+      "by_join": [
+        {
+          "radius": 0.45,
+          "phi_value_jump_after_smooth_drift_linf": 9.464162241689248e-16,
+          "phi_gradient_jump_after_smooth_drift_linf": 1.3728750028922916e-14,
+          "phi_hessian_jump_linf": 4.7291174265495783e-07,
+          "W_value_jump_after_smooth_drift_linf": 1.363569278903713e-13,
+          "W_gradient_jump_after_smooth_drift_linf": 8.005884866786313e-12,
+          "W_hessian_jump_linf": 0.00012197044726747208,
+          "physical_gamma_jump_after_smooth_drift_linf": 2.0511618221790134e-13,
+          "physical_K_cov_raw_jump_linf": 2.3079980815410295e-07,
+          "one_sided_selector": {
+            "left_H_linf": 0.00010578367351028243,
+            "right_H_linf": 0.00010578357864670301,
+            "H_jump_linf": 2.6194904111217967e-10,
+            "left_M_norm_linf": 0.0006044528694704281,
+            "right_M_norm_linf": 0.000604451570246038,
+            "M_covector_jump_linf": 1.4204715152385528e-08
+          }
+        },
+        {
+          "radius": 0.6,
+          "phi_value_jump_after_smooth_drift_linf": 1.0785244880993872e-15,
+          "phi_gradient_jump_after_smooth_drift_linf": 1.3413095438865733e-14,
+          "phi_hessian_jump_linf": 9.29412441452726e-08,
+          "W_value_jump_after_smooth_drift_linf": 3.847068070299423e-16,
+          "W_gradient_jump_after_smooth_drift_linf": 8.973453665120749e-13,
+          "W_hessian_jump_linf": 2.0708047347994807e-06,
+          "physical_gamma_jump_after_smooth_drift_linf": 1.7967400846119832e-12,
+          "physical_K_cov_raw_jump_linf": 2.847093960589575e-08,
+          "one_sided_selector": {
+            "left_H_linf": 1.9273063012102196e-07,
+            "right_H_linf": 1.9247707366231477e-07,
+            "H_jump_linf": 2.826339057951917e-10,
+            "left_M_norm_linf": 9.374018706365979e-08,
+            "right_M_norm_linf": 9.373815522333032e-08,
+            "M_covector_jump_linf": 2.8025022488539476e-11
+          }
+        },
+        {
+          "radius": 0.6402906611935943,
+          "phi_value_jump_after_smooth_drift_linf": 8.450459597476842e-16,
+          "phi_gradient_jump_after_smooth_drift_linf": 2.304408839261165e-12,
+          "phi_hessian_jump_linf": 1.2628406881320942e-07,
+          "W_value_jump_after_smooth_drift_linf": 4.269392477402211e-16,
+          "W_gradient_jump_after_smooth_drift_linf": 1.8257739329412288e-12,
+          "W_hessian_jump_linf": 1.4189495232130866e-06,
+          "physical_gamma_jump_after_smooth_drift_linf": 1.751677014057856e-13,
+          "physical_K_cov_raw_jump_linf": 2.1184747150959637e-08,
+          "one_sided_selector": {
+            "left_H_linf": 1.0977026145809742e-08,
+            "right_H_linf": 6.825057032960273e-09,
+            "H_jump_linf": 4.192706148505056e-09,
+            "left_M_norm_linf": 4.376117615604793e-08,
+            "right_M_norm_linf": 4.376090067762414e-08,
+            "M_covector_jump_linf": 2.838057944235656e-11
+          }
+        },
+        {
+          "radius": 0.7302179958951958,
+          "phi_value_jump_after_smooth_drift_linf": 5.550177894404536e-16,
+          "phi_gradient_jump_after_smooth_drift_linf": 1.0110488997560072e-12,
+          "phi_hessian_jump_linf": 1.299970784351956e-06,
+          "W_value_jump_after_smooth_drift_linf": 6.3332345523405595e-15,
+          "W_gradient_jump_after_smooth_drift_linf": 9.535078436023925e-13,
+          "W_hessian_jump_linf": 7.169257533190532e-07,
+          "physical_gamma_jump_after_smooth_drift_linf": 1.1001496437423808e-13,
+          "physical_K_cov_raw_jump_linf": 1.1751793121961285e-08,
+          "one_sided_selector": {
+            "left_H_linf": 2.904562061086058e-08,
+            "right_H_linf": 2.3057894875773415e-10,
+            "H_jump_linf": 2.9192079651567266e-08,
+            "left_M_norm_linf": 9.33086155992023e-09,
+            "right_M_norm_linf": 9.331635248893205e-09,
+            "M_covector_jump_linf": 8.029230978508037e-12
+          }
+        },
+        {
+          "radius": 0.83,
+          "phi_value_jump_after_smooth_drift_linf": 5.418409544837165e-16,
+          "phi_gradient_jump_after_smooth_drift_linf": 2.7418349977640673e-13,
+          "phi_hessian_jump_linf": 1.9618629831796852e-07,
+          "W_value_jump_after_smooth_drift_linf": 5.658915651070122e-14,
+          "W_gradient_jump_after_smooth_drift_linf": 4.037701596681931e-12,
+          "W_hessian_jump_linf": 0.04156461569073144,
+          "physical_gamma_jump_after_smooth_drift_linf": 2.370678430107143e-13,
+          "physical_K_cov_raw_jump_linf": 0.00013614462673672278,
+          "one_sided_selector": {
+            "left_H_linf": 3.228582650736872e-10,
+            "right_H_linf": 3.3275176766661023e-10,
+            "H_jump_linf": 3.027335226987402e-10,
+            "left_M_norm_linf": 9.923320784072473e-08,
+            "right_M_norm_linf": 9.923542208554179e-08,
+            "M_covector_jump_linf": 2.3397467970096545e-11
+          }
+        },
+        {
+          "radius": 0.9,
+          "phi_value_jump_after_smooth_drift_linf": 3.611163637312037e-16,
+          "phi_gradient_jump_after_smooth_drift_linf": 5.381364894525804e-13,
+          "phi_hessian_jump_linf": 9.441123793862971e-06,
+          "W_value_jump_after_smooth_drift_linf": 1.6238883339143168e-13,
+          "W_gradient_jump_after_smooth_drift_linf": 1.0840133044670575e-12,
+          "W_hessian_jump_linf": 0.00545691877414356,
+          "physical_gamma_jump_after_smooth_drift_linf": 1.8297491885359285e-13,
+          "physical_K_cov_raw_jump_linf": 7.944662013414927e-05,
+          "one_sided_selector": {
+            "left_H_linf": 5.765877201830102e-10,
+            "right_H_linf": 4.762537776883218e-10,
+            "H_jump_linf": 9.382504263114317e-10,
+            "left_M_norm_linf": 1.3581777679496692e-09,
+            "right_M_norm_linf": 1.355548776984908e-09,
+            "M_covector_jump_linf": 3.3748009937725954e-11
+          }
+        },
+        {
+          "radius": 0.94,
+          "phi_value_jump_after_smooth_drift_linf": 1.3715666611608657e-16,
+          "phi_gradient_jump_after_smooth_drift_linf": 1.8782139817344698e-13,
+          "phi_hessian_jump_linf": 3.4710834100337706e-05,
+          "W_value_jump_after_smooth_drift_linf": 8.245120860746798e-14,
+          "W_gradient_jump_after_smooth_drift_linf": 5.1745212932205464e-12,
+          "W_hessian_jump_linf": 0.022907104874320794,
+          "physical_gamma_jump_after_smooth_drift_linf": 1.1947553406679856e-12,
+          "physical_K_cov_raw_jump_linf": 0.00019988109215773875,
+          "one_sided_selector": {
+            "left_H_linf": 1.0123289947560955e-10,
+            "right_H_linf": 5.680339724014153e-12,
+            "H_jump_linf": 1.0082810813354395e-10,
+            "left_M_norm_linf": 3.2529640097213046e-10,
+            "right_M_norm_linf": 3.258501710251673e-10,
+            "M_covector_jump_linf": 9.869198319065847e-12
+          }
+        },
+        {
+          "radius": 0.97,
+          "phi_value_jump_after_smooth_drift_linf": 1.156775671870711e-16,
+          "phi_gradient_jump_after_smooth_drift_linf": 7.821869980007806e-15,
+          "phi_hessian_jump_linf": 4.8428899335206665e-08,
+          "W_value_jump_after_smooth_drift_linf": 4.526264633957682e-14,
+          "W_gradient_jump_after_smooth_drift_linf": 1.7830235367519285e-13,
+          "W_hessian_jump_linf": 9.273251277974737e-07,
+          "physical_gamma_jump_after_smooth_drift_linf": 7.83206897773947e-12,
+          "physical_K_cov_raw_jump_linf": 0.0015037460395888047,
+          "one_sided_selector": {
+            "left_H_linf": 1.8421765563644037e-12,
+            "right_H_linf": 9.573010192786457e-14,
+            "H_jump_linf": 1.8739875672213478e-12,
+            "left_M_norm_linf": 2.3998922723715203e-11,
+            "right_M_norm_linf": 2.4012813901137127e-11,
+            "M_covector_jump_linf": 5.163109336573086e-13
+          }
+        }
+      ]
+    },
+    {
+      "epsilon": 1e-10,
+      "by_join": [
+        {
+          "radius": 0.45,
+          "phi_value_jump_after_smooth_drift_linf": 1.0026073910271801e-15,
+          "phi_gradient_jump_after_smooth_drift_linf": 1.3475784690184237e-14,
+          "phi_hessian_jump_linf": 4.67006788795743e-09,
+          "W_value_jump_after_smooth_drift_linf": 2.6246581962563813e-13,
+          "W_gradient_jump_after_smooth_drift_linf": 1.5409208171350163e-11,
+          "W_hessian_jump_linf": 1.2197103131939002e-06,
+          "physical_gamma_jump_after_smooth_drift_linf": 2.2157112316567699e-13,
+          "physical_K_cov_raw_jump_linf": 2.3081659916712738e-09,
+          "one_sided_selector": {
+            "left_H_linf": 0.00010578362743127841,
+            "right_H_linf": 0.00010578362464010887,
+            "H_jump_linf": 4.464218382981e-12,
+            "left_M_norm_linf": 0.00060445222625157,
+            "right_M_norm_linf": 0.0006044522133629648,
+            "M_covector_jump_linf": 1.4089125612709585e-10
+          }
+        },
+        {
+          "radius": 0.6,
+          "phi_value_jump_after_smooth_drift_linf": 7.268416776336077e-16,
+          "phi_gradient_jump_after_smooth_drift_linf": 9.79130795604629e-14,
+          "phi_hessian_jump_linf": 2.1289336182839236e-08,
+          "W_value_jump_after_smooth_drift_linf": 7.097017611250113e-16,
+          "W_gradient_jump_after_smooth_drift_linf": 8.241472705908114e-13,
+          "W_hessian_jump_linf": 2.3992528297434035e-08,
+          "physical_gamma_jump_after_smooth_drift_linf": 1.4711693400980928e-12,
+          "physical_K_cov_raw_jump_linf": 2.8494751003194096e-10,
+          "one_sided_selector": {
+            "left_H_linf": 1.9273094748373483e-07,
+            "right_H_linf": 1.920319605845114e-07,
+            "H_jump_linf": 7.340535419199954e-10,
+            "left_M_norm_linf": 9.374006274199311e-08,
+            "right_M_norm_linf": 9.373803812447888e-08,
+            "M_covector_jump_linf": 2.8773549076088462e-11
+          }
+        },
+        {
+          "radius": 0.6402906611935943,
+          "phi_value_jump_after_smooth_drift_linf": 1.5017379420873822e-15,
+          "phi_gradient_jump_after_smooth_drift_linf": 1.0024275183017382e-13,
+          "phi_hessian_jump_linf": 1.8843985843952638e-07,
+          "W_value_jump_after_smooth_drift_linf": 4.243647270793983e-16,
+          "W_gradient_jump_after_smooth_drift_linf": 1.7667014531540055e-12,
+          "W_hessian_jump_linf": 2.4236196827231993e-08,
+          "physical_gamma_jump_after_smooth_drift_linf": 3.1424025619214505e-13,
+          "physical_K_cov_raw_jump_linf": 2.1186921661531244e-10,
+          "one_sided_selector": {
+            "left_H_linf": 1.3392918388039382e-08,
+            "right_H_linf": 6.797316420998546e-09,
+            "H_jump_linf": 6.6192060383682565e-09,
+            "left_M_norm_linf": 4.376118785203479e-08,
+            "right_M_norm_linf": 4.376094222540046e-08,
+            "M_covector_jump_linf": 2.889750955731263e-11
+          }
+        },
+        {
+          "radius": 0.7302179958951958,
+          "phi_value_jump_after_smooth_drift_linf": 5.439583510464072e-16,
+          "phi_gradient_jump_after_smooth_drift_linf": 9.69343278225753e-13,
+          "phi_hessian_jump_linf": 6.158560887925546e-07,
+          "W_value_jump_after_smooth_drift_linf": 4.111349519857239e-15,
+          "W_gradient_jump_after_smooth_drift_linf": 1.2308785441827975e-12,
+          "W_hessian_jump_linf": 1.2962469320143555e-08,
+          "physical_gamma_jump_after_smooth_drift_linf": 1.371660109541376e-13,
+          "physical_K_cov_raw_jump_linf": 1.1763565122002717e-10,
+          "one_sided_selector": {
+            "left_H_linf": 2.9160419640762834e-08,
+            "right_H_linf": 2.4553416996081774e-10,
+            "H_jump_linf": 2.931298828406868e-08,
+            "left_M_norm_linf": 9.331102570016887e-09,
+            "right_M_norm_linf": 9.331643880173665e-09,
+            "M_covector_jump_linf": 6.047130605285929e-12
+          }
+        },
+        {
+          "radius": 0.83,
+          "phi_value_jump_after_smooth_drift_linf": 4.317440950730803e-16,
+          "phi_gradient_jump_after_smooth_drift_linf": 4.991412887879709e-13,
+          "phi_hessian_jump_linf": 4.706695477807443e-09,
+          "W_value_jump_after_smooth_drift_linf": 4.491695273851433e-14,
+          "W_gradient_jump_after_smooth_drift_linf": 2.7161937402633536e-12,
+          "W_hessian_jump_linf": 0.000415629634517245,
+          "physical_gamma_jump_after_smooth_drift_linf": 1.0639176594640049e-13,
+          "physical_K_cov_raw_jump_linf": 1.3614464506872537e-06,
+          "one_sided_selector": {
+            "left_H_linf": 7.440678897353394e-11,
+            "right_H_linf": 3.0474441323806776e-10,
+            "H_jump_linf": 2.938987422564797e-10,
+            "left_M_norm_linf": 9.923345442847837e-08,
+            "right_M_norm_linf": 9.923540679844336e-08,
+            "M_covector_jump_linf": 2.0860634910134586e-11
+          }
+        },
+        {
+          "radius": 0.9,
+          "phi_value_jump_after_smooth_drift_linf": 3.3968518954984745e-16,
+          "phi_gradient_jump_after_smooth_drift_linf": 7.222176815599171e-13,
+          "phi_hessian_jump_linf": 8.443627308452051e-08,
+          "W_value_jump_after_smooth_drift_linf": 1.8550483680751243e-13,
+          "W_gradient_jump_after_smooth_drift_linf": 1.596075673783757e-12,
+          "W_hessian_jump_linf": 5.459356907522306e-05,
+          "physical_gamma_jump_after_smooth_drift_linf": 3.113775200599122e-13,
+          "physical_K_cov_raw_jump_linf": 7.944665298964537e-07,
+          "one_sided_selector": {
+            "left_H_linf": 3.1499724968459024e-10,
+            "right_H_linf": 4.325800789158161e-10,
+            "H_jump_linf": 6.087257062437347e-10,
+            "left_M_norm_linf": 1.3582733182124571e-09,
+            "right_M_norm_linf": 1.3557307021461574e-09,
+            "M_covector_jump_linf": 3.25045734641918e-11
+          }
+        },
+        {
+          "radius": 0.94,
+          "phi_value_jump_after_smooth_drift_linf": 1.734125331012995e-16,
+          "phi_gradient_jump_after_smooth_drift_linf": 1.8737110746150443e-13,
+          "phi_hessian_jump_linf": 3.490896354207962e-07,
+          "W_value_jump_after_smooth_drift_linf": 4.867515364570341e-14,
+          "W_gradient_jump_after_smooth_drift_linf": 1.9089151671519765e-12,
+          "W_hessian_jump_linf": 0.00022902842465555295,
+          "physical_gamma_jump_after_smooth_drift_linf": 2.2428390402186337e-13,
+          "physical_K_cov_raw_jump_linf": 1.9988111148450116e-06,
+          "one_sided_selector": {
+            "left_H_linf": 5.98647827589846e-11,
+            "right_H_linf": 5.593458114925148e-12,
+            "H_jump_linf": 5.598135002951203e-11,
+            "left_M_norm_linf": 3.252050150481707e-10,
+            "right_M_norm_linf": 3.2583644105117745e-10,
+            "M_covector_jump_linf": 1.127200971411869e-11
+          }
+        },
+        {
+          "radius": 0.97,
+          "phi_value_jump_after_smooth_drift_linf": 1.690913319616118e-16,
+          "phi_gradient_jump_after_smooth_drift_linf": 5.995492994903451e-15,
+          "phi_hessian_jump_linf": 4.6252997959461695e-10,
+          "W_value_jump_after_smooth_drift_linf": 3.7931876566767214e-14,
+          "W_gradient_jump_after_smooth_drift_linf": 5.587226762412647e-13,
+          "W_hessian_jump_linf": 2.525950559828516e-08,
+          "physical_gamma_jump_after_smooth_drift_linf": 2.3634360747914205e-12,
+          "physical_K_cov_raw_jump_linf": 1.503746238995518e-05,
+          "one_sided_selector": {
+            "left_H_linf": 2.4957415959286874e-12,
+            "right_H_linf": 9.769647973357511e-14,
+            "H_jump_linf": 2.5378175006275413e-12,
+            "left_M_norm_linf": 2.3977291167125595e-11,
+            "right_M_norm_linf": 2.4011925873970784e-11,
+            "M_covector_jump_linf": 1.1926796762208486e-12
+          }
+        }
+      ]
+    },
+    {
+      "epsilon": 1e-12,
+      "by_join": [
+        {
+          "radius": 0.45,
+          "phi_value_jump_after_smooth_drift_linf": 8.141937472545582e-16,
+          "phi_gradient_jump_after_smooth_drift_linf": 1.7895835870420644e-14,
+          "phi_hessian_jump_linf": 7.253420086783535e-11,
+          "W_value_jump_after_smooth_drift_linf": 6.103243176002047e-13,
+          "W_gradient_jump_after_smooth_drift_linf": 4.585478846529988e-11,
+          "W_hessian_jump_linf": 1.2200597865330565e-08,
+          "physical_gamma_jump_after_smooth_drift_linf": 2.1560066167118763e-13,
+          "physical_K_cov_raw_jump_linf": 2.3370971824476783e-11,
+          "one_sided_selector": {
+            "left_H_linf": 0.0001057836269717608,
+            "right_H_linf": 0.00010578362510024656,
+            "H_jump_linf": 2.534953505075189e-12,
+            "left_M_norm_linf": 0.0006044522197743364,
+            "right_M_norm_linf": 0.000604452219792584,
+            "M_covector_jump_linf": 2.382067077768245e-12
+          }
+        },
+        {
+          "radius": 0.6,
+          "phi_value_jump_after_smooth_drift_linf": 8.054195638942305e-16,
+          "phi_gradient_jump_after_smooth_drift_linf": 7.336333092608458e-14,
+          "phi_hessian_jump_linf": 1.7588770856447056e-08,
+          "W_value_jump_after_smooth_drift_linf": 3.051771995847922e-16,
+          "W_gradient_jump_after_smooth_drift_linf": 9.04589468579815e-13,
+          "W_hessian_jump_linf": 2.42772379976941e-08,
+          "physical_gamma_jump_after_smooth_drift_linf": 4.41353966221972e-12,
+          "physical_K_cov_raw_jump_linf": 3.4503511159300615e-12,
+          "one_sided_selector": {
+            "left_H_linf": 1.9273095253346145e-07,
+            "right_H_linf": 1.9213160750414305e-07,
+            "H_jump_linf": 6.193548711944835e-10,
+            "left_M_norm_linf": 9.374006229271609e-08,
+            "right_M_norm_linf": 9.373806313739954e-08,
+            "M_covector_jump_linf": 2.8279449377181037e-11
+          }
+        },
+        {
+          "radius": 0.6402906611935943,
+          "phi_value_jump_after_smooth_drift_linf": 9.1681786331372e-16,
+          "phi_gradient_jump_after_smooth_drift_linf": 5.699643645234601e-12,
+          "phi_hessian_jump_linf": 2.1169132907727928e-07,
+          "W_value_jump_after_smooth_drift_linf": 3.3668580415749766e-16,
+          "W_gradient_jump_after_smooth_drift_linf": 1.86256014288694e-12,
+          "W_hessian_jump_linf": 2.589677450259842e-08,
+          "physical_gamma_jump_after_smooth_drift_linf": 1.9470054261081728e-13,
+          "physical_K_cov_raw_jump_linf": 2.214839422975956e-12,
+          "one_sided_selector": {
+            "left_H_linf": 1.4227446616517133e-08,
+            "right_H_linf": 6.788351343571888e-09,
+            "H_jump_linf": 7.447282248114606e-09,
+            "left_M_norm_linf": 4.37619785051264e-08,
+            "right_M_norm_linf": 4.376095059694233e-08,
+            "M_covector_jump_linf": 3.01509216355132e-11
+          }
+        },
+        {
+          "radius": 0.7302179958951958,
+          "phi_value_jump_after_smooth_drift_linf": 4.2187741339433687e-16,
+          "phi_gradient_jump_after_smooth_drift_linf": 9.32191061475564e-13,
+          "phi_hessian_jump_linf": 6.143968853677961e-07,
+          "W_value_jump_after_smooth_drift_linf": 1.5666521036847314e-15,
+          "W_gradient_jump_after_smooth_drift_linf": 1.3239218234109034e-12,
+          "W_hessian_jump_linf": 8.839876386446122e-09,
+          "physical_gamma_jump_after_smooth_drift_linf": 1.5137822213280852e-13,
+          "physical_K_cov_raw_jump_linf": 1.30279120824639e-12,
+          "one_sided_selector": {
+            "left_H_linf": 2.941340465074722e-08,
+            "right_H_linf": 2.389430064945581e-10,
+            "H_jump_linf": 2.957100560868858e-08,
+            "left_M_norm_linf": 9.330890283047061e-09,
+            "right_M_norm_linf": 9.331646778912526e-09,
+            "M_covector_jump_linf": 7.850268944032699e-12
+          }
+        },
+        {
+          "radius": 0.83,
+          "phi_value_jump_after_smooth_drift_linf": 4.682197967662465e-16,
+          "phi_gradient_jump_after_smooth_drift_linf": 4.641532670670326e-13,
+          "phi_hessian_jump_linf": 3.2018032669611785e-09,
+          "W_value_jump_after_smooth_drift_linf": 3.2521292263021363e-14,
+          "W_gradient_jump_after_smooth_drift_linf": 1.9923229454721905e-12,
+          "W_hessian_jump_linf": 4.139197699259967e-06,
+          "physical_gamma_jump_after_smooth_drift_linf": 5.448628013002065e-14,
+          "physical_K_cov_raw_jump_linf": 1.3614098293146526e-08,
+          "one_sided_selector": {
+            "left_H_linf": 1.0994380398731244e-10,
+            "right_H_linf": 3.1227384618720814e-10,
+            "H_jump_linf": 2.0549698639536692e-10,
+            "left_M_norm_linf": 9.923333112847115e-08,
+            "right_M_norm_linf": 9.923533439094799e-08,
+            "M_covector_jump_linf": 2.1292843258089765e-11
+          }
+        },
+        {
+          "radius": 0.9,
+          "phi_value_jump_after_smooth_drift_linf": 2.074613904509107e-16,
+          "phi_gradient_jump_after_smooth_drift_linf": 8.883440183754135e-13,
+          "phi_hessian_jump_linf": 1.0178446530062502e-08,
+          "W_value_jump_after_smooth_drift_linf": 1.1476954396401992e-13,
+          "W_gradient_jump_after_smooth_drift_linf": 4.182738107775633e-12,
+          "W_hessian_jump_linf": 5.719884939026088e-07,
+          "physical_gamma_jump_after_smooth_drift_linf": 2.3002895479943215e-13,
+          "physical_K_cov_raw_jump_linf": 7.944322533148807e-09,
+          "one_sided_selector": {
+            "left_H_linf": 3.6285805459794534e-10,
+            "right_H_linf": 4.450512424331733e-10,
+            "H_jump_linf": 6.912605611928186e-10,
+            "left_M_norm_linf": 1.3576957557348395e-09,
+            "right_M_norm_linf": 1.3556426107628426e-09,
+            "M_covector_jump_linf": 2.67793249693732e-11
+          }
+        },
+        {
+          "radius": 0.94,
+          "phi_value_jump_after_smooth_drift_linf": 1.6382497858734443e-16,
+          "phi_gradient_jump_after_smooth_drift_linf": 1.7713498977945342e-13,
+          "phi_hessian_jump_linf": 7.326729445367164e-09,
+          "W_value_jump_after_smooth_drift_linf": 5.486443252998199e-14,
+          "W_gradient_jump_after_smooth_drift_linf": 1.9445849982998844e-12,
+          "W_hessian_jump_linf": 2.288899850100279e-06,
+          "physical_gamma_jump_after_smooth_drift_linf": 8.006561259354602e-13,
+          "physical_K_cov_raw_jump_linf": 1.9987908217444783e-08,
+          "one_sided_selector": {
+            "left_H_linf": 1.0825273045067268e-10,
+            "right_H_linf": 5.314606986867457e-12,
+            "H_jump_linf": 1.0441530108876958e-10,
+            "left_M_norm_linf": 3.253900782542276e-10,
+            "right_M_norm_linf": 3.258219087776264e-10,
+            "M_covector_jump_linf": 7.828138273281926e-12
+          }
+        },
+        {
+          "radius": 0.97,
+          "phi_value_jump_after_smooth_drift_linf": 1.632491911860356e-16,
+          "phi_gradient_jump_after_smooth_drift_linf": 8.454029548238606e-15,
+          "phi_hessian_jump_linf": 1.5259122264354996e-10,
+          "W_value_jump_after_smooth_drift_linf": 3.818882498909599e-14,
+          "W_gradient_jump_after_smooth_drift_linf": 2.41237338042688e-13,
+          "W_hessian_jump_linf": 8.381116245459452e-09,
+          "physical_gamma_jump_after_smooth_drift_linf": 1.3272403696586443e-11,
+          "physical_K_cov_raw_jump_linf": 1.5038517631182913e-07,
+          "one_sided_selector": {
+            "left_H_linf": 1.6720526307128113e-12,
+            "right_H_linf": 9.984342279434169e-14,
+            "H_jump_linf": 1.6575684661961238e-12,
+            "left_M_norm_linf": 2.4014384125928274e-11,
+            "right_M_norm_linf": 2.401094741742242e-11,
+            "M_covector_jump_linf": 2.8961020314110945e-13
+          }
+        }
+      ]
+    }
+  ],
+  "one_sided_note": "Selectors use the CTT operator only to characterize one-sided represented limits, not as independent physical evidence. Value and gradient limits subtract trapezoidal smooth radial drift; Hessian and K jumps are raw and retain O(epsilon) smooth drift.",
+  "qualification": "Finite directions/steps only. Finite C2 mismatches and roundoff floors are recorded, not replaced by a generic C2 claim. Very small FD steps can amplify metric-value cancellation. Smooth export coefficients are unchanged; no solve or evolution was run.",
+  "source_sha256": {
+    "python/hyperboloidal_binary_sampler.py": "c5cf54f0ca1a7ef4eaac3e5eb47ed149c6aa6d50a43423aa2b42dc092f245bce",
+    "python/hyperboloidal_binary_solver.py": "1d843050cb29c0ee7b1df4a3798f3d55b07ead38d05f86e3180b0019430d8997",
+    "python/hyperboloidal_curved.py": "4289af3d1bbcf7373f2079ddf1a263b4e4ba7f66409d7f5a3fd6075855901749",
+    "python/hyperboloidal_curved_verify.py": "a82890bc2f985c0a35bdb625b8c662c957b0306e40a40ffc285c70b396a437d4",
+    "python/hyperboloidal_evolution_export.py": "05263c5a9351e2ea09331d50d3a5dcf4d008cbbb20e3d47cdf383b5629bd9d10",
+    "python/hyperboloidal_fastflow.py": "2fa04b5a5a3db230a2f1173d3f5f2c7e5a896278a7063d41c8a2f0d6cabe1f5f",
+    "python/hyperboloidal_grid.py": "a0ad2942651efc2f6083e81000a40c01cffe6656548804ea20d513b1f95df096",
+    "python/hyperboloidal_hawking.py": "6afaa2ac8d5a4711084020ceca4c47574942f09c2403aab35d299df235525519",
+    "python/hyperboloidal_hispid.py": "3a251e69cca0d8f864c4dce73fd8d9dcd717f116d45bedb12d92a507417aaa27",
+    "python/hyperboloidal_prolate.py": "9cdccc1c1846bcb9f9efddfd10b4940c8b802c6d3593aa7e4d95105686df7b72",
+    "python/hyperboloidal_puncture_log.py": "3e40fc8b6e6b5117f070d884230b63376122ebde8041890a35411ba60f0eaca4",
+    "python/hyperboloidal_radial.py": "ff66022dfd99896693278d721b23c461d78b521c1ca03829ae5f15327097c82c",
+    "python/hyperboloidal_reference.py": "cef7a22b9d55ff5ca3f02e0705a415197d7383d9d066046b13e85e2b5c1ca753",
+    "python/hyperboloidal_solver.py": "c832acd49f2c3f466e471911c28af63e34ecfb2a51cf0e8c3128d2b5a89f7efc",
+    "python/hyperboloidal_spherical_patch.py": "f82212122a1e75439caffa149d12c0532a86982169389c7f0eef353d26f748db",
+    "python/hyperboloidal_vector_background.py": "aa063b221a23369c64eef28c1380b26d6a5d3f5315ebbe484915f9a304a6815f",
+    "python/hyperboloidal_verify.py": "c8ccca793eb3792476a178cf582866da233edc277eb09de594808dc3e0deb8cd",
+    "build-hyperboloidal/all-shell-joins-audit/audit.py": "46e640530eb822ea48a1ba8ab3db848697531a57086ee5c5695e9d4cc52dad0e",
+    "src/hyperboloidal_hispid_bridge.cpp": "04c9467ce448c73963843e96732fc1e8be1a66a98cf444767d55e1f76c950356",
+    "src/HiSpID_geometry_kernels.hpp": "1b1532f47910bcef8bde3e1f72ae19b999874fb8a1b604085cbd44e5c1e1f338",
+    "src/HiSpID_geometry_types.hpp": "35ddf5e46531a1ff526ac67c3d63cf0d87e4fd5b178dda6b236c3bf9934e4753",
+    "src/HiSpID_jets.hpp": "ab752f453e6a6fa16cb861edba6cb9736f48a34719e6a81091154611ef4b6449",
+    "src/HiSpID_trumpet.hpp": "48ed6a44cc5fe84d914361956ef87fb542cba58408f7ab4d017422ea52146789",
+    "include/HiSpID.h": "1ca44210c17ceddab1cdf3eea88f12bb1b79ca1a7f3b3b396ab5c6a4105b9a0a"
+  },
+  "source_changes_during_audit": {},
+  "native_bridge_sha256": "59d8be4b429250bcbb32c455a2a84fc86123bd50d2085793637e73ed63f37a62",
+  "elapsed_seconds": 23.290450916999998
+}

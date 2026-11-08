@@ -1,0 +1,206 @@
+{
+  "status": "two-resolution numerical evidence, not asymptotic-order or evolution qualification",
+  "script_sha256": "b34fdb85f9831b36fe478c2a611663a9e75f984bf890b96a922608c4ae81839d",
+  "mass_scale": "total input seed mass",
+  "M0": 0.3333333333333333,
+  "k": 0.10116863541976967,
+  "coordinate": "rho/(k*M0)",
+  "constraint_units": "M0^2 times physical inverse-length-squared constraints",
+  "observer_base_step": 2.5e-05,
+  "samples_per_radius": 6,
+  "rho_over_kM": [
+    0.05930691834583668,
+    0.11861383669167336,
+    0.17792075503751004,
+    0.24612371113522222,
+    0.2965345917291834,
+    0.37066823966147927,
+    0.5041088059396118,
+    0.7413364793229585,
+    1.037871071052142,
+    1.2157918260896519,
+    1.7792075503751001
+  ],
+  "curves": [
+    {
+      "configuration": {
+        "binary": {
+          "total_mass": 0.3333333333333333,
+          "separation_over_mass": 12.0,
+          "chi": 0.7
+        },
+        "core": {
+          "radial_points": 40,
+          "polar_points": 52,
+          "mmax": 4,
+          "azimuth_points": 25,
+          "transverse_radius": 0.5,
+          "radial_stretch": 0.2,
+          "polar_stretch": 2.0,
+          "focus_order": 1
+        },
+        "shell": {
+          "radial_points": 36,
+          "lmax": 8,
+          "radial_bounds": [
+            0.4,
+            0.45,
+            0.6,
+            0.6402906611935943,
+            0.7302179958951958,
+            0.83,
+            0.9,
+            0.94,
+            0.97,
+            1.0
+          ]
+        },
+        "free_data": {
+          "outer_window": [
+            0.45,
+            0.6
+          ],
+          "companion_window": [
+            0.015,
+            0.04
+          ],
+          "background_vector": "core-zero",
+          "scalar_seed": "sum",
+          "scalar_outer_window": [
+            0.6,
+            0.6402906611935943
+          ],
+          "companion_profile": "rational4"
+        },
+        "core_log_profile": "global",
+        "sampling": {
+          "blend_radii": [
+            0.41,
+            0.49
+          ]
+        }
+      },
+      "hashes": {
+        "archive": "10930089d165844cf2a1be32b75d703448e6cac1eb558ae0ad80b293f2a715fa",
+        "report": "4ae244ccca4253ca0215c1f12c79524f093b37460d5afbefa0d7b3eb7c9bd710",
+        "profiles": "ddce25fbd9a70948ee73f3e3dde7bb3852e8f056882e1e7dfe88322bf61cd927"
+      },
+      "M2_H": [
+        1.0600887018085023e-06,
+        7.323753142508672e-06,
+        1.6974291431548494e-05,
+        1.8569425039712446e-05,
+        2.883052402073242e-05,
+        3.239687563490652e-05,
+        3.61431155073946e-05,
+        2.7233735260007164e-05,
+        2.833288087621276e-05,
+        3.228746341675063e-05,
+        2.0269051188135363e-05
+      ],
+      "M2_Mnorm": [
+        2.918912497472516e-06,
+        7.397506091338795e-05,
+        0.00025016949557757383,
+        0.00039763601415611686,
+        0.00043225616701257207,
+        0.0003783822430020148,
+        0.0002231848199134399,
+        9.923531493878846e-05,
+        4.277111857393284e-05,
+        4.623770208971046e-05,
+        1.5390286686097178e-05
+      ]
+    },
+    {
+      "configuration": {
+        "binary": {
+          "total_mass": 0.3333333333333333,
+          "separation_over_mass": 12.0,
+          "chi": 0.7
+        },
+        "core": {
+          "radial_points": 56,
+          "polar_points": 72,
+          "mmax": 6,
+          "azimuth_points": 33,
+          "transverse_radius": 0.5,
+          "radial_stretch": 0.2,
+          "polar_stretch": 2.0,
+          "focus_order": 1
+        },
+        "shell": {
+          "radial_points": 44,
+          "lmax": 10,
+          "radial_bounds": [
+            0.4,
+            0.45,
+            0.6,
+            0.6402906611935943,
+            0.7302179958951958,
+            0.83,
+            0.9,
+            0.94,
+            0.97,
+            1.0
+          ]
+        },
+        "free_data": {
+          "outer_window": [
+            0.45,
+            0.6
+          ],
+          "companion_window": [
+            0.015,
+            0.04
+          ],
+          "background_vector": "core-zero",
+          "scalar_seed": "sum",
+          "scalar_outer_window": [
+            0.6,
+            0.6402906611935943
+          ],
+          "companion_profile": "rational4"
+        },
+        "core_log_profile": "global",
+        "sampling": {
+          "blend_radii": [
+            0.41,
+            0.49
+          ]
+        }
+      },
+      "hashes": {
+        "archive": "b08c8161acbf1d870dc8a91b7d2b590f26f7e53447153e2c4659e965fedf1d11",
+        "report": "64ee3f6c05703f3749055a7a6278976cd862d0e4ecd958bdacfc6ba0a417e587",
+        "profiles": "6e46a04f793226f2ce7112e7494caba86dffb42cbcd99ceca529bbe6822a7006"
+      },
+      "M2_H": [
+        3.571461523311904e-07,
+        4.5843995750200543e-07,
+        1.1385208141688627e-06,
+        3.2446860504828673e-06,
+        3.306825293098509e-06,
+        6.055145912379581e-06,
+        9.076366272564584e-06,
+        1.0890569462943903e-05,
+        1.0134263283004571e-05,
+        6.851201389027986e-06,
+        5.397288624251006e-06
+      ],
+      "M2_Mnorm": [
+        1.1658495554852616e-06,
+        5.356083283948156e-06,
+        1.3521651079943009e-05,
+        2.9723239945383434e-05,
+        3.222346721437372e-05,
+        2.939691412701522e-05,
+        2.8181959794430107e-05,
+        2.1142412110310763e-05,
+        1.998020802502271e-05,
+        1.7830466089421148e-05,
+        1.1156960391928803e-05
+      ]
+    }
+  ]
+}

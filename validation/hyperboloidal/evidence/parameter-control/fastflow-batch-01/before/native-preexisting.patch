@@ -1,0 +1,41 @@
+diff --git a/src/z4c/fastflow.cpp b/src/z4c/fastflow.cpp
+index a9ae35652..c2b4b685f 100644
+--- a/src/z4c/fastflow.cpp
++++ b/src/z4c/fastflow.cpp
+@@ -766,6 +766,16 @@ FastFlow::Result FastFlow::GetResult() const {
+   return out;
+ }
+ 
++FastFlowSurface FastFlow::GetSurface() {
++  FastFlowSurface out;
++  if(!ah_found)return out;
++  a0.template sync<HostMemSpace>();ac.template sync<HostMemSpace>();as.template sync<HostMemSpace>();
++  out.lmax=lmax;for(int i=0;i<3;++i)out.center[i]=center[i];
++  for(int i=0;i<lmax1;++i)out.a0.push_back(a0.h_view(i));
++  for(int i=0;i<lmpoints;++i){out.ac.push_back(ac.h_view(i));out.as.push_back(as.h_view(i));}
++  out.Bound();return out;
++}
++
+ //----------------------------------------------------------------------------------------
+ //! \fn void FastFlow::FastFlowLoop()
+ //! \brief Fast Flow loop for horizon n.
+diff --git a/src/z4c/fastflow.hpp b/src/z4c/fastflow.hpp
+index 3f2f00d97..6698b3cca 100644
+--- a/src/z4c/fastflow.hpp
++++ b/src/z4c/fastflow.hpp
+@@ -21,6 +21,7 @@
+ #include "geodesic-grid/gauss_legendre.hpp"
+ #include "z4c_macros.hpp"
+ #include "z4c/horizon_geometry.hpp"
++#include "z4c/fastflow_surface.hpp"
+ 
+ // Forward declaration
+ class Mesh;
+@@ -58,6 +59,7 @@ class FastFlow {
+     Real last_expansion_rms, last_mean_radius, last_max_radius;
+   };
+   Result GetResult() const;
++  FastFlowSurface GetSurface(); // Empty unless the current search succeeded.
+ 
+   // Default Destructor for FastFlow object (closes output file)
+   ~FastFlow();

@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/bin/python",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-core-zero-pilot-coupled-n12-01/source_snapshot/validation/hyperboloidal/audit_coupled_initial.py",
+    "--solution",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-core-zero-pilot/solution.npz",
+    "--output",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-core-zero-pilot-coupled-n12-01/run",
+    "--sampler-factory",
+    "hyperboloidal_evolution_export:binary_archive_exporter"
+  ],
+  "environment": {
+    "PYTHONPATH": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-core-zero-pilot-coupled-n12-01/source_snapshot/python",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  }
+}

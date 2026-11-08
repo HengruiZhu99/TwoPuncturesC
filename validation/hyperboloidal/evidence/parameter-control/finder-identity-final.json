@@ -1,0 +1,60 @@
+{
+  "baseline": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/fine-baseline-l32-n40-accepted/horizons.json",
+  "baseline_sha256": "5e649b5f8c83eeff088957deb4cb5844e09cf32f75af50a21996afda05b98c13",
+  "expected_library_sha256": "ef2342292ea14a961afb1f889b91945fb64c7f4f8b9e8df5d95a970237c1614e",
+  "expected_adapter_sha256": {
+    "python/hyperboloidal_fastflow.py": "0ff39dec06e01c8591d81c5af0eec52ef0f2032ac9e5980e2d3f4df1f3ecd725",
+    "validation/hyperboloidal/measure_binary_horizons.py": "ed13fdeee53cf127546b0835c1b1eed710b853caa613d9bfe1b7e975847ee6b5"
+  },
+  "expected_dependencies_sha256": "97bc23e989a7131b255f9d9ce73b1822e017e49daac45ab626b5d549a0d18165",
+  "status": "pass",
+  "measurements": [
+    {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/calibration-01/evaluation-01/horizons/horizons.json",
+      "sha256": "c5c5acb659f3c3c830c36c4a4eaf9cbace0aa06347ccfca8149448c680d757e0",
+      "complete": true,
+      "matched": true,
+      "errors": [],
+      "native_library_sha256": "ef2342292ea14a961afb1f889b91945fb64c7f4f8b9e8df5d95a970237c1614e"
+    },
+    {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/calibration-01/evaluation-02/horizons/horizons.json",
+      "sha256": "5a8491d2c13131fb11620de1513295e8553f05d74bd96bfd95d91784226def7f",
+      "complete": true,
+      "matched": true,
+      "errors": [],
+      "native_library_sha256": "ef2342292ea14a961afb1f889b91945fb64c7f4f8b9e8df5d95a970237c1614e"
+    },
+    {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/final-fine-angular-l36-n48-01/horizons.json",
+      "sha256": "be009b94aa8b7bc35d10c3f11c166539e2ee92f006d801371e8870d747bc58f6",
+      "complete": true,
+      "matched": true,
+      "errors": [],
+      "native_library_sha256": "ef2342292ea14a961afb1f889b91945fb64c7f4f8b9e8df5d95a970237c1614e"
+    },
+    {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/final-middle-angular-l32-n40-01/horizons.json",
+      "sha256": "4b350082b6eeff0cfa51ab0dab5ce62ff81c2cdc55f66942ff6f4aff3c29249c",
+      "complete": true,
+      "matched": true,
+      "errors": [],
+      "native_library_sha256": "ef2342292ea14a961afb1f889b91945fb64c7f4f8b9e8df5d95a970237c1614e"
+    }
+  ],
+  "references": [
+    {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/finder-and-adapter-identity-calibration-final.json",
+      "sha256": "ccad693cc8ade3c597f05904a6016afd075ff5e4f7af4622adc832574de77dff"
+    },
+    {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/final-fine-angular-l36-n48-01-identity.json",
+      "sha256": "cf1da5500158f57947bcd9abcd061fb167c0729b32bd1311b1ae17e3c79313fe"
+    },
+    {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/final-middle-angular-l32-n40-01-identity.json",
+      "sha256": "112c6a825bbfc8754641d945b00a60a3922630bf29ba19d92a596593859774d8"
+    }
+  ],
+  "scope": "Both calibration evaluations and both final angular/grid comparison measurements: identical native finder library, all dependencies, and Python finder adapter/measurement driver. All eight horizons completed; no runtime source changes."
+}

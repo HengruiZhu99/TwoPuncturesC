@@ -1,0 +1,379 @@
+{"iteration": 0, "residual_linf": 0.01506802636438124, "residual_l2": 0.19437095150663078, "stopping_criterion": "native", "elapsed_seconds": 38.996232084}
+{"iteration": 1, "residual_linf": 1.4906415562981612e-05, "residual_l2": 0.0001913102212264823, "stopping_criterion": "native", "elapsed_seconds": 76.867351834}
+{"iteration": 2, "residual_linf": 1.9714901955195388e-08, "residual_l2": 2.1220546429112237e-08, "stopping_criterion": "native", "elapsed_seconds": 170.161571875}
+{"event": "linear_progress", "iteration": 2, "operator_calls": 50, "elapsed_seconds": 233.588266708}
+{"iteration": 3, "residual_linf": 9.082954668076638e-09, "residual_l2": 1.1656081896101073e-08, "stopping_criterion": "native", "elapsed_seconds": 296.11785349999997}
+{
+  "configuration": {
+    "binary": {
+      "total_mass": 0.3333333333333333,
+      "separation_over_mass": 12.0,
+      "chi": 0.7
+    },
+    "core": {
+      "radial_points": 48,
+      "polar_points": 62,
+      "mmax": 5,
+      "azimuth_points": 29,
+      "transverse_radius": 0.5,
+      "radial_stretch": 0.2,
+      "polar_stretch": 2.0,
+      "focus_order": 1,
+      "constrained_low_modes": true,
+      "low_mode_fields": "vector"
+    },
+    "shell": {
+      "radial_points": 44,
+      "lmax": 10,
+      "radial_bounds": [
+        0.4,
+        0.45,
+        0.6,
+        0.6402906611935943,
+        0.7302179958951958,
+        0.83,
+        0.9,
+        0.94,
+        0.97,
+        1.0
+      ]
+    },
+    "free_data": {
+      "outer_window": [
+        0.45,
+        0.6
+      ],
+      "companion_window": [
+        0.015,
+        0.04
+      ],
+      "background_vector": "core-zero",
+      "scalar_seed": "sum",
+      "scalar_outer_window": [
+        0.6,
+        0.6402906611935943
+      ],
+      "companion_profile": "rational4"
+    },
+    "core_log_profile": "global",
+    "sampling": {
+      "blend_radii": [
+        0.41,
+        0.49
+      ]
+    },
+    "seed_parameters": {
+      "masses": [
+        0.1649380717799399,
+        0.16493807177836434
+      ],
+      "dimensionless_spins": [
+        [
+          0.0,
+          0.0,
+          0.7147464059676826
+        ],
+        [
+          0.0,
+          0.0,
+          0.7147464059813445
+        ]
+      ],
+      "orbital_momenta": [
+        [
+          -0.00015432098765432098,
+          0.027298887251169655,
+          0.0
+        ],
+        [
+          0.00015432098765432098,
+          -0.027298887251169655,
+          -0.0
+        ]
+      ]
+    }
+  },
+  "orbit": {
+    "total_rest_seed_mass": 0.32987614355830425,
+    "separation": 4.0,
+    "input_orbital_angular_momentum": 0.10919554900467862,
+    "input_spin_angular_momentum": 0.03888873372520221,
+    "input_total_angular_momentum": 0.14808428272988083,
+    "tangential_order": "3.5PN equal aligned Eq. A2, arXiv:1810.00036",
+    "radial_order": "leading quadrupole radiation reaction",
+    "calibration": "measured charges and controller acceptance are recorded separately",
+    "eccentricity": null,
+    "reference_mass_scale": 0.3333333333333333,
+    "seed_masses": [
+      0.1649380717799399,
+      0.16493807177836434
+    ],
+    "seed_dimensionless_spins": [
+      [
+        0.0,
+        0.0,
+        0.7147464059676826
+      ],
+      [
+        0.0,
+        0.0,
+        0.7147464059813445
+      ]
+    ],
+    "physical_orbital_momenta": [
+      [
+        -0.00015432098765432098,
+        0.027298887251169655,
+        0.0
+      ],
+      [
+        0.00015432098765432098,
+        -0.027298887251169655,
+        -0.0
+      ]
+    ],
+    "input_orbital_angular_momentum_vector": [
+      0.0,
+      0.0,
+      0.10919554900467862
+    ],
+    "input_spin_angular_momentum_vector": [
+      0.0,
+      0.0,
+      0.03888873372520221
+    ],
+    "parameter_control": "independent seed parameters; reference positions, layer and slicing unchanged",
+    "pn_reference_chi": 0.7,
+    "pn_reference_velocity": [
+      -0.0009137495127780268,
+      0.16163935511489788,
+      0.0
+    ],
+    "separation_over_reference_mass": 12.0,
+    "separation_over_seed_mass_sum": 12.125763193581825,
+    "pn_reference_radial_momentum": -0.00015432098765432098,
+    "pn_reference_tangential_momentum": 0.027298887251169655
+  },
+  "unknowns": 322608,
+  "core_points": 86304,
+  "shell_points": 138996,
+  "scalar_split": "full native unboosted Liu phi0 with analytic jets",
+  "vector_split": "analytic fixed local logarithmic parametrix plus solved remainder",
+  "orbital_seed": "unboosted Liu metric/spin seeds plus curved-trace-projected contravariant Bowen-York orbital momentum; reported PN velocity is not applied to the metric",
+  "equation": "unmodified curved vacuum CTT; no inner source suppression or metric flattening",
+  "stopping": "native",
+  "tolerance": 1e-08,
+  "initial_archive": "build-hyperboloidal/parameter-control/calibration-01/evaluation-02/solve/solution.npz",
+  "initial_archive_sha256": "5b96bb9c030673b9438c2c75aefd3fd80006c0f8034b59481f666d5613efa27b",
+  "initialization_kind": "default or same-physics representation continuation",
+  "native_krylov_sha256": "201be1ef6675cae4b4e8228226dd8fc508bb30e1fc4daf1f0f5cf0ed0d826b8f",
+  "native_bridge_sha256": "59d8be4b429250bcbb32c455a2a84fc86123bd50d2085793637e73ed63f37a62",
+  "status": "converged",
+  "seconds": 297.879833917,
+  "physical_residuals": {
+    "physical_H_linf": 0.000335091305168038,
+    "physical_M_covector_linf": 0.26295162103648806,
+    "boundary_linf": 1.0263990357639585e-07
+  },
+  "native_weighted_linf": 9.082954668076638e-09,
+  "minimum_phi": 0.9999927984357543,
+  "source_changes_during_run": {},
+  "vector_boundary": {
+    "mode": "core-zero",
+    "unknown_outer_boundary": "zero Cartesian vector correction",
+    "total_outer_boundary": "W=-v_core*x",
+    "qualification": "explicit vector boundary free data; no curved-binary gauge equivalence is asserted",
+    "core_dilation": 199.8405270279532
+  },
+  "scalar_seed": {
+    "mode": "sum",
+    "inner_formula": "psi_compact=(1+sum((psi_native_a-1)))/sqrt(k)",
+    "native_formula_source": "src/HiSpID_geometry_kernels.hpp:255, background_geometry",
+    "outer_matching": "phi0=1+Fs*(sqrt(Omega)*psi_seed-1); scalar Fs may differ from metric F",
+    "qualification": "analytic scalar split only; exact correction shift preserves total phi, continuum equations, and physical export",
+    "outer_window": [
+      0.6,
+      0.6402906611935943
+    ]
+  },
+  "scalar_outer_window": [
+    0.6,
+    0.6402906611935943
+  ],
+  "companion_free_data": {
+    "profile": "rational4",
+    "window": [
+      0.015,
+      0.04
+    ],
+    "length": 0.0275,
+    "formula": "f_A=rho_B^4/(rho_B^4+(L/d)^4*rho_A^4), L=(lo+hi)/2",
+    "qualification": "physical constraint free-data choice, not analytic split equivalence; no PDE/source attenuation"
+  },
+  "vector_log_split": {
+    "profile": "compact",
+    "window": [
+      0.005,
+      0.012
+    ],
+    "log_scale": 0.005,
+    "qualification": "analytic vector split only; shift the correction by old_Wlog-new_Wlog, including derivatives, to preserve physical data"
+  },
+  "core_vector_log_split": {
+    "profile": "global",
+    "window": [
+      0.005,
+      0.012
+    ],
+    "log_scale": 0.005,
+    "qualification": "analytic vector split only; raw sum times global scalar cutoff; exact old_Wlog-new_Wlog correction shift preserves physical data",
+    "global_window": [
+      0.6,
+      0.6402906611935943
+    ],
+    "window_source": "resolved scalar_outer_window; no local vector taper"
+  },
+  "puncture_regularity": {
+    "basis": "scalar retains the original focus-order-one basis; vector q^m/D^max(m-1,1)",
+    "constrained_component_names": [
+      "W_x",
+      "W_y",
+      "W_z"
+    ],
+    "condition_linf": 1.941544637913794e-14,
+    "raw_conditions": [
+      [
+        5.714413370284454e-17,
+        1.9657739691160664e-15,
+        1.001833662128724e-23
+      ],
+      [
+        -1.9160022923385074e-14,
+        -4.519089910186541e-15,
+        1.649180391729216e-20
+      ],
+      [
+        4.3570482417436353e-20,
+        -4.7658179598501654e-20,
+        -4.243679776205542e-15
+      ],
+      [
+        -5.579231544804649e-17,
+        -1.929571822943949e-15,
+        2.7938732506386895e-24
+      ],
+      [
+        -1.941544637913794e-14,
+        -4.518908215761482e-15,
+        -3.996681822705964e-20
+      ],
+      [
+        -1.3945735562894051e-21,
+        4.732350538515283e-20,
+        -4.238993005528229e-15
+      ],
+      [
+        -7.392866369664232e-12,
+        -1.459377763891003e-10,
+        1.445529114641018e-19
+      ],
+      [
+        -6.589885664563956e-12,
+        -1.718884836455378e-10,
+        5.901292609503208e-20
+      ]
+    ],
+    "condition_metadata": [
+      {
+        "index": [
+          0,
+          0,
+          0
+        ],
+        "mode": 0,
+        "side": -1,
+        "kind": "value",
+        "scale": 1.0
+      },
+      {
+        "index": [
+          0,
+          0,
+          1
+        ],
+        "mode": 1,
+        "side": -1,
+        "kind": "value",
+        "scale": 1.0
+      },
+      {
+        "index": [
+          0,
+          0,
+          2
+        ],
+        "mode": -1,
+        "side": -1,
+        "kind": "value",
+        "scale": 1.0
+      },
+      {
+        "index": [
+          0,
+          61,
+          0
+        ],
+        "mode": 0,
+        "side": 1,
+        "kind": "value",
+        "scale": 1.0
+      },
+      {
+        "index": [
+          0,
+          61,
+          1
+        ],
+        "mode": 1,
+        "side": 1,
+        "kind": "value",
+        "scale": 1.0
+      },
+      {
+        "index": [
+          0,
+          61,
+          2
+        ],
+        "mode": -1,
+        "side": 1,
+        "kind": "value",
+        "scale": 1.0
+      },
+      {
+        "index": [
+          1,
+          0,
+          0
+        ],
+        "mode": 0,
+        "side": -1,
+        "kind": "direction",
+        "scale": 2.0458888836609807e-06
+      },
+      {
+        "index": [
+          1,
+          61,
+          0
+        ],
+        "mode": 0,
+        "side": 1,
+        "kind": "direction",
+        "scale": 2.045888883661149e-06
+      }
+    ],
+    "qualification": "homogeneous focus tau accuracy, not a physical constraint or puncture-limit error bound"
+  },
+  "physical_qualification": "not established by nonlinear stopping; independent off-grid constraint, refinement, horizon, and evolution-boundary audits required"
+}

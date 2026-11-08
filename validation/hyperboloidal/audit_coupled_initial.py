@@ -3,6 +3,8 @@ from pathlib import Path
 import argparse
 import hashlib
 import json
+import importlib
+import inspect
 import os
 import selectors
 import subprocess
@@ -21,7 +23,11 @@ def fill(sampler,positions,native):
     out=np.array(native,copy=True)
     ti,tj=np.triu_indices(3)
     for start in range(0,len(positions),4096):
-        stop=min(start+4096,len(positions));f=sampler.conformal(positions[start:stop])
+        stop=min(start+4096,len(positions))
+        if hasattr(sampler,'evolution_fields'):
+            out[start:stop]=sampler.evolution_fields(positions[start:stop],native[start:stop])
+            continue
+        f=sampler.conformal(positions[start:stop])
         out[start:stop,0]=f['bar_chi']
         out[start:stop,1:7]=0
         out[start:stop,7:13]=f['bar_A'][:,ti,tj]
@@ -43,6 +49,8 @@ def parse_arguments(argv=None):
     parser.add_argument('--kokkos-source',type=Path,default=KOKKOS_SOURCE)
     parser.add_argument('--kokkos-build',type=Path,default=KOKKOS_BUILD)
     parser.add_argument('--compiler',default='mpicxx')
+    parser.add_argument('--sampler-factory',
+                        help='optional module:callable(solution_path) returning a general evolution exporter')
     parser.add_argument('--configuration',type=Path,
                         help='actual key=value .cfg input, not the emitted configuration.txt identity')
     args=parser.parse_args(argv)
@@ -72,10 +80,21 @@ def main():
             audit_driver_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             sampler_sha256=hashlib.sha256(Path(hyperboloidal_verify.__file__).read_bytes()).hexdigest())
         (args.output/'build-provenance.json').write_text(json.dumps(provenance,indent=2)+'\n')
-        data=np.load(args.solution);ref=SchwarzschildReference()
-        grid=SphericalChebyshevGrid(data['bounds'],int(data['n']),int(data['lmax']))
-        sampler=FlatCTTSampler(grid,data['solution'],[Puncture(ref.c)],ref.free_data,
-                              outer_chart=bool(data['outer_chart']))
+        if args.sampler_factory:
+            module_name,function_name=args.sampler_factory.split(':',1)
+            module=importlib.import_module(module_name)
+            sampler=getattr(module,function_name)(args.solution)
+            if not hasattr(sampler,'evolution_fields'):
+                raise TypeError('general sampler factory must return an evolution_fields exporter')
+            provenance.update(sampler_factory=args.sampler_factory,
+                factory_sha256=hashlib.sha256(Path(module.__file__).read_bytes()).hexdigest(),
+                exporter_sha256=hashlib.sha256(Path(inspect.getfile(type(sampler))).read_bytes()).hexdigest())
+            (args.output/'build-provenance.json').write_text(json.dumps(provenance,indent=2)+'\n')
+        else:
+            data=np.load(args.solution);ref=SchwarzschildReference()
+            grid=SphericalChebyshevGrid(data['bounds'],int(data['n']),int(data['lmax']))
+            sampler=FlatCTTSampler(grid,data['solution'],[Puncture(ref.c)],ref.free_data,
+                                  outer_chart=bool(data['outer_chart']))
         process=subprocess.Popen([str(binary),str(copied_configuration),str(args.output)],
             stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1)
         selector=selectors.DefaultSelector();selector.register(process.stdout,selectors.EVENT_READ)
@@ -97,11 +116,13 @@ def main():
                         edge=np.fromfile(args.output/'native-boundary.bin').reshape(-1,31)
                         solved=fill(sampler,points,native);solved_edge=fill(sampler,surface,edge)
                         solved.tofile(args.output/'solved-fields.bin');solved_edge.tofile(args.output/'solved-boundary.bin')
+                        export_metadata=dict(geometry_fields='chi,Abar[6],K+3 from all-m solution; determinant-one flat metric; Theta/Lambda/B/D/J zero',
+                            gauge='native lapse and shift retained at identical actual grid nodes; no spherical projection of solved data')
+                        export_metadata.update(getattr(sampler,'export_metadata',{}))
                         (args.output/'export.json').write_text(json.dumps(dict(minimum_chi=float(solved[:,0].min()),
                             max_field_absolute_difference=float(np.max(abs(solved-native))),
                             max_surface_absolute_difference=float(np.max(abs(solved_edge-edge))),
-                            geometry_fields='chi,Abar[6],K+3 from all-m solution; determinant-one flat metric; Theta/Lambda/B/D/J zero',
-                            gauge='native lapse and shift retained at identical actual grid nodes; no spherical projection of solved data'),indent=2)+'\n')
+                            **export_metadata),indent=2)+'\n')
                         process.stdin.write('RUN\n');process.stdin.flush()
                 if process.poll() is not None:
                     rest=process.stdout.read();log.write(rest)
@@ -133,7 +154,7 @@ def main():
             max_normalized=float(np.max(abs(a-b)/(1+abs(a)))),max_by_field=np.max(abs(a-b),axis=0).tolist())
         result=dict(status='completed',seconds=time.monotonic()-started,topology=topology,
             metrics=metrics,rhs_comparison=comparisons,
-            qualification='Two complete current CPU SphericalTransfer3D RHS evaluations on actual N12 SMR+shell nodes, including surface reconstruction, adjacent rows, angular/mixed derivatives, interface interpolation, shift-normal closure and KO=.1. No time evolution and no resident-device/MPI execution qualification. This solved Schwarzschild fixture does not test generic binary/non-spherical disturbances.')
+            qualification='Two complete current CPU SphericalTransfer3D RHS evaluations on actual N12 SMR+shell nodes, including surface reconstruction, adjacent rows, angular/mixed derivatives, interface interpolation, shift-normal closure and KO=.1. No time evolution and no resident-device/MPI execution qualification. Native Schwarzschild RHS differences are comparisons, not binary truncation-error estimates. A Schwarzschild fixture does not qualify generic binary disturbances.')
         (args.output/'result.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
         print(json.dumps(dict(status='completed',seconds=result['seconds'],metrics=metrics),indent=2),flush=True)
     except Exception as error:

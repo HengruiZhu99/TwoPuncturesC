@@ -1,0 +1,295 @@
+{
+  "compact_scale_k": 0.10116863541976967,
+  "puncture_half_separation": 0.20233727083953934,
+  "points": 32353,
+  "distinct_positions": 32353,
+  "family_counts": {
+    "fixed_r_physical_angle": 5994,
+    "radial_mid_native_polar": 5648,
+    "radial_mid_polar_mid": 5732,
+    "radial_mid_fixed_angle": 3678,
+    "fixed_r_polar_mid": 3240,
+    "fixed_r_polar_cap": 7104,
+    "two_puncture_neighborhood": 660,
+    "interpuncture_rod": 297
+  },
+  "maximum_selector_points": 45000,
+  "maximum_independent_extrema": 24,
+  "observer_steps": [
+    0.0002,
+    0.0001,
+    5e-05,
+    2.5e-05
+  ],
+  "probe_policy": "One shared union across all declared core resolutions; exact radial computational midpoints, polar root/midpoint/end-cap coverage, fixed/shrinking physical angles, both punctures, t=0 rod; no symmetry projection.",
+  "qualification": "Finite bounded sample coverage, not global bounds or acceptance.",
+  "configurations": [
+    {
+      "binary": {
+        "total_mass": 0.3333333333333333,
+        "separation_over_mass": 12.0,
+        "chi": 0.7
+      },
+      "core": {
+        "radial_points": 48,
+        "polar_points": 62,
+        "mmax": 5,
+        "azimuth_points": 29,
+        "transverse_radius": 0.5,
+        "radial_stretch": 0.2,
+        "polar_stretch": 2.0,
+        "focus_order": 1,
+        "constrained_low_modes": true,
+        "low_mode_fields": "vector"
+      },
+      "shell": {
+        "radial_points": 44,
+        "lmax": 10,
+        "radial_bounds": [
+          0.4,
+          0.45,
+          0.6,
+          0.6402906611935943,
+          0.7302179958951958,
+          0.83,
+          0.9,
+          0.94,
+          0.97,
+          1.0
+        ]
+      },
+      "free_data": {
+        "outer_window": [
+          0.45,
+          0.6
+        ],
+        "companion_window": [
+          0.015,
+          0.04
+        ],
+        "background_vector": "core-zero",
+        "scalar_seed": "sum",
+        "scalar_outer_window": [
+          0.6,
+          0.6402906611935943
+        ],
+        "companion_profile": "rational4"
+      },
+      "core_log_profile": "global",
+      "sampling": {
+        "blend_radii": [
+          0.41,
+          0.49
+        ]
+      },
+      "seed_parameters": {
+        "masses": [
+          0.1649380717799399,
+          0.16493807177836434
+        ],
+        "dimensionless_spins": [
+          [
+            0.0,
+            0.0,
+            0.7147464059676826
+          ],
+          [
+            0.0,
+            0.0,
+            0.7147464059813445
+          ]
+        ],
+        "orbital_momenta": [
+          [
+            -0.00015432098765432098,
+            0.027298887251169655,
+            0.0
+          ],
+          [
+            0.00015432098765432098,
+            -0.027298887251169655,
+            -0.0
+          ]
+        ]
+      }
+    },
+    {
+      "binary": {
+        "total_mass": 0.3333333333333333,
+        "separation_over_mass": 12.0,
+        "chi": 0.7
+      },
+      "core": {
+        "radial_points": 56,
+        "polar_points": 72,
+        "mmax": 6,
+        "azimuth_points": 33,
+        "transverse_radius": 0.5,
+        "radial_stretch": 0.2,
+        "polar_stretch": 2.0,
+        "focus_order": 1,
+        "constrained_low_modes": true,
+        "low_mode_fields": "vector"
+      },
+      "shell": {
+        "radial_points": 44,
+        "lmax": 10,
+        "radial_bounds": [
+          0.4,
+          0.45,
+          0.6,
+          0.6402906611935943,
+          0.7302179958951958,
+          0.83,
+          0.9,
+          0.94,
+          0.97,
+          1.0
+        ]
+      },
+      "free_data": {
+        "outer_window": [
+          0.45,
+          0.6
+        ],
+        "companion_window": [
+          0.015,
+          0.04
+        ],
+        "background_vector": "core-zero",
+        "scalar_seed": "sum",
+        "scalar_outer_window": [
+          0.6,
+          0.6402906611935943
+        ],
+        "companion_profile": "rational4"
+      },
+      "core_log_profile": "global",
+      "sampling": {
+        "blend_radii": [
+          0.41,
+          0.49
+        ]
+      },
+      "seed_parameters": {
+        "masses": [
+          0.1649380717799399,
+          0.16493807177836434
+        ],
+        "dimensionless_spins": [
+          [
+            0.0,
+            0.0,
+            0.7147464059676826
+          ],
+          [
+            0.0,
+            0.0,
+            0.7147464059813445
+          ]
+        ],
+        "orbital_momenta": [
+          [
+            -0.00015432098765432098,
+            0.027298887251169655,
+            0.0
+          ],
+          [
+            0.00015432098765432098,
+            -0.027298887251169655,
+            -0.0
+          ]
+        ]
+      }
+    }
+  ],
+  "invariant": {
+    "binary": {
+      "total_mass": 0.3333333333333333,
+      "separation_over_mass": 12.0,
+      "chi": 0.7
+    },
+    "core": {
+      "transverse_radius": 0.5,
+      "radial_stretch": 0.2,
+      "polar_stretch": 2.0,
+      "focus_order": 1
+    },
+    "shell": {
+      "radial_points": 44,
+      "lmax": 10,
+      "radial_bounds": [
+        0.4,
+        0.45,
+        0.6,
+        0.6402906611935943,
+        0.7302179958951958,
+        0.83,
+        0.9,
+        0.94,
+        0.97,
+        1.0
+      ]
+    },
+    "free_data": {
+      "outer_window": [
+        0.45,
+        0.6
+      ],
+      "companion_window": [
+        0.015,
+        0.04
+      ],
+      "background_vector": "core-zero",
+      "scalar_seed": "sum",
+      "scalar_outer_window": [
+        0.6,
+        0.6402906611935943
+      ],
+      "companion_profile": "rational4"
+    },
+    "core_log_profile": "global",
+    "sampling": {
+      "blend_radii": [
+        0.41,
+        0.49
+      ]
+    },
+    "seed_parameters": {
+      "masses": [
+        0.1649380717799399,
+        0.16493807177836434
+      ],
+      "dimensionless_spins": [
+        [
+          0.0,
+          0.0,
+          0.7147464059676826
+        ],
+        [
+          0.0,
+          0.0,
+          0.7147464059813445
+        ]
+      ],
+      "orbital_momenta": [
+        [
+          -0.00015432098765432098,
+          0.027298887251169655,
+          0.0
+        ],
+        [
+          0.00015432098765432098,
+          -0.027298887251169655,
+          -0.0
+        ]
+      ]
+    }
+  },
+  "source_configs": {
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/final-middle-configuration.json": "d12d36ea774ad9035879a86f6da550002da13f3722145ee8993ef36f565eebfa",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/calibration-01/evaluation-02/configuration.json": "ad441ef9f5235b97a5caea8046e62f77cd61e1403c53283b13666e5a427ca93e"
+  },
+  "script_sha256": "0503e4d47c002a6c112265bc8380a6f969bd8633450e21e2b4f6ee31093e2177",
+  "plan_sha256": "869c3aca09f00874d27e4f1bd7362273f55db24d1cde89e183f177f673e3b133"
+}

@@ -1,0 +1,28 @@
+# Independent compact-domain backend; does not alter inherited HiSpID targets.
+PYTHON ?= python3
+CC ?= cc
+BUILD ?= build-hyperboloidal
+BENCHMARK ?= validation/hyperboloidal/evidence/accepted/n36-l2.npz
+SHARED_FLAG := -shared
+LIB_SUFFIX := so
+ifeq ($(shell uname -s),Darwin)
+SHARED_FLAG := -dynamiclib
+LIB_SUFFIX := dylib
+endif
+KRYLOV_LIB := $(BUILD)/libHyperboloidalKrylov.$(LIB_SUFFIX)
+
+.PHONY: all test schwarzschild verify-schwarzschild
+all: $(KRYLOV_LIB)
+
+$(KRYLOV_LIB): src/PunctureKrylov.c src/PunctureKrylov_controller.inc include/PunctureKrylov.h
+	mkdir -p $(BUILD)
+	$(CC) -O2 -std=c99 -fPIC $(SHARED_FLAG) -Iinclude src/PunctureKrylov.c -o $@ -lm
+
+test: $(KRYLOV_LIB)
+	PYTHONPATH=python:validation/hyperboloidal HYPERBOLOIDAL_KRYLOV_LIBRARY=$(abspath $(KRYLOV_LIB)) HYPERBOLOIDAL_SCHWARZSCHILD_RESULT=$(abspath $(BENCHMARK)) $(PYTHON) -W error::RuntimeWarning -m unittest discover -s tests -p 'test_hyperboloidal_*.py' -v
+
+schwarzschild: $(KRYLOV_LIB)
+	PYTHONPATH=python $(PYTHON) validation/hyperboloidal/run_schwarzschild.py --library $(KRYLOV_LIB) --output $(BUILD)/schwarzschild
+
+verify-schwarzschild:
+	PYTHONPATH=python $(PYTHON) validation/hyperboloidal/validate_schwarzschild.py --input validation/hyperboloidal/evidence/accepted --output $(BUILD)/physical-validation

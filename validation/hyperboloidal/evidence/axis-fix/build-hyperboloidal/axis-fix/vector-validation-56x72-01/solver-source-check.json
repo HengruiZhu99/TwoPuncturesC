@@ -1,0 +1,32 @@
+{
+  "status": "all-solver-runtime-source-hashes-match",
+  "report_sha256": "072dd125228c39a6e08b4a8a6ac2468202fe5ef71d578904e9c15fecbffb5163",
+  "checks": {
+    "python/hyperboloidal_binary_core.py": true,
+    "python/hyperboloidal_binary_sampler.py": true,
+    "python/hyperboloidal_binary_solver.py": true,
+    "python/hyperboloidal_curved.py": true,
+    "python/hyperboloidal_curved_verify.py": true,
+    "python/hyperboloidal_evolution_export.py": true,
+    "python/hyperboloidal_fastflow.py": true,
+    "python/hyperboloidal_grid.py": true,
+    "python/hyperboloidal_hawking.py": true,
+    "python/hyperboloidal_hispid.py": true,
+    "python/hyperboloidal_prolate.py": true,
+    "python/hyperboloidal_puncture_log.py": true,
+    "python/hyperboloidal_radial.py": true,
+    "python/hyperboloidal_reference.py": true,
+    "python/hyperboloidal_solver.py": true,
+    "python/hyperboloidal_spherical_patch.py": true,
+    "python/hyperboloidal_vector_background.py": true,
+    "python/hyperboloidal_verify.py": true,
+    "src/hyperboloidal_hispid_bridge.cpp": true,
+    "src/HiSpID_geometry_kernels.hpp": true,
+    "src/HiSpID_geometry_types.hpp": true,
+    "src/HiSpID_jets.hpp": true,
+    "src/HiSpID_trumpet.hpp": true,
+    "include/HiSpID.h": true
+  },
+  "source_changes_during_solve": {},
+  "receipt_note": "Initial receipt write preceded validator directory creation and failed; source comparisons passed. This write records them once the output directory exists; no numerical rerun."
+}

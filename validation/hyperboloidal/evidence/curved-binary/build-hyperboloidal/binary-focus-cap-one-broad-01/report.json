@@ -1,0 +1,211 @@
+{
+  "configuration": {
+    "binary": {
+      "total_mass": 0.3333333333333333,
+      "separation_over_mass": 12.0,
+      "chi": 0.7
+    },
+    "core": {
+      "radial_points": 28,
+      "polar_points": 36,
+      "mmax": 4,
+      "azimuth_points": 17,
+      "transverse_radius": 0.5,
+      "radial_stretch": 0.2,
+      "polar_stretch": 2.0,
+      "focus_order": 1
+    },
+    "shell": {
+      "radial_points": 30,
+      "lmax": 4,
+      "radial_bounds": [
+        0.4,
+        0.45,
+        0.6,
+        0.6402906611935943,
+        0.7302179958951958,
+        0.83,
+        0.9,
+        0.94,
+        0.97,
+        1.0
+      ]
+    },
+    "free_data": {
+      "outer_window": [
+        0.45,
+        0.6
+      ],
+      "companion_window": [
+        0.015,
+        0.04
+      ],
+      "background_vector": "core-zero",
+      "scalar_seed": "sum",
+      "log_window": [
+        0.04,
+        0.12
+      ],
+      "log_scale": 0.005
+    }
+  },
+  "orbit": {
+    "total_rest_seed_mass": 0.3333333333333333,
+    "separation": 4.0,
+    "separation_over_mass": 12.0,
+    "chi_seed": 0.7,
+    "tangential_momentum": 0.027298887251169655,
+    "radial_momentum": -0.00015432098765432098,
+    "velocity": [
+      -0.0009137495127780268,
+      0.16163935511489788,
+      0.0
+    ],
+    "input_orbital_angular_momentum": 0.10919554900467862,
+    "input_spin_angular_momentum": 0.03888888888888888,
+    "input_total_angular_momentum": 0.1480844378935675,
+    "tangential_order": "3.5PN equal aligned Eq. A2, arXiv:1810.00036",
+    "radial_order": "leading quadrupole radiation reaction",
+    "calibration": "PN-to-Liu coordinate mapping, binary horizon charges, and eccentricity unevaluated",
+    "eccentricity": null
+  },
+  "unknowns": 63288,
+  "core_points": 17136,
+  "shell_points": 28350,
+  "scalar_split": "full native unboosted Liu phi0 with analytic jets",
+  "vector_split": "analytic fixed local logarithmic parametrix plus solved remainder",
+  "orbital_seed": "unboosted Liu metric/spin seeds plus curved-trace-projected contravariant Bowen-York orbital momentum; reported PN velocity is not applied to the metric",
+  "equation": "unmodified curved vacuum CTT; no inner source suppression or metric flattening",
+  "stopping": "native",
+  "tolerance": 1e-07,
+  "initial_archive": "build-hyperboloidal/binary-focus-cap-one-sum-01/solution.npz",
+  "native_krylov_sha256": "201be1ef6675cae4b4e8228226dd8fc508bb30e1fc4daf1f0f5cf0ed0d826b8f",
+  "native_bridge_sha256": "556f2dee29b3d7360c8f26d9b861493cc0b977af1e098af0eba5aa82f6156dd2",
+  "bridge_source_sha256": {
+    "src/hyperboloidal_hispid_bridge.cpp": "5a14e5be028aba542ae55695417e768c61c390a59f0d52a80210ea4f8d416571",
+    "src/HiSpID_geometry_kernels.hpp": "1b1532f47910bcef8bde3e1f72ae19b999874fb8a1b604085cbd44e5c1e1f338",
+    "src/HiSpID_geometry_types.hpp": "35ddf5e46531a1ff526ac67c3d63cf0d87e4fd5b178dda6b236c3bf9934e4753",
+    "src/HiSpID_jets.hpp": "ab752f453e6a6fa16cb861edba6cb9736f48a34719e6a81091154611ef4b6449",
+    "src/HiSpID_trumpet.hpp": "48ed6a44cc5fe84d914361956ef87fb542cba58408f7ab4d017422ea52146789",
+    "include/HiSpID.h": "1ca44210c17ceddab1cdf3eea88f12bb1b79ca1a7f3b3b396ab5c6a4105b9a0a"
+  },
+  "implementation_sha256": {
+    "hyperboloidal_binary_sampler.py": "14b92781f3d23175204de1a60cc8062437460e23c933f2b7113f6888fe025728",
+    "hyperboloidal_binary_solver.py": "846be29916d81b61dcc3d03ffdc97c69e4990cc1201761cf52d3991f1e58990e",
+    "hyperboloidal_curved.py": "4289af3d1bbcf7373f2079ddf1a263b4e4ba7f66409d7f5a3fd6075855901749",
+    "hyperboloidal_curved_verify.py": "a82890bc2f985c0a35bdb625b8c662c957b0306e40a40ffc285c70b396a437d4",
+    "hyperboloidal_evolution_export.py": "05263c5a9351e2ea09331d50d3a5dcf4d008cbbb20e3d47cdf383b5629bd9d10",
+    "hyperboloidal_fastflow.py": "2fa04b5a5a3db230a2f1173d3f5f2c7e5a896278a7063d41c8a2f0d6cabe1f5f",
+    "hyperboloidal_grid.py": "a0ad2942651efc2f6083e81000a40c01cffe6656548804ea20d513b1f95df096",
+    "hyperboloidal_hawking.py": "6afaa2ac8d5a4711084020ceca4c47574942f09c2403aab35d299df235525519",
+    "hyperboloidal_hispid.py": "a89e2c45b544f1609dee938a1f1f7abf851ff3ad412246a31c142149330c33da",
+    "hyperboloidal_prolate.py": "435bea3a5acb4dc82b25332026e652dba2f04b8d34571a05d103a3e242a631c3",
+    "hyperboloidal_puncture_log.py": "65950c52b155a73b8caecb126c3875bc642560e4963632768ee94cc88b812be1",
+    "hyperboloidal_radial.py": "ff66022dfd99896693278d721b23c461d78b521c1ca03829ae5f15327097c82c",
+    "hyperboloidal_reference.py": "cef7a22b9d55ff5ca3f02e0705a415197d7383d9d066046b13e85e2b5c1ca753",
+    "hyperboloidal_solver.py": "c832acd49f2c3f466e471911c28af63e34ecfb2a51cf0e8c3128d2b5a89f7efc",
+    "hyperboloidal_spherical_patch.py": "f82212122a1e75439caffa149d12c0532a86982169389c7f0eef353d26f748db",
+    "hyperboloidal_vector_background.py": "aa063b221a23369c64eef28c1380b26d6a5d3f5315ebbe484915f9a304a6815f",
+    "hyperboloidal_verify.py": "c8ccca793eb3792476a178cf582866da233edc277eb09de594808dc3e0deb8cd"
+  },
+  "status": "converged",
+  "seconds": 54.844447249999995,
+  "history": [
+    {
+      "iteration": 0,
+      "residual_linf": 11.543134841050925,
+      "residual_l2": 44.98644113406824,
+      "stopping_criterion": "native",
+      "status": 0,
+      "iterations": 6,
+      "operator_calls": 8,
+      "preconditioner_calls": 6,
+      "recurrence_residual": 1.023871898674324,
+      "true_residual": 1.0238718986743192,
+      "relative_residual": 0.0227595665018931,
+      "true_linear_relative_residual": 0.02275956650189364,
+      "step_factor": 1.0
+    },
+    {
+      "iteration": 1,
+      "residual_linf": 0.17077649563073521,
+      "residual_l2": 1.0238750112609536,
+      "stopping_criterion": "native",
+      "status": 0,
+      "iterations": 12,
+      "operator_calls": 14,
+      "preconditioner_calls": 12,
+      "recurrence_residual": 0.00408242289377153,
+      "true_residual": 0.004082422893789184,
+      "relative_residual": 0.003987227785510255,
+      "true_linear_relative_residual": 0.003987227785510146,
+      "step_factor": 1.0
+    },
+    {
+      "iteration": 2,
+      "residual_linf": 0.0005032642647746706,
+      "residual_l2": 0.004082473808528245,
+      "stopping_criterion": "native",
+      "status": 0,
+      "iterations": 36,
+      "operator_calls": 38,
+      "preconditioner_calls": 36,
+      "recurrence_residual": 7.007046470756829e-07,
+      "true_residual": 7.007045022841872e-07,
+      "relative_residual": 0.00017163723152869344,
+      "true_linear_relative_residual": 0.00017163723152869366,
+      "step_factor": 1.0
+    },
+    {
+      "iteration": 3,
+      "residual_linf": 3.392477165073998e-07,
+      "residual_l2": 1.2792442051484465e-06,
+      "stopping_criterion": "native",
+      "status": 0,
+      "iterations": 56,
+      "operator_calls": 58,
+      "preconditioner_calls": 56,
+      "recurrence_residual": 6.698961496832025e-12,
+      "true_residual": 6.698883665738911e-12,
+      "relative_residual": 5.236594888433843e-06,
+      "true_linear_relative_residual": 5.236594888433923e-06,
+      "step_factor": 1.0
+    },
+    {
+      "iteration": 4,
+      "residual_linf": 4.407109871849224e-09,
+      "residual_l2": 8.145080300065482e-09,
+      "stopping_criterion": "native"
+    }
+  ],
+  "physical_residuals": {
+    "physical_H_linf": 0.005014416829540069,
+    "physical_M_covector_linf": 0.22970920736681166,
+    "boundary_linf": 1.9189982936040906e-11
+  },
+  "native_weighted_linf": 4.407109871849224e-09,
+  "minimum_phi": 0.9997901306535342,
+  "source_changes_during_run": {},
+  "vector_boundary": {
+    "mode": "core-zero",
+    "unknown_outer_boundary": "zero Cartesian vector correction",
+    "total_outer_boundary": "W=-v_core*x",
+    "qualification": "explicit vector boundary free data; no curved-binary gauge equivalence is asserted",
+    "core_dilation": 199.8405270279532
+  },
+  "scalar_seed": {
+    "mode": "sum",
+    "inner_formula": "psi_compact=(1+sum((psi_native_a-1)))/sqrt(k)",
+    "native_formula_source": "src/HiSpID_geometry_kernels.hpp:255, background_geometry",
+    "outer_matching": "phi0=1+F*(sqrt(Omega)*psi_seed-1), F=.45 to .60 by default",
+    "qualification": "analytic scalar split only; exact correction shift preserves total phi, continuum equations, and physical export"
+  },
+  "vector_log_split": {
+    "window": [
+      0.04,
+      0.12
+    ],
+    "log_scale": 0.005
+  },
+  "physical_qualification": "not established by nonlinear stopping; independent off-grid constraint, refinement, horizon, and evolution-boundary audits required"
+}

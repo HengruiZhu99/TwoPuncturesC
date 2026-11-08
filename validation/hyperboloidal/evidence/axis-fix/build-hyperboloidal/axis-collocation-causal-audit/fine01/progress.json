@@ -1,0 +1,163 @@
+{
+  "status": "actual-C6-sampler-export-diagnostic",
+  "archive": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-rational-refinement-01",
+  "archive_sha256": "8bfcbd8413c33e308282290879bd44d06f51f9bc0fc3083746d9cc1b0af75e4e",
+  "source_sampler_path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-collocation-causal-audit/source_snapshot/hyperboloidal_binary_sampler.py",
+  "original_sampler_path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_binary_sampler.py",
+  "source_sampler_sha256": "c5cf54f0ca1a7ef4eaac3e5eb47ed149c6aa6d50a43423aa2b42dc092f245bce",
+  "native_bridge": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/hispid-bridge/libhispid-hyperboloidal-5b12b130db9808b7.so",
+  "native_bridge_sha256": "59d8be4b429250bcbb32c455a2a84fc86123bd50d2085793637e73ed63f37a62",
+  "bridge_source_sha256": {
+    "src/hyperboloidal_hispid_bridge.cpp": "04c9467ce448c73963843e96732fc1e8be1a66a98cf444767d55e1f76c950356",
+    "src/HiSpID_geometry_kernels.hpp": "1b1532f47910bcef8bde3e1f72ae19b999874fb8a1b604085cbd44e5c1e1f338",
+    "src/HiSpID_geometry_types.hpp": "35ddf5e46531a1ff526ac67c3d63cf0d87e4fd5b178dda6b236c3bf9934e4753",
+    "src/HiSpID_jets.hpp": "ab752f453e6a6fa16cb861edba6cb9736f48a34719e6a81091154611ef4b6449",
+    "src/HiSpID_trumpet.hpp": "48ed6a44cc5fe84d914361956ef87fb542cba58408f7ab4d017422ea52146789",
+    "include/HiSpID.h": "1ca44210c17ceddab1cdf3eea88f12bb1b79ca1a7f3b3b396ab5c6a4105b9a0a"
+  },
+  "dependency_snapshot": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-rational-refinement-01/source_snapshot",
+  "configuration": {
+    "binary": {
+      "total_mass": 0.3333333333333333,
+      "separation_over_mass": 12.0,
+      "chi": 0.7
+    },
+    "core": {
+      "radial_points": 56,
+      "polar_points": 72,
+      "mmax": 6,
+      "azimuth_points": 33,
+      "transverse_radius": 0.5,
+      "radial_stretch": 0.2,
+      "polar_stretch": 2.0,
+      "focus_order": 1
+    },
+    "shell": {
+      "radial_points": 44,
+      "lmax": 10,
+      "radial_bounds": [
+        0.4,
+        0.45,
+        0.6,
+        0.6402906611935943,
+        0.7302179958951958,
+        0.83,
+        0.9,
+        0.94,
+        0.97,
+        1.0
+      ]
+    },
+    "free_data": {
+      "outer_window": [
+        0.45,
+        0.6
+      ],
+      "companion_window": [
+        0.015,
+        0.04
+      ],
+      "background_vector": "core-zero",
+      "scalar_seed": "sum",
+      "scalar_outer_window": [
+        0.6,
+        0.6402906611935943
+      ],
+      "companion_profile": "rational4"
+    },
+    "core_log_profile": "global"
+  },
+  "sampling_override": {
+    "blend_radii": [
+      0.41,
+      0.49
+    ]
+  },
+  "normalization": "Unscaled physical H and momentum metric norm; no mass multiplier.",
+  "selection": {
+    "radial_indices": [
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ],
+    "axis_radii": [
+      0.36887494040525065,
+      0.3851887620531827,
+      0.4026234621832568,
+      0.4210082020070292,
+      0.4400540449071675,
+      0.45932867953267337,
+      0.4782407190202735,
+      0.49604376724415505
+    ],
+    "polar_indices": [
+      0,
+      1,
+      2,
+      3,
+      68,
+      69,
+      70,
+      71
+    ],
+    "polar_eta": [
+      -0.999965103281419,
+      -0.9996848742636221,
+      -0.9991187547422525,
+      -0.9982552605172658,
+      0.9982552605172658,
+      0.9991187547422525,
+      0.9996848742636221,
+      0.999965103281419
+    ],
+    "nphi": 33,
+    "modes": [
+      0,
+      1,
+      -1,
+      2,
+      -2,
+      3,
+      -3,
+      4,
+      -4,
+      5,
+      -5,
+      6,
+      -6
+    ]
+  },
+  "native_vs_sample": {
+    "values_linf": 9.592326932761353e-14,
+    "gradient_linf": 3.388400671155978e-13,
+    "hessian_linf": 1.3943690646556206e-10,
+    "M_covector_linf": 7.976430189966827e-15,
+    "M_norm_native": 5.0333632559258756e-12,
+    "M_norm_sample": 5.033406434378351e-12
+  },
+  "native_projection": {
+    "weighted_retained_linf": 2.3860045957026367e-13,
+    "retained_unweighted_linf": 3.0781938614216554e-10,
+    "discarded_raw_linf": 7.551266730598007e-08,
+    "physical": {
+      "H_linf": 1.2735740834680864e-14,
+      "M_covector_linf": 5.693960132967699e-11,
+      "M_norm_linf": 5.0333632559258756e-12
+    }
+  },
+  "azimuth_oversampling": {
+    "nphi": 67,
+    "weighted_low_mode_change_linf": 4.857748874818706e-15,
+    "weighted_retained_linf": 2.3685204603387593e-13,
+    "physical": {
+      "H_linf": 1.3315943193642286e-14,
+      "M_covector_linf": 5.694010888764829e-11,
+      "M_norm_linf": 5.033406434378351e-12
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "charges": {
+    "frame": "fixed-unit-round-cut-cartesian-frame",
+    "cut_radius": 1.0,
+    "K_scri": -3.0,
+    "ntheta": 24,
+    "nphi": 49,
+    "energy": 0.33133192504969766,
+    "momentum": [
+      6.63544963443272e-12,
+      -4.0722990339420646e-09,
+      2.0078330237772022e-14
+    ],
+    "momentum_norm": 4.072304439925932e-09,
+    "rest_mass_squared": 0.10978084455713845,
+    "rest_mass": 0.3313319250496976,
+    "future_timelike": true,
+    "angular_momentum": [
+      -2.564014539486472e-13,
+      7.663152112237474e-13,
+      0.16175772860863008
+    ],
+    "scalar_energy_piece": 0.22943664962832358,
+    "curvature_energy_piece": 0.10189527542137412,
+    "mass_aspect_min": 0.30543867867531943,
+    "mass_aspect_max": 0.3749583375922214,
+    "applicability": {
+      "sampled_collar_radii": [
+        0.98,
+        0.99
+      ],
+      "defects": {
+        "h_flat": 0.0,
+        "dh_flat": 0.0,
+        "ddh_flat": 0.0,
+        "K_constant": 0.0,
+        "dK_constant": 0.0,
+        "omega": 1.1102230246251565e-16,
+        "grad_omega": 5.551115123125783e-17,
+        "hess_omega": 0.0,
+        "phi_chart": 0.0,
+        "grad_phi_chart": 1.3010426069826053e-18,
+        "hess_phi_chart": 1.9024156069469305e-16
+      },
+      "tolerance": 2e-10
+    },
+    "regularity": {
+      "robin_linf": 1.0448308884747348e-12,
+      "Ahat_trace_linf": 2.8421709430404007e-13,
+      "Ahat_antisymmetric_linf": 0.0
+    },
+    "status": "conditional-fixed-cut-charge-diagnostic",
+    "qualification": "Assumes vacuum constraints and a regular shear-free flat CMC collar on this fixed cut. Sampled collar checks do not prove continuum regularity. J is the rotation charge about the stated origin; no center-of-mass charge, rest-frame transform, horizon calibration, eccentricity estimate, or physical error bound is supplied."
+  },
+  "quadrature_change": {
+    "energy": 9.880984919163893e-15,
+    "momentum": [
+      -5.069319672237628e-17,
+      3.859245062271265e-18,
+      8.562035885429859e-17
+    ],
+    "angular_momentum": [
+      -4.838950646421663e-17,
+      2.6433567675702976e-16,
+      1.4710455076283324e-15
+    ],
+    "rest_mass": 9.825473767932635e-15
+  },
+  "hawking": [
+    {
+      "radius": 0.97,
+      "mass": 0.33133085503763937,
+      "difference": -1.0700120582907147e-06
+    },
+    {
+      "radius": 0.99,
+      "mass": 0.33133188665087154,
+      "difference": -3.839882611877954e-08
+    }
+  ],
+  "seconds": 21.747359582999998
+}

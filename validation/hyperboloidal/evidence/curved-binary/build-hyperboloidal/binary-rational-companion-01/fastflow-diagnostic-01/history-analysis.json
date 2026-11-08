@@ -1,0 +1,220 @@
+{
+  "status": "completed-trial-history-diagnostic",
+  "qualification": "Both outputs remain unsuccessful horizon searches. Trial integrals are not measured black-hole masses or spins. No new search, evolution or physical acceptance.",
+  "archive": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-rational-companion-01/solution.npz",
+  "archive_sha256": "325493c91214886107c35fb9f8770fbac7592bf4c3dc900ff575b086f5894155",
+  "parameters": {
+    "lmax": 8,
+    "ntheta": 12,
+    "iterations": 300,
+    "seconds_per_hole": 240,
+    "flow_alpha": 0.02,
+    "expansion_tolerance": 1e-08,
+    "maximum_samples": 200000,
+    "verbose": true
+  },
+  "holes": [
+    {
+      "hole": 0,
+      "status": "not_found",
+      "found": false,
+      "complete_surface_sampling": true,
+      "iterations": 300.0,
+      "geometry_samples": 86400.0,
+      "seconds": 190.85730325,
+      "history_rows": 300,
+      "tail_first_iteration": 200,
+      "tail_last_iteration": 299,
+      "tail_statistics": {
+        "trial_area": {
+          "first": 1.2333296,
+          "last": 1.2333296,
+          "minimum": 1.2333296,
+          "maximum": 1.2333296,
+          "absolute_range": 0.0,
+          "last_minus_first": 0.0,
+          "relative_range": 0.0,
+          "last_printed_increment": 1e-07,
+          "qualification": "Trial-surface integral/coordinate diagnostic, not a found horizon charge; native printf uses seven digits after the exponent-format decimal. Zero printed variation is not proof of exactly constant values."
+        },
+        "trial_mean_radius": {
+          "first": 0.0070417392,
+          "last": 0.0070417392,
+          "minimum": 0.0070417392,
+          "maximum": 0.0070417392,
+          "absolute_range": 0.0,
+          "last_minus_first": 0.0,
+          "relative_range": 0.0,
+          "last_printed_increment": 1e-10,
+          "qualification": "Trial-surface integral/coordinate diagnostic, not a found horizon charge; native printf uses seven digits after the exponent-format decimal. Zero printed variation is not proof of exactly constant values."
+        },
+        "trial_spin_x": {
+          "first": 4.2994518e-17,
+          "last": 4.104032e-17,
+          "minimum": 3.9722422e-17,
+          "maximum": 4.5071662e-17,
+          "absolute_range": 5.349239999999998e-18,
+          "last_minus_first": -1.9541979999999994e-18,
+          "relative_range": null,
+          "last_printed_increment": 1e-24,
+          "qualification": "Trial-surface integral/coordinate diagnostic, not a found horizon charge; native printf uses seven digits after the exponent-format decimal. Zero printed variation is not proof of exactly constant values."
+        },
+        "trial_spin_y": {
+          "first": -9.1445477e-16,
+          "last": -9.1518179e-16,
+          "minimum": -9.2058118e-16,
+          "maximum": -9.1441796e-16,
+          "absolute_range": 6.163220000000096e-18,
+          "last_minus_first": -7.270200000000573e-19,
+          "relative_range": null,
+          "last_printed_increment": 1e-23,
+          "qualification": "Trial-surface integral/coordinate diagnostic, not a found horizon charge; native printf uses seven digits after the exponent-format decimal. Zero printed variation is not proof of exactly constant values."
+        },
+        "trial_spin_z": {
+          "first": 0.019444459,
+          "last": 0.019444459,
+          "minimum": 0.019444459,
+          "maximum": 0.019444459,
+          "absolute_range": 0.0,
+          "last_minus_first": 0.0,
+          "relative_range": 0.0,
+          "last_printed_increment": 1e-09,
+          "qualification": "Trial-surface integral/coordinate diagnostic, not a found horizon charge; native printf uses seven digits after the exponent-format decimal. Zero printed variation is not proof of exactly constant values."
+        },
+        "trial_spin_magnitude": {
+          "first": 0.019444459,
+          "last": 0.019444459,
+          "minimum": 0.019444459,
+          "maximum": 0.019444459,
+          "absolute_range": 0.0,
+          "last_minus_first": 0.0,
+          "relative_range": 0.0,
+          "last_printed_increment": 1e-09,
+          "qualification": "Trial-surface integral/coordinate diagnostic, not a found horizon charge; native printf uses seven digits after the exponent-format decimal. Zero printed variation is not proof of exactly constant values."
+        }
+      },
+      "integrated_expansion": {
+        "first": 2.9619824e-09,
+        "last": 6.0544103e-13,
+        "last_over_first": 0.00020440399308247072,
+        "log_absolute_slope_per_iteration": -0.08583801116836214,
+        "average_multiplicative_factor_per_iteration": 0.9177428832772454
+      },
+      "final_area_mean_expansion_from_printed_history": 4.908996183988449e-13,
+      "final_expansion_rms": 1.3993910492689271e-05,
+      "expansion_rms_target": 1e-08,
+      "final_rms_over_target": 1399.391049268927,
+      "final_nonuniform_expansion_rms": 1.3993910492689262e-05,
+      "final_trial_global_radius_upper_bound": 0.20952510823984524,
+      "callback_errors": [],
+      "input_sha256": {
+        "hole-0.result.json": "debafe79249dd41e90512c5f4b399990a90ff3e331e7961ff9502bf0e3bfa30f",
+        "hole-0.horizon_verbose_0.txt": "9c3e34a363d81e32bafc3b0f136712c5e4c423aedd9c0a113f516eba7a2ea12b"
+      }
+    },
+    {
+      "hole": 1,
+      "status": "not_found",
+      "found": false,
+      "complete_surface_sampling": true,
+      "iterations": 300.0,
+      "geometry_samples": 86400.0,
+      "seconds": 190.991184,
+      "history_rows": 300,
+      "tail_first_iteration": 200,
+      "tail_last_iteration": 299,
+      "tail_statistics": {
+        "trial_area": {
+          "first": 1.2333296,
+          "last": 1.2333296,
+          "minimum": 1.2333296,
+          "maximum": 1.2333296,
+          "absolute_range": 0.0,
+          "last_minus_first": 0.0,
+          "relative_range": 0.0,
+          "last_printed_increment": 1e-07,
+          "qualification": "Trial-surface integral/coordinate diagnostic, not a found horizon charge; native printf uses seven digits after the exponent-format decimal. Zero printed variation is not proof of exactly constant values."
+        },
+        "trial_mean_radius": {
+          "first": 0.0070417392,
+          "last": 0.0070417392,
+          "minimum": 0.0070417392,
+          "maximum": 0.0070417392,
+          "absolute_range": 0.0,
+          "last_minus_first": 0.0,
+          "relative_range": 0.0,
+          "last_printed_increment": 1e-10,
+          "qualification": "Trial-surface integral/coordinate diagnostic, not a found horizon charge; native printf uses seven digits after the exponent-format decimal. Zero printed variation is not proof of exactly constant values."
+        },
+        "trial_spin_x": {
+          "first": -5.5172667e-17,
+          "last": -5.5224434e-17,
+          "minimum": -5.913337e-17,
+          "maximum": -5.1262653e-17,
+          "absolute_range": 7.870716999999996e-18,
+          "last_minus_first": -5.176700000000069e-20,
+          "relative_range": null,
+          "last_printed_increment": 1e-24,
+          "qualification": "Trial-surface integral/coordinate diagnostic, not a found horizon charge; native printf uses seven digits after the exponent-format decimal. Zero printed variation is not proof of exactly constant values."
+        },
+        "trial_spin_y": {
+          "first": -7.4234957e-16,
+          "last": -7.4209289e-16,
+          "minimum": -7.4472788e-16,
+          "maximum": -7.4079805e-16,
+          "absolute_range": 3.929829999999978e-18,
+          "last_minus_first": 2.56680000000034e-19,
+          "relative_range": null,
+          "last_printed_increment": 1e-23,
+          "qualification": "Trial-surface integral/coordinate diagnostic, not a found horizon charge; native printf uses seven digits after the exponent-format decimal. Zero printed variation is not proof of exactly constant values."
+        },
+        "trial_spin_z": {
+          "first": 0.019444459,
+          "last": 0.019444459,
+          "minimum": 0.019444459,
+          "maximum": 0.019444459,
+          "absolute_range": 0.0,
+          "last_minus_first": 0.0,
+          "relative_range": 0.0,
+          "last_printed_increment": 1e-09,
+          "qualification": "Trial-surface integral/coordinate diagnostic, not a found horizon charge; native printf uses seven digits after the exponent-format decimal. Zero printed variation is not proof of exactly constant values."
+        },
+        "trial_spin_magnitude": {
+          "first": 0.019444459,
+          "last": 0.019444459,
+          "minimum": 0.019444459,
+          "maximum": 0.019444459,
+          "absolute_range": 0.0,
+          "last_minus_first": 0.0,
+          "relative_range": 0.0,
+          "last_printed_increment": 1e-09,
+          "qualification": "Trial-surface integral/coordinate diagnostic, not a found horizon charge; native printf uses seven digits after the exponent-format decimal. Zero printed variation is not proof of exactly constant values."
+        }
+      },
+      "integrated_expansion": {
+        "first": 2.9619838e-09,
+        "last": 6.0719918e-13,
+        "last_over_first": 0.0002049974682508392,
+        "log_absolute_slope_per_iteration": -0.0858387852730454,
+        "average_multiplicative_factor_per_iteration": 0.9177421728484564
+      },
+      "final_area_mean_expansion_from_printed_history": 4.923251497409938e-13,
+      "final_expansion_rms": 1.3993910149875757e-05,
+      "expansion_rms_target": 1e-08,
+      "final_rms_over_target": 1399.3910149875758,
+      "final_nonuniform_expansion_rms": 1.3993910149875748e-05,
+      "final_trial_global_radius_upper_bound": 0.20952510823945847,
+      "callback_errors": [],
+      "input_sha256": {
+        "hole-1.result.json": "da7cef59df26769db41f506a918e109810a466a40f3d4b0f3e07845230ac78bf",
+        "hole-1.horizon_verbose_0.txt": "563a68f5d2139ed8db467af3d8499d61c559f92adc02954f02070c27305a331b"
+      }
+    }
+  ],
+  "source_snapshot_unchanged": true,
+  "native_dependency_hashes_unchanged": true,
+  "causal_scope": "A settled area/radius/spin-integral history and near-zero area-mean expansion coexist with a finite final RMS. This establishes a strongly nonuniform final expansion residual. The native log does not contain per-iteration RMS or angular residual spectra, so it does not by itself prove an RMS plateau or isolate angular truncation, sampler representation, or flow causes.",
+  "outer_overlap_scope": "Final trial surfaces lie below the reported global-radius bounds. A future blend supported only at r=.41-.49 cannot change the geometry on those final trial surfaces.",
+  "native_build_provenance": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-rational-companion-01-fastflow-launch-01/source_snapshot/build-hyperboloidal/fastflow-bridge/d3c6ea14ef2c4018.json",
+  "analysis_sha256": "d45cc1530b868aaf9a5360766a120094a6c16199de704c94e876eee7b74b81a1"
+}

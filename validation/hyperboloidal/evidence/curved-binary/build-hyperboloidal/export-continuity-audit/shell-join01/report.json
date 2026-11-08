@@ -1,0 +1,102 @@
+{
+  "status": "full-wide-C6-export-diagnostic-no-global-qualification",
+  "archive": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-rational-companion-01",
+  "native_bridge": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/hispid-bridge/libhispid-hyperboloidal-5b12b130db9808b7.so",
+  "archive_sha256": "325493c91214886107c35fb9f8770fbac7592bf4c3dc900ff575b086f5894155",
+  "switch_radius": 0.46,
+  "blend_interval": [
+    0.41,
+    0.49
+  ],
+  "blend_weight": "beta(7,7) C6 smoothstep with exact Cartesian derivative product rules",
+  "normalization": "Raw unscaled physical H and covector momentum metric norm. No mass multiplier.",
+  "method": "Independent gamma/K-only Cartesian ADM FD4 on406directions at r=.45 crossing the internal shell join, plus shrinking one-sided total-field limits. No patch bypass.",
+  "join_observer": {
+    "point_count": 406,
+    "selector": {
+      "H_linf": 0.00035719078215506317,
+      "M_covector_linf": 0.0006611167081747535,
+      "M_norm_linf": 6.375868454552036e-05
+    },
+    "observer": [
+      {
+        "step_index": 0,
+        "actual_step_min": 0.0002,
+        "actual_step_max": 0.0002,
+        "H_linf": 0.0003571900044059033,
+        "M_covector_linf": 0.0006611166589907068,
+        "M_norm_linf": 6.375868038607559e-05,
+        "H_minus_selector_linf": 6.359977526777024e-09,
+        "M_minus_selector_linf": 1.7181774149005565e-10
+      },
+      {
+        "step_index": 1,
+        "actual_step_min": 0.0001,
+        "actual_step_max": 0.0001,
+        "H_linf": 0.00035718017534208234,
+        "M_covector_linf": 0.0006611167060891641,
+        "M_norm_linf": 6.375868504144576e-05,
+        "H_minus_selector_linf": 2.4630007830421627e-08,
+        "M_minus_selector_linf": 2.7244734489352313e-10,
+        "H_previous_step_difference_linf": 2.1351913826345723e-08,
+        "M_previous_step_difference_linf": 3.5253014029956514e-10
+      },
+      {
+        "step_index": 2,
+        "actual_step_min": 5e-05,
+        "actual_step_max": 5e-05,
+        "H_linf": 0.0003571838028079232,
+        "M_covector_linf": 0.000661116816057462,
+        "M_norm_linf": 6.375869611602392e-05,
+        "H_minus_selector_linf": 1.2802223566335275e-07,
+        "M_minus_selector_linf": 6.792303858642605e-10,
+        "H_previous_step_difference_linf": 1.0499937721287253e-07,
+        "M_previous_step_difference_linf": 8.087404037543486e-10
+      },
+      {
+        "step_index": 3,
+        "actual_step_min": 2.5e-05,
+        "actual_step_max": 2.5e-05,
+        "H_linf": 0.0003569837983709455,
+        "M_covector_linf": 0.0006611169008692774,
+        "M_norm_linf": 6.375870024618235e-05,
+        "H_minus_selector_linf": 4.842920231956681e-07,
+        "M_minus_selector_linf": 1.1948749793995515e-09,
+        "H_previous_step_difference_linf": 4.262397048033009e-07,
+        "M_previous_step_difference_linf": 1.3889949197263651e-09
+      }
+    ]
+  },
+  "shell_join_radius": 0.45,
+  "one_sided_limits": [
+    {
+      "epsilon": 1e-10,
+      "phi_value_jump_after_smooth_drift_linf": 1.2581506555835283e-15,
+      "phi_gradient_jump_after_smooth_drift_linf": 2.2641607941286187e-14,
+      "phi_hessian_jump_linf": 3.375758783619176e-09,
+      "W_value_jump_after_smooth_drift_linf": 4.0010280453108323e-13,
+      "W_gradient_jump_after_smooth_drift_linf": 2.871525544347669e-11,
+      "W_hessian_jump_linf": 2.511034047358862e-08
+    },
+    {
+      "epsilon": 1e-12,
+      "phi_value_jump_after_smooth_drift_linf": 1.5644133548247403e-15,
+      "phi_gradient_jump_after_smooth_drift_linf": 2.1856795695271556e-14,
+      "phi_hessian_jump_linf": 4.017608468132039e-11,
+      "W_value_jump_after_smooth_drift_linf": 5.78106020364793e-13,
+      "W_gradient_jump_after_smooth_drift_linf": 4.3065882004131483e-11,
+      "W_hessian_jump_linf": 8.07649858103332e-09
+    },
+    {
+      "epsilon": 1e-14,
+      "phi_value_jump_after_smooth_drift_linf": 1.9203827732879077e-15,
+      "phi_gradient_jump_after_smooth_drift_linf": 1.884090972093632e-14,
+      "phi_hessian_jump_linf": 4.3344605682449355e-11,
+      "W_value_jump_after_smooth_drift_linf": 5.959766741018379e-13,
+      "W_gradient_jump_after_smooth_drift_linf": 4.437917362522666e-11,
+      "W_hessian_jump_linf": 8.14038614294077e-09
+    }
+  ],
+  "elapsed_seconds": 37.832578749999996,
+  "limits": "C6 POU preserves the finite regularity of individual patches; spectral shell joins have value/normal-derivative matching, not enforced Hessian matching. Finite limits and independent crossing stencils are reported without claiming global C2."
+}

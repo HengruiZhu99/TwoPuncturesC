@@ -1,0 +1,22 @@
+{
+  "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-core-zero-pilot-coupled-n12-01/run",
+  "original_launch_seconds": 46.006088,
+  "file_mtime_seconds": {
+    "input.cfg": 1794099033.520964,
+    "coupled-initial-probe": 1794099036.9785836,
+    "coordinates.bin": 1794099058.1632488,
+    "export.json": 1794099072.6568117,
+    "native-rhs.bin": 1794099075.8085473,
+    "solved-rhs.bin": 1794099078.833433,
+    "result.json": 1794099079.129992
+  },
+  "estimated_interval_seconds": {
+    "compile_approx": 3.4576196670532227,
+    "sampler_and_mesh_approx": 21.184665203094482,
+    "batched_field_export_approx": 14.493562936782837,
+    "native_rhs_diagnostics_io_approx": 3.151735544204712,
+    "candidate_rhs_diagnostics_io_approx": 3.024885654449463,
+    "summary_approx": 0.29655909538269043
+  },
+  "qualification": "Retrospective filesystem timestamp estimates, not instrumented profiling. Native/candidate intervals include diagnostics and binary writes. New helper records actual event timings; finer candidate export/setup cost remains unmeasured."
+}

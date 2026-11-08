@@ -1,0 +1,89 @@
+Matplotlib is building the font cache; this may take a moment.
+{
+  "runs": [
+    {
+      "name": "binary-scalar-window-01",
+      "fixed_H_linf": 0.21864521365025483,
+      "fixed_Mnorm_linf": 0.3871821067722537,
+      "dense_H_linf": 0.35251149713277113,
+      "dense_Mnorm_linf": 0.37605086245643254
+    },
+    {
+      "name": "binary-core-global-log-01",
+      "fixed_H_linf": 0.21531385051057828,
+      "fixed_Mnorm_linf": 0.003894574576200611,
+      "dense_H_linf": 0.35242084731926054,
+      "dense_Mnorm_linf": 0.005472126237146914
+    }
+  ],
+  "source": {
+    "native_library": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/hispid-bridge/libhispid-hyperboloidal-e8444da72e5d0afd.so",
+    "method": "Derivative accounting only: retain exact h and attenuation value f, omit df/ddf in the companion metric jets, compare curvature and scalar-connection terms. These frozen jets are NOT alternative physical free data or a constraint solution.",
+    "metric_value_reconstruction_linf": 2.220446049250313e-16,
+    "native_vs_reconstructed_R_linf": 3.4924596548080444e-10,
+    "curvature_derivative_term_H_linf": 0.28267705791135617,
+    "connection_derivative_term_H_linf": 0.07366876965899588,
+    "bins": [
+      {
+        "bounds": [
+          0,
+          0.015
+        ],
+        "n": 340,
+        "actual_H_linf": 0.04436866971479753,
+        "curvature_derivative_term_linf": 1.0261649891501639e-14,
+        "connection_derivative_term_linf": 0.0
+      },
+      {
+        "bounds": [
+          0.015,
+          0.025
+        ],
+        "n": 82,
+        "actual_H_linf": 0.08299641549366066,
+        "curvature_derivative_term_linf": 0.28267705791135617,
+        "connection_derivative_term_linf": 0.07366876965899588
+      },
+      {
+        "bounds": [
+          0.025,
+          0.035
+        ],
+        "n": 65,
+        "actual_H_linf": 0.29168161547163163,
+        "curvature_derivative_term_linf": 0.23170920475839518,
+        "connection_derivative_term_linf": 0.07036181570222376
+      },
+      {
+        "bounds": [
+          0.035,
+          0.04
+        ],
+        "n": 1,
+        "actual_H_linf": 0.26466679335039545,
+        "curvature_derivative_term_linf": 0.001014568658308275,
+        "connection_derivative_term_linf": 1.1076005263970859e-06
+      },
+      {
+        "bounds": [
+          0.04,
+          0.05
+        ],
+        "n": 41,
+        "actual_H_linf": 0.35242084731926054,
+        "curvature_derivative_term_linf": 5.589491893096935e-16,
+        "connection_derivative_term_linf": 0.0
+      },
+      {
+        "bounds": [
+          0.05,
+          0.065
+        ],
+        "n": 24,
+        "actual_H_linf": 0.030043150978131396,
+        "curvature_derivative_term_linf": 2.124072235603876e-16,
+        "connection_derivative_term_linf": 0.0
+      }
+    ]
+  }
+}

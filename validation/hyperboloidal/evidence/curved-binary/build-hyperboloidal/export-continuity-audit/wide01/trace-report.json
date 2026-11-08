@@ -1,0 +1,263 @@
+{
+  "status": "export-continuity-diagnostic-no-acceptance",
+  "archive": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-rational-companion-01",
+  "native_bridge": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/hispid-bridge/libhispid-hyperboloidal-5b12b130db9808b7.so",
+  "archive_sha256": "325493c91214886107c35fb9f8770fbac7592bf4c3dc900ff575b086f5894155",
+  "switch_radius": 0.46,
+  "blend_interval": [
+    0.41,
+    0.49
+  ],
+  "blend_weight": "beta(7,7) C6 smoothstep, exact first/second Cartesian product rules",
+  "normalization": "All H and momentum norm statistics are unscaled physical units; no M0^2 multiplier.",
+  "radii": [
+    {
+      "radius": 0.41,
+      "angular_points": 666,
+      "phi_jump_linf": 8.040299293021747e-07,
+      "grad_phi_jump_linf": 7.972654745547203e-05,
+      "hess_phi_jump_linf": 0.00461976169566336,
+      "W_jump_linf": 0.0004971041961684408,
+      "grad_W_jump_linf": 0.008864479657534452,
+      "hess_W_jump_linf": 0.7506402290665601,
+      "radial_dphi_jump_linf": 7.970800872240408e-05,
+      "radial_dW_jump_linf": 0.008697355789039449,
+      "radial_ddphi_jump_linf": 0.005516961019154737,
+      "radial_ddW_jump_linf": 0.5461821435574384,
+      "gamma_jump_linf": 0.00018186541193188077,
+      "Kcov_jump_linf": 0.0011858933562252094,
+      "relative_gamma_frobenius_jump": 1.5049816178599673e-06,
+      "constraints": {
+        "core": {
+          "H_linf": 0.00016615127219709458,
+          "M_norm_linf": 4.7810776351006165e-05
+        },
+        "shell": {
+          "H_linf": 1.2275368163205387e-05,
+          "M_norm_linf": 1.2139068395277907e-05
+        },
+        "blend": {
+          "H_linf": 0.00016615127219709458,
+          "M_norm_linf": 4.7810776351006165e-05
+        }
+      }
+    },
+    {
+      "radius": 0.42,
+      "angular_points": 666,
+      "phi_jump_linf": 1.2422613764329071e-06,
+      "grad_phi_jump_linf": 3.0006648270963776e-05,
+      "hess_phi_jump_linf": 0.009813047495180971,
+      "W_jump_linf": 0.0004484422582061165,
+      "grad_W_jump_linf": 0.006781186457428756,
+      "hess_W_jump_linf": 3.5924547538740237,
+      "radial_dphi_jump_linf": 3.615947363860149e-05,
+      "radial_dW_jump_linf": 0.006459592903561164,
+      "radial_ddphi_jump_linf": 0.010012417283298818,
+      "radial_ddW_jump_linf": 0.4954154350559953,
+      "gamma_jump_linf": 0.00028251567334791616,
+      "Kcov_jump_linf": 0.00122949095134961,
+      "relative_gamma_frobenius_jump": 2.32488135841332e-06,
+      "constraints": {
+        "core": {
+          "H_linf": 0.0002991086039729526,
+          "M_norm_linf": 0.00030540613216621215
+        },
+        "shell": {
+          "H_linf": 9.270801707460693e-06,
+          "M_norm_linf": 9.479934170014842e-06
+        },
+        "blend": {
+          "H_linf": 0.00030365169562621684,
+          "M_norm_linf": 0.00031059846537953383
+        }
+      }
+    },
+    {
+      "radius": 0.44,
+      "angular_points": 666,
+      "phi_jump_linf": 2.260127024200642e-06,
+      "grad_phi_jump_linf": 0.00010055862681111749,
+      "hess_phi_jump_linf": 0.010858924922283686,
+      "W_jump_linf": 0.0002643441973979588,
+      "grad_W_jump_linf": 0.008736674071121109,
+      "hess_W_jump_linf": 1.4587480516411155,
+      "radial_dphi_jump_linf": 0.00013994944858177277,
+      "radial_dW_jump_linf": 0.008893432741909993,
+      "radial_ddphi_jump_linf": 0.012622229764229321,
+      "radial_ddW_jump_linf": 0.7494324763299361,
+      "gamma_jump_linf": 0.0004923772511205016,
+      "Kcov_jump_linf": 0.0014558706758488887,
+      "relative_gamma_frobenius_jump": 4.274254264178343e-06,
+      "constraints": {
+        "core": {
+          "H_linf": 0.0003981245515846311,
+          "M_norm_linf": 0.00015350557224447762
+        },
+        "shell": {
+          "H_linf": 5.463216177892931e-06,
+          "M_norm_linf": 5.88036491102704e-06
+        },
+        "blend": {
+          "H_linf": 0.0004908705266305467,
+          "M_norm_linf": 0.0001210206477913144
+        }
+      }
+    },
+    {
+      "radius": 0.45,
+      "angular_points": 666,
+      "phi_jump_linf": 3.246394390643559e-06,
+      "grad_phi_jump_linf": 0.0001308082800777488,
+      "hess_phi_jump_linf": 0.014959890154978783,
+      "W_jump_linf": 0.00020067088851283277,
+      "grad_W_jump_linf": 0.007957327518381074,
+      "hess_W_jump_linf": 2.9469028427476047,
+      "radial_dphi_jump_linf": 0.00014136361266008185,
+      "radial_dW_jump_linf": 0.009923018676579796,
+      "radial_ddphi_jump_linf": 0.015459073492163036,
+      "radial_ddW_jump_linf": 0.5660395352241308,
+      "gamma_jump_linf": 0.0007053755709875986,
+      "Kcov_jump_linf": 0.001031983256669644,
+      "relative_gamma_frobenius_jump": 6.143944834570709e-06,
+      "constraints": {
+        "core": {
+          "H_linf": 0.0005129979439968704,
+          "M_norm_linf": 0.0002760294780741496
+        },
+        "shell": {
+          "H_linf": 4.272868397654107e-06,
+          "M_norm_linf": 4.663497688479898e-06
+        },
+        "blend": {
+          "H_linf": 0.0003679879096198023,
+          "M_norm_linf": 0.00015860361798647322
+        }
+      }
+    },
+    {
+      "radius": 0.46,
+      "angular_points": 2628,
+      "phi_jump_linf": 3.757563721062951e-06,
+      "grad_phi_jump_linf": 0.00019399406271936037,
+      "hess_phi_jump_linf": 0.013946613239307959,
+      "W_jump_linf": 0.00021359704445561567,
+      "grad_W_jump_linf": 0.01836666918908525,
+      "hess_W_jump_linf": 9.339514172808933,
+      "radial_dphi_jump_linf": 0.00020590361052002373,
+      "radial_dW_jump_linf": 0.009472809993863292,
+      "radial_ddphi_jump_linf": 0.01632545365940179,
+      "radial_ddW_jump_linf": 1.9440337140406434,
+      "gamma_jump_linf": 0.0008152722930674372,
+      "Kcov_jump_linf": 0.0024787687339583586,
+      "relative_gamma_frobenius_jump": 7.112704128756325e-06,
+      "constraints": {
+        "core": {
+          "H_linf": 0.0005579159372312467,
+          "M_norm_linf": 0.0006274715686621764
+        },
+        "shell": {
+          "H_linf": 4.969691198939179e-06,
+          "M_norm_linf": 3.729939478006923e-06
+        },
+        "blend": {
+          "H_linf": 0.00029856078780027593,
+          "M_norm_linf": 0.00011846499450134791
+        }
+      }
+    },
+    {
+      "radius": 0.47,
+      "angular_points": 666,
+      "phi_jump_linf": 3.843847601103789e-06,
+      "grad_phi_jump_linf": 0.00014718783204235864,
+      "hess_phi_jump_linf": 0.021457406647722665,
+      "W_jump_linf": 0.00022741608585130635,
+      "grad_W_jump_linf": 0.00817067545481548,
+      "hess_W_jump_linf": 1.9592948414962357,
+      "radial_dphi_jump_linf": 0.00017368944525431867,
+      "radial_dW_jump_linf": 0.010227162802902128,
+      "radial_ddphi_jump_linf": 0.025686421626401054,
+      "radial_ddW_jump_linf": 1.2861700486140557,
+      "gamma_jump_linf": 0.0008335432415833566,
+      "Kcov_jump_linf": 0.00125397732666932,
+      "relative_gamma_frobenius_jump": 7.272943424323177e-06,
+      "constraints": {
+        "core": {
+          "H_linf": 0.0008903302969969513,
+          "M_norm_linf": 0.00022066766401077697
+        },
+        "shell": {
+          "H_linf": 1.7476133190295586e-06,
+          "M_norm_linf": 3.3271527828301094e-06
+        },
+        "blend": {
+          "H_linf": 0.0001717051655132457,
+          "M_norm_linf": 2.5696287998132544e-05
+        }
+      }
+    },
+    {
+      "radius": 0.48,
+      "angular_points": 666,
+      "phi_jump_linf": 5.24436461679656e-06,
+      "grad_phi_jump_linf": 0.00023693742978853072,
+      "hess_phi_jump_linf": 0.03175094461793426,
+      "W_jump_linf": 0.00030816747019124513,
+      "grad_W_jump_linf": 0.0161500396495885,
+      "hess_W_jump_linf": 2.305549381697182,
+      "radial_dphi_jump_linf": 0.00030315368763579316,
+      "radial_dW_jump_linf": 0.016494863528404034,
+      "radial_ddphi_jump_linf": 0.03193853198457323,
+      "radial_ddW_jump_linf": 1.8043214652846256,
+      "gamma_jump_linf": 0.001134178899235394,
+      "Kcov_jump_linf": 0.001351919764385312,
+      "relative_gamma_frobenius_jump": 9.930148267644503e-06,
+      "constraints": {
+        "core": {
+          "H_linf": 0.0010905431403885795,
+          "M_norm_linf": 0.000249827307359447
+        },
+        "shell": {
+          "H_linf": 8.757931601731841e-06,
+          "M_norm_linf": 5.42440739181164e-06
+        },
+        "blend": {
+          "H_linf": 2.698298728655364e-05,
+          "M_norm_linf": 8.041926829807597e-06
+        }
+      }
+    },
+    {
+      "radius": 0.49,
+      "angular_points": 666,
+      "phi_jump_linf": 4.669695754966341e-06,
+      "grad_phi_jump_linf": 0.00028691478455430963,
+      "hess_phi_jump_linf": 0.03168591421330169,
+      "W_jump_linf": 0.00044127037444752215,
+      "grad_W_jump_linf": 0.02352814493043942,
+      "hess_W_jump_linf": 1.000450262991592,
+      "radial_dphi_jump_linf": 0.00029364673968606636,
+      "radial_dW_jump_linf": 0.023960683998365224,
+      "radial_ddphi_jump_linf": 0.03668621348880355,
+      "radial_ddW_jump_linf": 1.210019751044793,
+      "gamma_jump_linf": 0.0010070859813708921,
+      "Kcov_jump_linf": 0.002117130507551579,
+      "relative_gamma_frobenius_jump": 8.848182386472836e-06,
+      "constraints": {
+        "core": {
+          "H_linf": 0.0012109909924834068,
+          "M_norm_linf": 0.00011216492374310195
+        },
+        "shell": {
+          "H_linf": 1.997362276104322e-05,
+          "M_norm_linf": 1.1240645500044264e-05
+        },
+        "blend": {
+          "H_linf": 1.997362276104322e-05,
+          "M_norm_linf": 1.1240645500044264e-05
+        }
+      }
+    }
+  ]
+}

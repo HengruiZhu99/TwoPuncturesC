@@ -1,0 +1,12 @@
+{
+  "status": "exact-byte-parity",
+  "actual_preloaded_path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_reference.py",
+  "frozen_expected_path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/vector-56x72/source_snapshot/hyperboloidal_reference.py",
+  "actual_sha256": "cef7a22b9d55ff5ca3f02e0705a415197d7383d9d066046b13e85e2b5c1ca753",
+  "expected_sha256": "cef7a22b9d55ff5ca3f02e0705a415197d7383d9d066046b13e85e2b5c1ca753",
+  "affected_reports": [
+    "fine-baseline-l12-n16-01/horizons.json",
+    "fine-angular-l20-n24-01/horizons.json"
+  ],
+  "explanation": "Current FastFlow adapter imported current reference before frozen geometry; only reference was cached, and its bytes match the frozen reference exactly. Future measurements evict it and verify every loaded geometry module path/hash. No numerical rerun needed for this byte-identical provenance correction."
+}

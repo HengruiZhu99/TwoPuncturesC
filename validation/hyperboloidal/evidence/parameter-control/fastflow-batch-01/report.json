@@ -1,0 +1,21 @@
+{
+  "status": "five-tests-pass",
+  "log": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/fastflow-batch-01/tests.log",
+  "scope": "Optional batch geometry/iteration observer only; same native flow, quadrature, stopping criteria and pointwise ABI retained",
+  "source_sha256": {
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_fastflow.py": "0ff39dec06e01c8591d81c5af0eec52ef0f2032ac9e5980e2d3f4df1f3ecd725",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/src/hyperboloidal_fastflow_bridge.cpp": "a8df0bb466c97bddd1bb940b359a23e9a7b6ed1a449722c3fbabf435674f140a",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/tests/test_hyperboloidal_fastflow.py": "b1ee37fa058442ede80b0b93effd1decf24f2ab6fe17b30ff5687629d6d0f1f3",
+    "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/z4c/fastflow.hpp": "1d23bab2d031da747c12f4e3bb3c6d667ec0539aac504442a31aa5aacf0303d1",
+    "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/z4c/fastflow.cpp": "6f9d42e18219f6043e2ab617babeb8448a9a7865d8e0897c500f8b3aece746eb"
+  },
+  "before_sha256": {
+    "hyperboloidal_fastflow.py": "2fa04b5a5a3db230a2f1173d3f5f2c7e5a896278a7063d41c8a2f0d6cabe1f5f",
+    "fastflow.hpp": "7693d57ba16d30a52ad6f5db49b0282a56c7264fbc1b0bcadc0af96b991745ee",
+    "test_hyperboloidal_fastflow.py": "6889b59748cff8a48cd4ab081921f2ce93a0c1aa352802ec6bff8d2bf5e7693e",
+    "hyperboloidal_fastflow_bridge.cpp": "db4135a47b83f0363b11b76e1e2c685b4f0f63a3b3307d3efa95c896cab6fb8e",
+    "native-preexisting.patch": "35f2eafe5600ecb624ece5c9df83a7e4e29b61cf99f6d4dd3d3f4d13e6246043",
+    "fastflow.cpp": "af5d837ff7a61db5af508a61de22952460ba80eaa4cfc62d17b3c538eb187260"
+  },
+  "tests": "Exact rotated displaced native Kerr; batch/pointwise full-iteration parity; partial-budget retention; accepted charges only on found horizons"
+}

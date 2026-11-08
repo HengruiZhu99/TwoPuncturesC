@@ -1,0 +1,13 @@
+test_damped_broyden_satisfies_full_secant_and_keeps_cross_terms (test_hyperboloidal_parameter_control.ParameterControlTests) ... ok
+test_invalid_or_worse_measurement_cannot_update_controller (test_hyperboloidal_parameter_control.ParameterControlTests) ... ok
+test_legacy_seed_configuration_is_exact (test_hyperboloidal_parameter_control.ParameterControlTests) ... ok
+test_new_free_data_requires_explicit_parameter_warm_start (test_hyperboloidal_parameter_control.ParameterControlTests) ... ok
+test_non_aligned_and_invalid_inputs_are_not_silently_projected (test_hyperboloidal_parameter_control.ParameterControlTests) ... ok
+test_rank_deficiency_is_not_hidden_by_pseudoinverse (test_hyperboloidal_parameter_control.ParameterControlTests) ... ok
+test_seed_control_preserves_positions_momenta_and_layer (test_hyperboloidal_parameter_control.ParameterControlTests) ... ok
+test_two_horizon_gate_retains_independent_errors_and_spin_sign (test_hyperboloidal_parameter_control.ParameterControlTests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 5.337s
+
+OK

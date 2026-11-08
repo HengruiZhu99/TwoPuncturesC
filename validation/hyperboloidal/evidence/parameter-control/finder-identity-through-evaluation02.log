@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "baseline": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/fine-baseline-l32-n40-accepted/horizons.json",
+  "baseline_sha256": "5e649b5f8c83eeff088957deb4cb5844e09cf32f75af50a21996afda05b98c13",
+  "expected_library_sha256": "ef2342292ea14a961afb1f889b91945fb64c7f4f8b9e8df5d95a970237c1614e",
+  "expected_dependencies_sha256": "97bc23e989a7131b255f9d9ce73b1822e017e49daac45ab626b5d549a0d18165",
+  "measurements": [
+    {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/calibration-01/evaluation-01/horizons/horizons.json",
+      "sha256": "c5c5acb659f3c3c830c36c4a4eaf9cbace0aa06347ccfca8149448c680d757e0",
+      "complete": true,
+      "matched": true,
+      "errors": [],
+      "native_library_sha256": "ef2342292ea14a961afb1f889b91945fb64c7f4f8b9e8df5d95a970237c1614e"
+    },
+    {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/calibration-01/evaluation-02/horizons/horizons.json",
+      "sha256": "5a8491d2c13131fb11620de1513295e8553f05d74bd96bfd95d91784226def7f",
+      "complete": true,
+      "matched": true,
+      "errors": [],
+      "native_library_sha256": "ef2342292ea14a961afb1f889b91945fb64c7f4f8b9e8df5d95a970237c1614e"
+    }
+  ],
+  "scope": "Native finder library bytes and complete dependency hashes in each report and every horizon; read-only, no flow/solver changes."
+}

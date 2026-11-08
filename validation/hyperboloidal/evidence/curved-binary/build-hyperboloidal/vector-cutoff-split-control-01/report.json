@@ -1,0 +1,54 @@
+{
+  "status": "representation-control-only-no-new-binary-solve",
+  "log_scale": 0.005,
+  "windows": {
+    "old": [
+      0.005,
+      0.012
+    ],
+    "wide": [
+      0.04,
+      0.12
+    ]
+  },
+  "supports_disjoint": true,
+  "compact_separation": 0.4046745416790787,
+  "maximum_global_support_radius": 0.32233727083953934,
+  "identical_inner_jets": true,
+  "zero_scri_jets": true,
+  "equivalence": {
+    "total_value_linf": 6.665132855354639e-16,
+    "total_gradient_linf": 1.1368683772161603e-13,
+    "total_hessian_linf": 1.4551915228366852e-11,
+    "H_residual_relative": 1.0006006049017014e-19,
+    "M_residual_relative": 1.602472521445498e-17,
+    "physical_H_difference_linf": 6.938893903907228e-18,
+    "physical_M_covector_difference_linf": 8.881784197001252e-16
+  },
+  "cutoff_product_derivative_terms": {
+    "old": {
+      "window": [
+        0.005,
+        0.012
+      ],
+      "cutoff_gradient_linf": 891.7695896822715,
+      "cutoff_hessian_linf": 671401.6807865605,
+      "cutoff_vector_operator_linf": 830923.6204445567
+    },
+    "wide": {
+      "window": [
+        0.04,
+        0.12
+      ],
+      "cutoff_gradient_linf": 407.43625149484086,
+      "cutoff_hessian_linf": 21884.80771143052,
+      "cutoff_vector_operator_linf": 35046.884184338436
+    }
+  },
+  "note": "Only the fixed vector representation changes. The correction must shift by old_W0-new_W0, including derivatives. Finite-grid transfer can introduce interpolation error; this continuum-jet equivalence is not a claim of discrete convergence.",
+  "source_sha256": {
+    "validation/hyperboloidal/audit_vector_cutoff_split.py": "6da20069cb1fe31a8cd04b8c55a5b44ec777ce295a8794d0144d680c8189fa31",
+    "python/hyperboloidal_puncture_log.py": "65950c52b155a73b8caecb126c3875bc642560e4963632768ee94cc88b812be1",
+    "python/hyperboloidal_hispid.py": "abc11799c6718ac63251f49013c3198a71a23d318b9321c212e172e3b124a0ac"
+  }
+}

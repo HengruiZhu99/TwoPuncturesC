@@ -1,0 +1,555 @@
+{
+  "status": "frozen-baseline-before-axis-fix",
+  "created_utc": "2026-11-08T03:09:01.742461+00:00",
+  "qualification": "Copies of sealed coefficient archives, exact selected C6 runtime, independent reports and dated151-test stage. No source mutation, new solve, acceptance or new physical validation.",
+  "baseline_for_pure_polar": "coarse/parent-solution.npz: core40x52,m4,shellN36ell8",
+  "fine_reference": "fine-reference is a historical combined core/shell refinement, not the pure-core convergence control",
+  "test_source_qualification": "Contemporaneous151-test log retained; runtime bytes come from the archived export source snapshot. No fabricated test rerun or historical test-source claim.",
+  "files": {
+    "coarse/parent-solution.npz": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/solution.npz",
+      "bytes": 2895881,
+      "sha256": "325493c91214886107c35fb9f8770fbac7592bf4c3dc900ff575b086f5894155"
+    },
+    "coarse/parent-report.json": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/report.json",
+      "bytes": 9513,
+      "sha256": "43df521c236d8c0159397fefaff92eb8f4a93a17935a8cca13ceba453e135e37"
+    },
+    "coarse/parent-configuration.json": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/configuration.json",
+      "bytes": 712,
+      "sha256": "3d3f6b36504b913cd31d9b7c3cacb378b5d84c0c6d6ea32fcd304c84a00e289f"
+    },
+    "coarse/smooth-export-01/validation.log": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/validation.log",
+      "bytes": 625,
+      "sha256": "d238091a7c5719ef7d4b2ba84ed5cb1732c6268019081bd665aeb2f65ce0f089"
+    },
+    "coarse/smooth-export-01/scan.log": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/scan.log",
+      "bytes": 1151,
+      "sha256": "3d4bc4aa9b0f4dc4713c2c5e6675be9cfd766db8d10c52fb2a0ed9c67a525624"
+    },
+    "coarse/smooth-export-01/export-receipt.json": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/export-receipt.json",
+      "bytes": 6839,
+      "sha256": "5ddb440110c5d4100ee2a4c338f444ef78a51ab38f709cce9da16ff08c1e979e"
+    },
+    "coarse/smooth-export-01/solution.npz": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/solution.npz",
+      "bytes": 2895911,
+      "sha256": "10930089d165844cf2a1be32b75d703448e6cac1eb558ae0ad80b293f2a715fa"
+    },
+    "coarse/smooth-export-01/stratified-scan-01/report.json": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/stratified-scan-01/report.json",
+      "bytes": 17998,
+      "sha256": "e9863a2ed87f32587d174b468cdd710f368bf9ce637072abed17cac88471efef"
+    },
+    "coarse/smooth-export-01/stratified-scan-01/profiles.npz": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/stratified-scan-01/profiles.npz",
+      "bytes": 122895,
+      "sha256": "3d1e0a0fca1186f1abcc87536d088f8e1feffcc47aa558d7f83977c00f9e314c"
+    },
+    "coarse/smooth-export-01/independent-validation-01/report.json": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/independent-validation-01/report.json",
+      "bytes": 60442,
+      "sha256": "4ae244ccca4253ca0215c1f12c79524f093b37460d5afbefa0d7b3eb7c9bd710"
+    },
+    "coarse/smooth-export-01/independent-validation-01/profiles.npz": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/independent-validation-01/profiles.npz",
+      "bytes": 111129,
+      "sha256": "ddce25fbd9a70948ee73f3e3dde7bb3852e8f056882e1e7dfe88322bf61cd927"
+    },
+    "coarse/smooth-export-01/source_snapshot/python/hyperboloidal_curved.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/source_snapshot/python/hyperboloidal_curved.py",
+      "bytes": 7876,
+      "sha256": "4289af3d1bbcf7373f2079ddf1a263b4e4ba7f66409d7f5a3fd6075855901749"
+    },
+    "coarse/smooth-export-01/source_snapshot/python/hyperboloidal_verify.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/source_snapshot/python/hyperboloidal_verify.py",
+      "bytes": 15837,
+      "sha256": "c8ccca793eb3792476a178cf582866da233edc277eb09de594808dc3e0deb8cd"
+    },
+    "coarse/smooth-export-01/source_snapshot/python/hyperboloidal_curved_verify.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/source_snapshot/python/hyperboloidal_curved_verify.py",
+      "bytes": 7148,
+      "sha256": "a82890bc2f985c0a35bdb625b8c662c957b0306e40a40ffc285c70b396a437d4"
+    },
+    "coarse/smooth-export-01/source_snapshot/python/hyperboloidal_fastflow.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/source_snapshot/python/hyperboloidal_fastflow.py",
+      "bytes": 11022,
+      "sha256": "2fa04b5a5a3db230a2f1173d3f5f2c7e5a896278a7063d41c8a2f0d6cabe1f5f"
+    },
+    "coarse/smooth-export-01/source_snapshot/python/hyperboloidal_reference.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/source_snapshot/python/hyperboloidal_reference.py",
+      "bytes": 13326,
+      "sha256": "cef7a22b9d55ff5ca3f02e0705a415197d7383d9d066046b13e85e2b5c1ca753"
+    },
+    "coarse/smooth-export-01/source_snapshot/python/hyperboloidal_prolate.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/source_snapshot/python/hyperboloidal_prolate.py",
+      "bytes": 33040,
+      "sha256": "9cdccc1c1846bcb9f9efddfd10b4940c8b802c6d3593aa7e4d95105686df7b72"
+    },
+    "coarse/smooth-export-01/source_snapshot/python/hyperboloidal_hawking.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/source_snapshot/python/hyperboloidal_hawking.py",
+      "bytes": 4342,
+      "sha256": "6afaa2ac8d5a4711084020ceca4c47574942f09c2403aab35d299df235525519"
+    },
+    "coarse/smooth-export-01/source_snapshot/python/hyperboloidal_binary_sampler.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/source_snapshot/python/hyperboloidal_binary_sampler.py",
+      "bytes": 13443,
+      "sha256": "c5cf54f0ca1a7ef4eaac3e5eb47ed149c6aa6d50a43423aa2b42dc092f245bce"
+    },
+    "coarse/smooth-export-01/source_snapshot/python/hyperboloidal_puncture_log.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/source_snapshot/python/hyperboloidal_puncture_log.py",
+      "bytes": 6004,
+      "sha256": "3e40fc8b6e6b5117f070d884230b63376122ebde8041890a35411ba60f0eaca4"
+    },
+    "coarse/smooth-export-01/source_snapshot/python/hyperboloidal_radial.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/source_snapshot/python/hyperboloidal_radial.py",
+      "bytes": 22390,
+      "sha256": "ff66022dfd99896693278d721b23c461d78b521c1ca03829ae5f15327097c82c"
+    },
+    "coarse/smooth-export-01/source_snapshot/python/hyperboloidal_binary_solver.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/source_snapshot/python/hyperboloidal_binary_solver.py",
+      "bytes": 22624,
+      "sha256": "1d843050cb29c0ee7b1df4a3798f3d55b07ead38d05f86e3180b0019430d8997"
+    },
+    "coarse/smooth-export-01/source_snapshot/python/hyperboloidal_vector_background.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/source_snapshot/python/hyperboloidal_vector_background.py",
+      "bytes": 3466,
+      "sha256": "aa063b221a23369c64eef28c1380b26d6a5d3f5315ebbe484915f9a304a6815f"
+    },
+    "coarse/smooth-export-01/source_snapshot/python/hyperboloidal_grid.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/source_snapshot/python/hyperboloidal_grid.py",
+      "bytes": 18759,
+      "sha256": "a0ad2942651efc2f6083e81000a40c01cffe6656548804ea20d513b1f95df096"
+    },
+    "coarse/smooth-export-01/source_snapshot/python/hyperboloidal_hispid.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/source_snapshot/python/hyperboloidal_hispid.py",
+      "bytes": 28426,
+      "sha256": "3a251e69cca0d8f864c4dce73fd8d9dcd717f116d45bedb12d92a507417aaa27"
+    },
+    "coarse/smooth-export-01/source_snapshot/python/hyperboloidal_evolution_export.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/source_snapshot/python/hyperboloidal_evolution_export.py",
+      "bytes": 8019,
+      "sha256": "05263c5a9351e2ea09331d50d3a5dcf4d008cbbb20e3d47cdf383b5629bd9d10"
+    },
+    "coarse/smooth-export-01/source_snapshot/python/hyperboloidal_spherical_patch.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/source_snapshot/python/hyperboloidal_spherical_patch.py",
+      "bytes": 9074,
+      "sha256": "f82212122a1e75439caffa149d12c0532a86982169389c7f0eef353d26f748db"
+    },
+    "coarse/smooth-export-01/source_snapshot/python/hyperboloidal_solver.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/source_snapshot/python/hyperboloidal_solver.py",
+      "bytes": 21804,
+      "sha256": "c832acd49f2c3f466e471911c28af63e34ecfb2a51cf0e8c3128d2b5a89f7efc"
+    },
+    "coarse/smooth-export-01/source_snapshot/include/HiSpID.h": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/source_snapshot/include/HiSpID.h",
+      "bytes": 11465,
+      "sha256": "1ca44210c17ceddab1cdf3eea88f12bb1b79ca1a7f3b3b396ab5c6a4105b9a0a"
+    },
+    "coarse/smooth-export-01/source_snapshot/validation/hyperboloidal/prepare_binary_export.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/source_snapshot/validation/hyperboloidal/prepare_binary_export.py",
+      "bytes": 4139,
+      "sha256": "be41ab1bc50159339cdc0e4b8f18f0d0cc7c4358e03125121bb6d4acededd9ed"
+    },
+    "coarse/smooth-export-01/source_snapshot/validation/hyperboloidal/scan_binary.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/source_snapshot/validation/hyperboloidal/scan_binary.py",
+      "bytes": 14974,
+      "sha256": "ae09c33bcf789e0987c2699d691f334b28ebb32cfb4c3d52cd9c5a8e825b6caa"
+    },
+    "coarse/smooth-export-01/source_snapshot/validation/hyperboloidal/validate_binary.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/source_snapshot/validation/hyperboloidal/validate_binary.py",
+      "bytes": 18174,
+      "sha256": "c2016f34661a45d7a67d8ed9c010ac9e12ce6dc592e21bac6f1f10e1393ab2bc"
+    },
+    "coarse/smooth-export-01/source_snapshot/src/HiSpID_geometry_kernels.hpp": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/source_snapshot/src/HiSpID_geometry_kernels.hpp",
+      "bytes": 15294,
+      "sha256": "1b1532f47910bcef8bde3e1f72ae19b999874fb8a1b604085cbd44e5c1e1f338"
+    },
+    "coarse/smooth-export-01/source_snapshot/src/HiSpID_trumpet.hpp": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/source_snapshot/src/HiSpID_trumpet.hpp",
+      "bytes": 5795,
+      "sha256": "48ed6a44cc5fe84d914361956ef87fb542cba58408f7ab4d017422ea52146789"
+    },
+    "coarse/smooth-export-01/source_snapshot/src/HiSpID_jets.hpp": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/source_snapshot/src/HiSpID_jets.hpp",
+      "bytes": 5557,
+      "sha256": "ab752f453e6a6fa16cb861edba6cb9736f48a34719e6a81091154611ef4b6449"
+    },
+    "coarse/smooth-export-01/source_snapshot/src/hyperboloidal_hispid_bridge.cpp": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/source_snapshot/src/hyperboloidal_hispid_bridge.cpp",
+      "bytes": 8147,
+      "sha256": "04c9467ce448c73963843e96732fc1e8be1a66a98cf444767d55e1f76c950356"
+    },
+    "coarse/smooth-export-01/source_snapshot/src/HiSpID_geometry_types.hpp": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-companion-01/smooth-export-01/source_snapshot/src/HiSpID_geometry_types.hpp",
+      "bytes": 1287,
+      "sha256": "35ddf5e46531a1ff526ac67c3d63cf0d87e4fd5b178dda6b236c3bf9934e4753"
+    },
+    "fine-reference/parent-solution.npz": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/solution.npz",
+      "bytes": 8363156,
+      "sha256": "8bfcbd8413c33e308282290879bd44d06f51f9bc0fc3083746d9cc1b0af75e4e"
+    },
+    "fine-reference/parent-report.json": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/report.json",
+      "bytes": 9591,
+      "sha256": "4327db3d49503e5c509317cb8dac9d714acbdcdd4a3aaca0f2550afa7339ce53"
+    },
+    "fine-reference/parent-configuration.json": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/configuration.json",
+      "bytes": 713,
+      "sha256": "d933346eb2324243ace8d875881710bd9b6a62b010f866e679da2cc37aa0e29e"
+    },
+    "fine-reference/smooth-export-01/validation.log": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/validation.log",
+      "bytes": 625,
+      "sha256": "fb0a66d157ad2a203cca69ca88980e2f1e08a1fd04bbd59b0683c956d770d943"
+    },
+    "fine-reference/smooth-export-01/scan.log": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/scan.log",
+      "bytes": 1165,
+      "sha256": "c93a859a7a50eaaaf3bf06f5e41c734caeb9a995bc7d5bd510ea7fa8992ef82f"
+    },
+    "fine-reference/smooth-export-01/export-receipt.json": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/export-receipt.json",
+      "bytes": 6845,
+      "sha256": "7a7dff59b1e591b9faead591cf6f3bde2a0ec48b83b0785b2508d45792d13693"
+    },
+    "fine-reference/smooth-export-01/hawking.log": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/hawking.log",
+      "bytes": 5999,
+      "sha256": "8753770aa308c11f7de198ced4f0c1641cc6eb560f677ffd7e604c707de5bea7"
+    },
+    "fine-reference/smooth-export-01/solution.npz": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/solution.npz",
+      "bytes": 8363185,
+      "sha256": "b08c8161acbf1d870dc8a91b7d2b590f26f7e53447153e2c4659e965fedf1d11"
+    },
+    "fine-reference/smooth-export-01/stratified-scan-01/report.json": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/stratified-scan-01/report.json",
+      "bytes": 18110,
+      "sha256": "681c088d0c2ceb5567285a9c51ac01e332946c2c285e490b5fbff4a6d8fdaec4"
+    },
+    "fine-reference/smooth-export-01/stratified-scan-01/profiles.npz": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/stratified-scan-01/profiles.npz",
+      "bytes": 122932,
+      "sha256": "7205efe234feaf94daabb14539596d15da588e53498636ef06de27a40e7c609e"
+    },
+    "fine-reference/smooth-export-01/independent-validation-01/report.json": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/independent-validation-01/report.json",
+      "bytes": 63440,
+      "sha256": "64ee3f6c05703f3749055a7a6278976cd862d0e4ecd958bdacfc6ba0a417e587"
+    },
+    "fine-reference/smooth-export-01/independent-validation-01/profiles.npz": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/independent-validation-01/profiles.npz",
+      "bytes": 145318,
+      "sha256": "6e46a04f793226f2ce7112e7494caba86dffb42cbcd99ceca529bbe6822a7006"
+    },
+    "fine-reference/smooth-export-01/source_snapshot/python/hyperboloidal_curved.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/source_snapshot/python/hyperboloidal_curved.py",
+      "bytes": 7876,
+      "sha256": "4289af3d1bbcf7373f2079ddf1a263b4e4ba7f66409d7f5a3fd6075855901749"
+    },
+    "fine-reference/smooth-export-01/source_snapshot/python/hyperboloidal_verify.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/source_snapshot/python/hyperboloidal_verify.py",
+      "bytes": 15837,
+      "sha256": "c8ccca793eb3792476a178cf582866da233edc277eb09de594808dc3e0deb8cd"
+    },
+    "fine-reference/smooth-export-01/source_snapshot/python/hyperboloidal_curved_verify.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/source_snapshot/python/hyperboloidal_curved_verify.py",
+      "bytes": 7148,
+      "sha256": "a82890bc2f985c0a35bdb625b8c662c957b0306e40a40ffc285c70b396a437d4"
+    },
+    "fine-reference/smooth-export-01/source_snapshot/python/hyperboloidal_fastflow.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/source_snapshot/python/hyperboloidal_fastflow.py",
+      "bytes": 11022,
+      "sha256": "2fa04b5a5a3db230a2f1173d3f5f2c7e5a896278a7063d41c8a2f0d6cabe1f5f"
+    },
+    "fine-reference/smooth-export-01/source_snapshot/python/hyperboloidal_reference.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/source_snapshot/python/hyperboloidal_reference.py",
+      "bytes": 13326,
+      "sha256": "cef7a22b9d55ff5ca3f02e0705a415197d7383d9d066046b13e85e2b5c1ca753"
+    },
+    "fine-reference/smooth-export-01/source_snapshot/python/hyperboloidal_prolate.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/source_snapshot/python/hyperboloidal_prolate.py",
+      "bytes": 33040,
+      "sha256": "9cdccc1c1846bcb9f9efddfd10b4940c8b802c6d3593aa7e4d95105686df7b72"
+    },
+    "fine-reference/smooth-export-01/source_snapshot/python/hyperboloidal_hawking.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/source_snapshot/python/hyperboloidal_hawking.py",
+      "bytes": 4342,
+      "sha256": "6afaa2ac8d5a4711084020ceca4c47574942f09c2403aab35d299df235525519"
+    },
+    "fine-reference/smooth-export-01/source_snapshot/python/hyperboloidal_binary_sampler.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/source_snapshot/python/hyperboloidal_binary_sampler.py",
+      "bytes": 13443,
+      "sha256": "c5cf54f0ca1a7ef4eaac3e5eb47ed149c6aa6d50a43423aa2b42dc092f245bce"
+    },
+    "fine-reference/smooth-export-01/source_snapshot/python/hyperboloidal_puncture_log.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/source_snapshot/python/hyperboloidal_puncture_log.py",
+      "bytes": 6004,
+      "sha256": "3e40fc8b6e6b5117f070d884230b63376122ebde8041890a35411ba60f0eaca4"
+    },
+    "fine-reference/smooth-export-01/source_snapshot/python/hyperboloidal_radial.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/source_snapshot/python/hyperboloidal_radial.py",
+      "bytes": 22390,
+      "sha256": "ff66022dfd99896693278d721b23c461d78b521c1ca03829ae5f15327097c82c"
+    },
+    "fine-reference/smooth-export-01/source_snapshot/python/hyperboloidal_binary_solver.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/source_snapshot/python/hyperboloidal_binary_solver.py",
+      "bytes": 22624,
+      "sha256": "1d843050cb29c0ee7b1df4a3798f3d55b07ead38d05f86e3180b0019430d8997"
+    },
+    "fine-reference/smooth-export-01/source_snapshot/python/hyperboloidal_vector_background.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/source_snapshot/python/hyperboloidal_vector_background.py",
+      "bytes": 3466,
+      "sha256": "aa063b221a23369c64eef28c1380b26d6a5d3f5315ebbe484915f9a304a6815f"
+    },
+    "fine-reference/smooth-export-01/source_snapshot/python/hyperboloidal_grid.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/source_snapshot/python/hyperboloidal_grid.py",
+      "bytes": 18759,
+      "sha256": "a0ad2942651efc2f6083e81000a40c01cffe6656548804ea20d513b1f95df096"
+    },
+    "fine-reference/smooth-export-01/source_snapshot/python/hyperboloidal_hispid.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/source_snapshot/python/hyperboloidal_hispid.py",
+      "bytes": 28426,
+      "sha256": "3a251e69cca0d8f864c4dce73fd8d9dcd717f116d45bedb12d92a507417aaa27"
+    },
+    "fine-reference/smooth-export-01/source_snapshot/python/hyperboloidal_evolution_export.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/source_snapshot/python/hyperboloidal_evolution_export.py",
+      "bytes": 8019,
+      "sha256": "05263c5a9351e2ea09331d50d3a5dcf4d008cbbb20e3d47cdf383b5629bd9d10"
+    },
+    "fine-reference/smooth-export-01/source_snapshot/python/hyperboloidal_spherical_patch.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/source_snapshot/python/hyperboloidal_spherical_patch.py",
+      "bytes": 9074,
+      "sha256": "f82212122a1e75439caffa149d12c0532a86982169389c7f0eef353d26f748db"
+    },
+    "fine-reference/smooth-export-01/source_snapshot/python/hyperboloidal_solver.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/source_snapshot/python/hyperboloidal_solver.py",
+      "bytes": 21804,
+      "sha256": "c832acd49f2c3f466e471911c28af63e34ecfb2a51cf0e8c3128d2b5a89f7efc"
+    },
+    "fine-reference/smooth-export-01/source_snapshot/include/HiSpID.h": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/source_snapshot/include/HiSpID.h",
+      "bytes": 11465,
+      "sha256": "1ca44210c17ceddab1cdf3eea88f12bb1b79ca1a7f3b3b396ab5c6a4105b9a0a"
+    },
+    "fine-reference/smooth-export-01/source_snapshot/validation/hyperboloidal/prepare_binary_export.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/source_snapshot/validation/hyperboloidal/prepare_binary_export.py",
+      "bytes": 4139,
+      "sha256": "be41ab1bc50159339cdc0e4b8f18f0d0cc7c4358e03125121bb6d4acededd9ed"
+    },
+    "fine-reference/smooth-export-01/source_snapshot/validation/hyperboloidal/scan_binary.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/source_snapshot/validation/hyperboloidal/scan_binary.py",
+      "bytes": 14974,
+      "sha256": "ae09c33bcf789e0987c2699d691f334b28ebb32cfb4c3d52cd9c5a8e825b6caa"
+    },
+    "fine-reference/smooth-export-01/source_snapshot/validation/hyperboloidal/validate_binary.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/source_snapshot/validation/hyperboloidal/validate_binary.py",
+      "bytes": 18174,
+      "sha256": "c2016f34661a45d7a67d8ed9c010ac9e12ce6dc592e21bac6f1f10e1393ab2bc"
+    },
+    "fine-reference/smooth-export-01/source_snapshot/src/HiSpID_geometry_kernels.hpp": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/source_snapshot/src/HiSpID_geometry_kernels.hpp",
+      "bytes": 15294,
+      "sha256": "1b1532f47910bcef8bde3e1f72ae19b999874fb8a1b604085cbd44e5c1e1f338"
+    },
+    "fine-reference/smooth-export-01/source_snapshot/src/HiSpID_trumpet.hpp": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/source_snapshot/src/HiSpID_trumpet.hpp",
+      "bytes": 5795,
+      "sha256": "48ed6a44cc5fe84d914361956ef87fb542cba58408f7ab4d017422ea52146789"
+    },
+    "fine-reference/smooth-export-01/source_snapshot/src/HiSpID_jets.hpp": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/source_snapshot/src/HiSpID_jets.hpp",
+      "bytes": 5557,
+      "sha256": "ab752f453e6a6fa16cb861edba6cb9736f48a34719e6a81091154611ef4b6449"
+    },
+    "fine-reference/smooth-export-01/source_snapshot/src/hyperboloidal_hispid_bridge.cpp": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/source_snapshot/src/hyperboloidal_hispid_bridge.cpp",
+      "bytes": 8147,
+      "sha256": "04c9467ce448c73963843e96732fc1e8be1a66a98cf444767d55e1f76c950356"
+    },
+    "fine-reference/smooth-export-01/source_snapshot/src/HiSpID_geometry_types.hpp": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/source_snapshot/src/HiSpID_geometry_types.hpp",
+      "bytes": 1287,
+      "sha256": "35ddf5e46531a1ff526ac67c3d63cf0d87e4fd5b178dda6b236c3bf9934e4753"
+    },
+    "fine-reference/smooth-export-01/hawking-mass-01/report.json": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/hawking-mass-01/report.json",
+      "bytes": 8125,
+      "sha256": "37e54edc0befbf83179140595d76477c4a7c700bbfb51d2b8119dfd5debe2c41"
+    },
+    "fine-reference/smooth-export-01/hawking-mass-01/profiles.npz": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/binary-rational-refinement-01/smooth-export-01/hawking-mass-01/profiles.npz",
+      "bytes": 343374,
+      "sha256": "28b9b3076d9ee55fdc479133cded211caa04ee43723a78fc8a9b0e5e749c60d0"
+    },
+    "tests/2026-11-07-stage-09-151-tests.log": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/tests/2026-11-07-stage-09-151-tests.log",
+      "bytes": 16475,
+      "sha256": "60936aed03aafab41e5e8ab200973d8b0970f67b1cb6ecb2bbb6cf67d7b24071"
+    },
+    "native-bridge/5b12b130db9808b7.json": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/hispid-bridge/5b12b130db9808b7.json",
+      "bytes": 1240,
+      "sha256": "bf42eab07471350c3646b699d50ab8ee5132f271038b93b3459755cb24fb88e6"
+    },
+    "native-bridge/libhispid-hyperboloidal-5b12b130db9808b7.so": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/build-hyperboloidal/hispid-bridge/libhispid-hyperboloidal-5b12b130db9808b7.so",
+      "bytes": 101192,
+      "sha256": "59d8be4b429250bcbb32c455a2a84fc86123bd50d2085793637e73ed63f37a62"
+    },
+    "sealed-evidence-manifest.json": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/evidence/curved-binary/manifest.json",
+      "bytes": 355465,
+      "sha256": "8a0a4eb06b8844a36f291bdc26049f5aee02347d44e0184a1e22f64c186eb1f4"
+    },
+    "runtime/python/hyperboloidal_curved.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/validation-baseline/coarse/smooth-export-01/source_snapshot/python/hyperboloidal_curved.py",
+      "bytes": 7876,
+      "sha256": "4289af3d1bbcf7373f2079ddf1a263b4e4ba7f66409d7f5a3fd6075855901749"
+    },
+    "runtime/python/hyperboloidal_verify.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/validation-baseline/coarse/smooth-export-01/source_snapshot/python/hyperboloidal_verify.py",
+      "bytes": 15837,
+      "sha256": "c8ccca793eb3792476a178cf582866da233edc277eb09de594808dc3e0deb8cd"
+    },
+    "runtime/python/hyperboloidal_curved_verify.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/validation-baseline/coarse/smooth-export-01/source_snapshot/python/hyperboloidal_curved_verify.py",
+      "bytes": 7148,
+      "sha256": "a82890bc2f985c0a35bdb625b8c662c957b0306e40a40ffc285c70b396a437d4"
+    },
+    "runtime/python/hyperboloidal_fastflow.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/validation-baseline/coarse/smooth-export-01/source_snapshot/python/hyperboloidal_fastflow.py",
+      "bytes": 11022,
+      "sha256": "2fa04b5a5a3db230a2f1173d3f5f2c7e5a896278a7063d41c8a2f0d6cabe1f5f"
+    },
+    "runtime/python/hyperboloidal_reference.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/validation-baseline/coarse/smooth-export-01/source_snapshot/python/hyperboloidal_reference.py",
+      "bytes": 13326,
+      "sha256": "cef7a22b9d55ff5ca3f02e0705a415197d7383d9d066046b13e85e2b5c1ca753"
+    },
+    "runtime/python/hyperboloidal_prolate.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/validation-baseline/coarse/smooth-export-01/source_snapshot/python/hyperboloidal_prolate.py",
+      "bytes": 33040,
+      "sha256": "9cdccc1c1846bcb9f9efddfd10b4940c8b802c6d3593aa7e4d95105686df7b72"
+    },
+    "runtime/python/hyperboloidal_hawking.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/validation-baseline/coarse/smooth-export-01/source_snapshot/python/hyperboloidal_hawking.py",
+      "bytes": 4342,
+      "sha256": "6afaa2ac8d5a4711084020ceca4c47574942f09c2403aab35d299df235525519"
+    },
+    "runtime/python/hyperboloidal_binary_sampler.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/validation-baseline/coarse/smooth-export-01/source_snapshot/python/hyperboloidal_binary_sampler.py",
+      "bytes": 13443,
+      "sha256": "c5cf54f0ca1a7ef4eaac3e5eb47ed149c6aa6d50a43423aa2b42dc092f245bce"
+    },
+    "runtime/python/hyperboloidal_puncture_log.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/validation-baseline/coarse/smooth-export-01/source_snapshot/python/hyperboloidal_puncture_log.py",
+      "bytes": 6004,
+      "sha256": "3e40fc8b6e6b5117f070d884230b63376122ebde8041890a35411ba60f0eaca4"
+    },
+    "runtime/python/hyperboloidal_radial.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/validation-baseline/coarse/smooth-export-01/source_snapshot/python/hyperboloidal_radial.py",
+      "bytes": 22390,
+      "sha256": "ff66022dfd99896693278d721b23c461d78b521c1ca03829ae5f15327097c82c"
+    },
+    "runtime/python/hyperboloidal_binary_solver.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/validation-baseline/coarse/smooth-export-01/source_snapshot/python/hyperboloidal_binary_solver.py",
+      "bytes": 22624,
+      "sha256": "1d843050cb29c0ee7b1df4a3798f3d55b07ead38d05f86e3180b0019430d8997"
+    },
+    "runtime/python/hyperboloidal_vector_background.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/validation-baseline/coarse/smooth-export-01/source_snapshot/python/hyperboloidal_vector_background.py",
+      "bytes": 3466,
+      "sha256": "aa063b221a23369c64eef28c1380b26d6a5d3f5315ebbe484915f9a304a6815f"
+    },
+    "runtime/python/hyperboloidal_grid.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/validation-baseline/coarse/smooth-export-01/source_snapshot/python/hyperboloidal_grid.py",
+      "bytes": 18759,
+      "sha256": "a0ad2942651efc2f6083e81000a40c01cffe6656548804ea20d513b1f95df096"
+    },
+    "runtime/python/hyperboloidal_hispid.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/validation-baseline/coarse/smooth-export-01/source_snapshot/python/hyperboloidal_hispid.py",
+      "bytes": 28426,
+      "sha256": "3a251e69cca0d8f864c4dce73fd8d9dcd717f116d45bedb12d92a507417aaa27"
+    },
+    "runtime/python/hyperboloidal_evolution_export.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/validation-baseline/coarse/smooth-export-01/source_snapshot/python/hyperboloidal_evolution_export.py",
+      "bytes": 8019,
+      "sha256": "05263c5a9351e2ea09331d50d3a5dcf4d008cbbb20e3d47cdf383b5629bd9d10"
+    },
+    "runtime/python/hyperboloidal_spherical_patch.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/validation-baseline/coarse/smooth-export-01/source_snapshot/python/hyperboloidal_spherical_patch.py",
+      "bytes": 9074,
+      "sha256": "f82212122a1e75439caffa149d12c0532a86982169389c7f0eef353d26f748db"
+    },
+    "runtime/python/hyperboloidal_solver.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/validation-baseline/coarse/smooth-export-01/source_snapshot/python/hyperboloidal_solver.py",
+      "bytes": 21804,
+      "sha256": "c832acd49f2c3f466e471911c28af63e34ecfb2a51cf0e8c3128d2b5a89f7efc"
+    },
+    "runtime/include/HiSpID.h": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/validation-baseline/coarse/smooth-export-01/source_snapshot/include/HiSpID.h",
+      "bytes": 11465,
+      "sha256": "1ca44210c17ceddab1cdf3eea88f12bb1b79ca1a7f3b3b396ab5c6a4105b9a0a"
+    },
+    "runtime/validation/hyperboloidal/prepare_binary_export.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/validation-baseline/coarse/smooth-export-01/source_snapshot/validation/hyperboloidal/prepare_binary_export.py",
+      "bytes": 4139,
+      "sha256": "be41ab1bc50159339cdc0e4b8f18f0d0cc7c4358e03125121bb6d4acededd9ed"
+    },
+    "runtime/validation/hyperboloidal/scan_binary.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/validation-baseline/coarse/smooth-export-01/source_snapshot/validation/hyperboloidal/scan_binary.py",
+      "bytes": 14974,
+      "sha256": "ae09c33bcf789e0987c2699d691f334b28ebb32cfb4c3d52cd9c5a8e825b6caa"
+    },
+    "runtime/validation/hyperboloidal/validate_binary.py": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/validation-baseline/coarse/smooth-export-01/source_snapshot/validation/hyperboloidal/validate_binary.py",
+      "bytes": 18174,
+      "sha256": "c2016f34661a45d7a67d8ed9c010ac9e12ce6dc592e21bac6f1f10e1393ab2bc"
+    },
+    "runtime/src/HiSpID_geometry_kernels.hpp": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/validation-baseline/coarse/smooth-export-01/source_snapshot/src/HiSpID_geometry_kernels.hpp",
+      "bytes": 15294,
+      "sha256": "1b1532f47910bcef8bde3e1f72ae19b999874fb8a1b604085cbd44e5c1e1f338"
+    },
+    "runtime/src/HiSpID_trumpet.hpp": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/validation-baseline/coarse/smooth-export-01/source_snapshot/src/HiSpID_trumpet.hpp",
+      "bytes": 5795,
+      "sha256": "48ed6a44cc5fe84d914361956ef87fb542cba58408f7ab4d017422ea52146789"
+    },
+    "runtime/src/HiSpID_jets.hpp": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/validation-baseline/coarse/smooth-export-01/source_snapshot/src/HiSpID_jets.hpp",
+      "bytes": 5557,
+      "sha256": "ab752f453e6a6fa16cb861edba6cb9736f48a34719e6a81091154611ef4b6449"
+    },
+    "runtime/src/hyperboloidal_hispid_bridge.cpp": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/validation-baseline/coarse/smooth-export-01/source_snapshot/src/hyperboloidal_hispid_bridge.cpp",
+      "bytes": 8147,
+      "sha256": "04c9467ce448c73963843e96732fc1e8be1a66a98cf444767d55e1f76c950356"
+    },
+    "runtime/src/HiSpID_geometry_types.hpp": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/validation-baseline/coarse/smooth-export-01/source_snapshot/src/HiSpID_geometry_types.hpp",
+      "bytes": 1287,
+      "sha256": "35ddf5e46531a1ff526ac67c3d63cf0d87e4fd5b178dda6b236c3bf9934e4753"
+    },
+    "runtime/build-hyperboloidal/hispid-bridge/5b12b130db9808b7.json": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/validation-baseline/native-bridge/5b12b130db9808b7.json",
+      "bytes": 1240,
+      "sha256": "bf42eab07471350c3646b699d50ab8ee5132f271038b93b3459755cb24fb88e6"
+    },
+    "runtime/build-hyperboloidal/hispid-bridge/libhispid-hyperboloidal-5b12b130db9808b7.so": {
+      "source": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/validation-baseline/native-bridge/libhispid-hyperboloidal-5b12b130db9808b7.so",
+      "bytes": 101192,
+      "sha256": "59d8be4b429250bcbb32c455a2a84fc86123bd50d2085793637e73ed63f37a62"
+    }
+  }
+}

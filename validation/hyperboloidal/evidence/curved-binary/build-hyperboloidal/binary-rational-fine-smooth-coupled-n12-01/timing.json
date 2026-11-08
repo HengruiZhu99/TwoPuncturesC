@@ -1,0 +1,82 @@
+{
+  "events": [
+    {
+      "kind": "audit_started",
+      "seconds": 0.00014387500000001552
+    },
+    {
+      "kind": "cached_binary_copied",
+      "seconds": 0.002698374999999975
+    },
+    {
+      "kind": "native_process_started",
+      "seconds": 23.527097958
+    },
+    {
+      "kind": "mesh_construction_started",
+      "seconds": 23.830522542,
+      "line": "Constructing complete N12 SMR mesh"
+    },
+    {
+      "kind": "mesh_ready",
+      "seconds": 43.300823833,
+      "line": "READY 229392 864"
+    },
+    {
+      "kind": "export_started",
+      "seconds": 43.314673333,
+      "points": 229392
+    },
+    {
+      "kind": "export_completed",
+      "seconds": 67.97758950000001,
+      "points": 229392
+    },
+    {
+      "kind": "export_started",
+      "seconds": 67.977591708,
+      "points": 864
+    },
+    {
+      "kind": "export_completed",
+      "seconds": 68.051017292,
+      "points": 864
+    },
+    {
+      "kind": "rhs_pair_released",
+      "seconds": 68.09410475
+    },
+    {
+      "kind": "native_rhs_completed",
+      "seconds": 71.69127475,
+      "line": "native RHS complete clock=9.12784e-14 normal=6.04183e-16"
+    },
+    {
+      "kind": "candidate_rhs_completed",
+      "seconds": 74.758337333,
+      "line": "solved RHS complete clock=8.96826e-11 normal=7.03833e-16"
+    },
+    {
+      "kind": "audit_completed",
+      "seconds": 75.16247200000001
+    }
+  ],
+  "fill_calls": [
+    {
+      "points": 229392,
+      "seconds": 24.662915917000007
+    },
+    {
+      "points": 864,
+      "seconds": 0.0734245839999943
+    }
+  ],
+  "phase_seconds": {
+    "sampler_setup": 23.524399582999997,
+    "mesh_setup": 19.773725875000004,
+    "native_rhs_diagnostics_io": 3.5971700000000055,
+    "candidate_rhs_diagnostics_io": 3.067062582999995,
+    "batched_field_export": 24.736340501
+  },
+  "qualification": "Wall-clock event timing; each RHS interval includes boundary audit and binary output, not a pure kernel benchmark. No pointwise Python geometry callback is used."
+}

@@ -1,0 +1,17 @@
+{
+  "status": "passed-geometric-plan-check",
+  "points": 32353,
+  "checks": {
+    "radial_mid_native_polar_native_radial_map_error": 2.498001805406602e-16,
+    "radial_mid_polar_mid_native_radial_map_error": 2.220446049250313e-16,
+    "radial_mid_fixed_angle_native_radial_map_error": 2.220446049250313e-16,
+    "native_polar_root_error": 4.440892098500626e-16,
+    "native_polar_midpoint_error": 4.440892098500626e-16,
+    "fixed_radius_polar_midpoint_error": 3.3306690738754696e-16
+  },
+  "both_signs_each_family": true,
+  "plan_sha256": "869c3aca09f00874d27e4f1bd7362273f55db24d1cde89e183f177f673e3b133",
+  "native_map_source_sha256": "9cdccc1c1846bcb9f9efddfd10b4940c8b802c6d3593aa7e4d95105686df7b72",
+  "script_sha256": "a172e69bdb4eefd84e83de19a3fda18032c91acbb1d33b3a0538d7117367d50e",
+  "qualification": "Only declared probe geometry and native map agreement; no PDE or solution validation."
+}

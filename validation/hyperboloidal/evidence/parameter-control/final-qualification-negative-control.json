@@ -1,0 +1,70 @@
+{
+  "stage": "final calibrated geometry",
+  "qualified": false,
+  "failures": [
+    "final measured targets exceed declared tolerance"
+  ],
+  "archive_sha256": "47a7f99ae8895259042483ba8b353057c844ae5e15c9e18bfc1b429fc96dcf70",
+  "horizons_sha256": "5e649b5f8c83eeff088957deb4cb5844e09cf32f75af50a21996afda05b98c13",
+  "finder_settings": {
+    "lmax": 32,
+    "ntheta": 40,
+    "iterations": 240,
+    "seconds": 180.0,
+    "maximum_samples": 900000,
+    "flow_alpha": 0.02,
+    "expansion_tolerance": 1e-08,
+    "mass_tolerance": 1e-10,
+    "radius_factor": 1.0
+  },
+  "mass_normalization": 0.16666666666666666,
+  "spin_normalization": "S/M_H^2",
+  "target_spin": [
+    0.0,
+    0.0,
+    0.7
+  ],
+  "measured_masses": [
+    0.16848933273113073,
+    0.16848933273284594
+  ],
+  "measured_spin_vectors": [
+    [
+      -5.303842688649961e-16,
+      4.049496824114154e-16,
+      0.6849371232397448
+    ],
+    [
+      -6.167790827566192e-16,
+      -1.5241893043701032e-15,
+      0.6849371232257849
+    ]
+  ],
+  "measured_mass_relative_error_linf": 0.010935996397075709,
+  "measured_spin_vector_error_linf": 0.015062876774215028,
+  "declared_control_tolerance": 1e-05,
+  "operational_tolerance_floor": 2.5897680966391334e-06,
+  "angular_mass_relative_linf": 2.894351425197783e-13,
+  "angular_spin_vector_linf": 3.9401815143946806e-13,
+  "grid_mass_relative_linf": 2.5897680966391334e-07,
+  "grid_spin_vector_linf": 1.6931158597355278e-07,
+  "references": {
+    "initial": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/fine-baseline-l32-n40-accepted/horizons.json",
+      "sha256": "5e649b5f8c83eeff088957deb4cb5844e09cf32f75af50a21996afda05b98c13"
+    },
+    "angular": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/fine-angular-l36-n48-01/horizons.json",
+      "sha256": "dfdb7cc23f9742e21feb4be5f5fbe246526dd32ce5265e722873157edf0fa033"
+    },
+    "grid": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/middle-angular-l32-n40-01/horizons.json",
+      "sha256": "6313fd884f326e27d7e7f933e4697a839301c2b547b2e2fd61166041fdfde2d0"
+    },
+    "independent": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/fine-weighted-surface-audit-01/report.json",
+      "sha256": "326afadd2a6c318d53d9e83a22ec0fa65dbfba0af729dfcd89303cdf1a9b8acb"
+    }
+  },
+  "qualification": "Coordinate-rotation spin about fixed puncture centers only, not AKV or invariant spin. Finite-resolution differences are sensitivities, not rigorous error bounds. No symmetry averaging; no evolution or eccentricity validation."
+}

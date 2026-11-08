@@ -1,0 +1,74 @@
+{
+  "status": "metadata-only C6 view; no new solve",
+  "parent_archive": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/vector-48x62/solution.npz",
+  "parent_archive_sha256": "151ef60b47980c147d3f3b1e8df882409f371aa998e7519c216d62ccda22e79b",
+  "archive_sha256": "a094a67fd4c6f1fd359a779292b59aca0fd9e61113e2e174eaeb7c71edf21946",
+  "configuration": {
+    "binary": {
+      "total_mass": 0.3333333333333333,
+      "separation_over_mass": 12.0,
+      "chi": 0.7
+    },
+    "core": {
+      "radial_points": 48,
+      "polar_points": 62,
+      "mmax": 5,
+      "azimuth_points": 29,
+      "transverse_radius": 0.5,
+      "radial_stretch": 0.2,
+      "polar_stretch": 2.0,
+      "focus_order": 1,
+      "constrained_low_modes": true,
+      "low_mode_fields": "vector"
+    },
+    "shell": {
+      "radial_points": 44,
+      "lmax": 10,
+      "radial_bounds": [
+        0.4,
+        0.45,
+        0.6,
+        0.6402906611935943,
+        0.7302179958951958,
+        0.83,
+        0.9,
+        0.94,
+        0.97,
+        1.0
+      ]
+    },
+    "free_data": {
+      "outer_window": [
+        0.45,
+        0.6
+      ],
+      "companion_window": [
+        0.015,
+        0.04
+      ],
+      "background_vector": "core-zero",
+      "scalar_seed": "sum",
+      "scalar_outer_window": [
+        0.6,
+        0.6402906611935943
+      ],
+      "companion_profile": "rational4"
+    },
+    "core_log_profile": "global",
+    "sampling": {
+      "blend_radii": [
+        0.41,
+        0.49
+      ]
+    }
+  },
+  "unchanged_numerical_arrays": {
+    "solution": "7b00f372c181b2d908912b35ab457e836142b222c3210c6e10d05d1e63b4cedf",
+    "initial": "2224edc7eb2120cd614bb3f98837bc983183948947e11a3c81ccbec728152703",
+    "core_coefficients": "409bb4f4d7639c3665da3a0e850c84a5cb7111093318da91403cc67829d0ff0a",
+    "shell_coefficients": "29892e6af8838ed94740efc8fa439925dfe4f80f650682930159650028d7cf35"
+  },
+  "source_snapshot": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/vector-48x62/source_snapshot",
+  "operation": "Set same existing C6 sampling interval [.41,.49] as correctedfine; all numerical arrays remainbit-identical. Original source and native ABI loaded by measurement driver.",
+  "qualification": "Horizon only; no new global constraint qualification. Surface radius<.210 never enters C6 band."
+}

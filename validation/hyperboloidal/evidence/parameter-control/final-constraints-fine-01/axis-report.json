@@ -1,0 +1,859 @@
+{
+  "status": "bounded-core-axis-diagnostic-not-acceptance",
+  "archive": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/calibration-01/evaluation-02/solve/solution.npz",
+  "archive_sha256": "5b96bb9c030673b9438c2c75aefd3fd80006c0f8034b59481f666d5613efa27b",
+  "configuration": {
+    "binary": {
+      "total_mass": 0.3333333333333333,
+      "separation_over_mass": 12.0,
+      "chi": 0.7
+    },
+    "core": {
+      "radial_points": 56,
+      "polar_points": 72,
+      "mmax": 6,
+      "azimuth_points": 33,
+      "transverse_radius": 0.5,
+      "radial_stretch": 0.2,
+      "polar_stretch": 2.0,
+      "focus_order": 1,
+      "constrained_low_modes": true,
+      "low_mode_fields": "vector"
+    },
+    "shell": {
+      "radial_points": 44,
+      "lmax": 10,
+      "radial_bounds": [
+        0.4,
+        0.45,
+        0.6,
+        0.6402906611935943,
+        0.7302179958951958,
+        0.83,
+        0.9,
+        0.94,
+        0.97,
+        1.0
+      ]
+    },
+    "free_data": {
+      "outer_window": [
+        0.45,
+        0.6
+      ],
+      "companion_window": [
+        0.015,
+        0.04
+      ],
+      "background_vector": "core-zero",
+      "scalar_seed": "sum",
+      "scalar_outer_window": [
+        0.6,
+        0.6402906611935943
+      ],
+      "companion_profile": "rational4"
+    },
+    "core_log_profile": "global",
+    "sampling": {
+      "blend_radii": [
+        0.41,
+        0.49
+      ]
+    },
+    "seed_parameters": {
+      "masses": [
+        0.1649380717799399,
+        0.16493807177836434
+      ],
+      "dimensionless_spins": [
+        [
+          0.0,
+          0.0,
+          0.7147464059676826
+        ],
+        [
+          0.0,
+          0.0,
+          0.7147464059813445
+        ]
+      ],
+      "orbital_momenta": [
+        [
+          -0.00015432098765432098,
+          0.027298887251169655,
+          0.0
+        ],
+        [
+          0.00015432098765432098,
+          -0.027298887251169655,
+          -0.0
+        ]
+      ]
+    }
+  },
+  "plan": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/final-shared-plan-01",
+  "plan_sha256": "869c3aca09f00874d27e4f1bd7362273f55db24d1cde89e183f177f673e3b133",
+  "families": {
+    "fixed_r_physical_angle": {
+      "points": 5994,
+      "H_linf": 4.709316049592264e-05,
+      "M_norm_linf": 0.0001711280519468684,
+      "H_xyz": [
+        -0.44249446876152343,
+        -1.3547598767074757e-19,
+        -0.0022124907812615235
+      ],
+      "M_xyz": [
+        -0.29998500012499957,
+        -0.002890462874321467,
+        -0.0008030718374898046
+      ]
+    },
+    "radial_mid_native_polar": {
+      "points": 5648,
+      "H_linf": 0.0001158106986854475,
+      "M_norm_linf": 8.811994377613554e-05,
+      "H_xyz": [
+        -0.37499152357068566,
+        -0.21779546675040445,
+        -0.038059065419326896
+      ],
+      "M_xyz": [
+        0.3000919181056239,
+        0.0018239198558650793,
+        0.0003187241963742547
+      ]
+    },
+    "radial_mid_polar_mid": {
+      "points": 5732,
+      "H_linf": 0.00011714667601130185,
+      "M_norm_linf": 0.00014189335335407907,
+      "H_xyz": [
+        -0.37986958456464215,
+        -0.21094649791536688,
+        -0.03686222988901555
+      ],
+      "M_xyz": [
+        0.30004994653737643,
+        0.004081427595890866,
+        0.0007132164970828905
+      ]
+    },
+    "radial_mid_fixed_angle": {
+      "points": 3678,
+      "H_linf": 5.0766801109832485e-05,
+      "M_norm_linf": 0.00017127334344411833,
+      "H_xyz": [
+        0.44924488355969666,
+        -4.126281700862919e-19,
+        -0.0022462431365167478
+      ],
+      "M_xyz": [
+        -0.30007488138074423,
+        -0.0028913289123986435,
+        -0.0008033124532043846
+      ]
+    },
+    "fixed_r_polar_mid": {
+      "points": 3240,
+      "H_linf": 7.696781156213128e-05,
+      "M_norm_linf": 7.843806670698564e-05,
+      "H_xyz": [
+        -0.35275998109618967,
+        -0.24048973072759983,
+        -0.04202481590182608
+      ],
+      "M_xyz": [
+        -0.3068962272744834,
+        0.0013739366178769116,
+        -0.007862441278550618
+      ]
+    },
+    "fixed_r_polar_cap": {
+      "points": 7104,
+      "H_linf": 4.709434984770534e-05,
+      "M_norm_linf": 0.0001852271839497209,
+      "H_xyz": [
+        -0.44248778668703553,
+        -6.039312359996651e-19,
+        -0.00328764852266055
+      ],
+      "M_xyz": [
+        -0.2999022630257684,
+        0.0020497933258826102,
+        -0.007377735380455095
+      ]
+    },
+    "two_puncture_neighborhood": {
+      "points": 660,
+      "H_linf": 0.00012008362356255601,
+      "M_norm_linf": 0.0004492183291481557,
+      "H_xyz": [
+        -0.17733727083953935,
+        0.0,
+        0.0
+      ],
+      "M_xyz": [
+        -0.22715748673588598,
+        -0.0008011592048989249,
+        0.0028835788158374435
+      ]
+    },
+    "interpuncture_rod": {
+      "points": 297,
+      "H_linf": 0.000123499112640218,
+      "M_norm_linf": 0.00045965748383146245,
+      "H_xyz": [
+        0.18,
+        0.0,
+        0.0
+      ],
+      "M_xyz": [
+        -0.18,
+        -0.0009635036830882489,
+        -0.0002676950740588611
+      ]
+    }
+  },
+  "selector_H_linf": 0.000123499112640218,
+  "selector_M_norm_linf": 0.00045965748383146245,
+  "selected_count": 24,
+  "independent_steps": [
+    {
+      "base_step": 0.0002,
+      "actual_step_min": 0.0002,
+      "actual_step_max": 0.0002,
+      "H_linf": 0.00012375225970751025,
+      "M_norm_linf": 0.0004593645545680154,
+      "H_minus_selector_linf": 3.3775650689483436e-07,
+      "M_component_minus_selector_linf": 3.908170908764955e-06
+    },
+    {
+      "base_step": 0.0001,
+      "actual_step_min": 0.0001,
+      "actual_step_max": 0.0001,
+      "H_linf": 0.00012351183727854487,
+      "M_norm_linf": 0.00045963896010392806,
+      "H_minus_selector_linf": 2.155795921633094e-08,
+      "M_component_minus_selector_linf": 2.4698370596192704e-07,
+      "H_previous_step_difference": 3.191287021309108e-07,
+      "M_previous_step_difference": 3.661196239845843e-06
+    },
+    {
+      "base_step": 5e-05,
+      "actual_step_min": 5e-05,
+      "actual_step_max": 5e-05,
+      "H_linf": 0.00012347645172972044,
+      "M_norm_linf": 0.00045965632263221306,
+      "H_minus_selector_linf": 4.700095297015998e-08,
+      "M_component_minus_selector_linf": 1.5484771384403906e-08,
+      "H_previous_step_difference": 3.579543059585664e-08,
+      "M_previous_step_difference": 2.3149893457752313e-07
+    },
+    {
+      "base_step": 2.5e-05,
+      "actual_step_min": 2.5e-05,
+      "actual_step_max": 2.5e-05,
+      "H_linf": 0.00012340694401069552,
+      "M_norm_linf": 0.0004596574110113477,
+      "H_minus_selector_linf": 1.8398947837856868e-07,
+      "M_component_minus_selector_linf": 9.82494733139938e-10,
+      "H_previous_step_difference": 1.5325740443036806e-07,
+      "M_previous_step_difference": 1.4518241719940761e-08
+    }
+  ],
+  "transverse_refinement_steps": [],
+  "transverse_refinement_qualification": "Additional h<=rho/4 series only; raw small-step H cancellation is retained and does not supersede the primary fixed-spacing study.",
+  "selected_points": [
+    {
+      "index": 5380,
+      "family": "fixed_r_physical_angle",
+      "xyz": [
+        -0.44249446876152343,
+        -1.3547598767074757e-19,
+        -0.0022124907812615235
+      ],
+      "selector_H": 4.709316049592264e-05,
+      "selector_M_norm": 1.521692379472452e-05,
+      "independent_H": [
+        4.7091513515265656e-05,
+        4.709625430342825e-05,
+        4.709608657570987e-05,
+        4.708438348021912e-05
+      ],
+      "independent_M_norm": [
+        1.5216921184683619e-05,
+        1.521692356896573e-05,
+        1.5216923489519154e-05,
+        1.5216923380460284e-05
+      ]
+    },
+    {
+      "index": 3042,
+      "family": "fixed_r_physical_angle",
+      "xyz": [
+        -0.29998500012499957,
+        -0.002890462874321467,
+        -0.0008030718374898046
+      ],
+      "selector_H": 2.4377748333217614e-06,
+      "selector_M_norm": 0.0001711280519468684,
+      "independent_H": [
+        2.436694299039893e-06,
+        2.4312943410296356e-06,
+        2.4402909583696314e-06,
+        2.331257365387196e-06
+      ],
+      "independent_M_norm": [
+        0.0001711252917029227,
+        0.0001711278790366159,
+        0.00017112804072522136,
+        0.00017112805169190948
+      ]
+    },
+    {
+      "index": 45,
+      "family": "fixed_r_physical_angle",
+      "xyz": [
+        0.29998500012499957,
+        0.002890462874321467,
+        0.0008030718374898046
+      ],
+      "selector_H": 2.437656078639298e-06,
+      "selector_M_norm": 0.00017112804059996587,
+      "independent_H": [
+        2.437057797916725e-06,
+        2.4332423189232094e-06,
+        2.4264406974557756e-06,
+        2.4104410751429883e-06
+      ],
+      "independent_M_norm": [
+        0.00017112528045046862,
+        0.00017112786763787615,
+        0.00017112803002481525,
+        0.00017112804074280837
+      ]
+    },
+    {
+      "index": 10692,
+      "family": "radial_mid_native_polar",
+      "xyz": [
+        -0.37499152357068566,
+        -0.21779546675040445,
+        -0.038059065419326896
+      ],
+      "selector_H": -0.0001158106986854475,
+      "selector_M_norm": 6.139636556900308e-06,
+      "independent_H": [
+        -0.00011581168892076812,
+        -0.0001158157237501465,
+        -0.00011582172312850879,
+        -0.00011587745101221107
+      ],
+      "independent_M_norm": [
+        6.139633113955446e-06,
+        6.139628804297572e-06,
+        6.139632495280973e-06,
+        6.139622875271463e-06
+      ]
+    },
+    {
+      "index": 8380,
+      "family": "radial_mid_native_polar",
+      "xyz": [
+        -0.3000919181056239,
+        -0.0018239198558650793,
+        -0.0003187241963742545
+      ],
+      "selector_H": 2.600608557779437e-06,
+      "selector_M_norm": 8.811993622310355e-05,
+      "independent_H": [
+        2.600845708905855e-06,
+        2.5976046433458244e-06,
+        2.593287382659723e-06,
+        2.5546800447792672e-06
+      ],
+      "independent_M_norm": [
+        8.811894799899674e-05,
+        8.811987434879893e-05,
+        8.811993269232818e-05,
+        8.81199365607863e-05
+      ]
+    },
+    {
+      "index": 8390,
+      "family": "radial_mid_native_polar",
+      "xyz": [
+        0.3000919181056239,
+        0.0018239198558650793,
+        0.0003187241963742547
+      ],
+      "selector_H": 2.6004954458217353e-06,
+      "selector_M_norm": 8.811994377613554e-05,
+      "independent_H": [
+        2.59925756397085e-06,
+        2.5909289138089514e-06,
+        2.5697633718735347e-06,
+        2.4165059674431666e-06
+      ],
+      "independent_M_norm": [
+        8.81189554328918e-05,
+        8.811988188190135e-05,
+        8.811994000182341e-05,
+        8.811994341017885e-05
+      ]
+    },
+    {
+      "index": 13400,
+      "family": "radial_mid_polar_mid",
+      "xyz": [
+        -0.37986958456464215,
+        -0.21094649791536688,
+        -0.03686222988901555
+      ],
+      "selector_H": -0.00011714667601130185,
+      "selector_M_norm": 1.1196482924579048e-05,
+      "independent_H": [
+        -0.00011714918639322353,
+        -0.00011715788153367615,
+        -0.00011719367696427201,
+        -0.00011719960300125806
+      ],
+      "independent_M_norm": [
+        1.1196481388947434e-05,
+        1.1196484182272163e-05,
+        1.1196478058943998e-05,
+        1.119647019198275e-05
+      ]
+    },
+    {
+      "index": 14084,
+      "family": "radial_mid_polar_mid",
+      "xyz": [
+        -0.30004994653737643,
+        -0.004081427595890866,
+        -0.0007132164970828902
+      ],
+      "selector_H": 2.503853239606779e-06,
+      "selector_M_norm": 0.00014189331543019683,
+      "independent_H": [
+        2.502973160765226e-06,
+        2.5034067461359583e-06,
+        2.524608847425877e-06,
+        2.5292074650826862e-06
+      ],
+      "independent_M_norm": [
+        0.00014189100030714415,
+        0.00014189317044020807,
+        0.0001418933062272115,
+        0.00014189331662158925
+      ]
+    },
+    {
+      "index": 14094,
+      "family": "radial_mid_polar_mid",
+      "xyz": [
+        0.30004994653737643,
+        0.004081427595890866,
+        0.0007132164970828905
+      ],
+      "selector_H": 2.50378324031777e-06,
+      "selector_M_norm": 0.00014189335335407907,
+      "independent_H": [
+        2.503573266032788e-06,
+        2.5003679131035267e-06,
+        2.4894416134207953e-06,
+        2.403197940056487e-06
+      ],
+      "independent_M_norm": [
+        0.00014189103831677272,
+        0.0001418932087368664,
+        0.00014189334426996828,
+        0.00014189335309695004
+      ]
+    },
+    {
+      "index": 18706,
+      "family": "radial_mid_fixed_angle",
+      "xyz": [
+        0.44924488355969666,
+        -4.126281700862919e-19,
+        -0.0022462431365167478
+      ],
+      "selector_H": 5.0766801109832485e-05,
+      "selector_M_norm": 1.0973195619441913e-05,
+      "independent_H": [
+        5.0767395606304724e-05,
+        5.077344315088347e-05,
+        5.077793707012303e-05,
+        5.0881476736097095e-05
+      ],
+      "independent_M_norm": [
+        1.097320436886399e-05,
+        1.0973196519010442e-05,
+        1.097319564154515e-05,
+        1.0973195490013195e-05
+      ]
+    },
+    {
+      "index": 19098,
+      "family": "radial_mid_fixed_angle",
+      "xyz": [
+        -0.30007488138074423,
+        -0.0028913289123986435,
+        -0.0008033124532043846
+      ],
+      "selector_H": 2.445305729972314e-06,
+      "selector_M_norm": 0.00017127334344411833,
+      "independent_H": [
+        2.446795235007751e-06,
+        2.450736492401115e-06,
+        2.465169916641627e-06,
+        2.580665618664643e-06
+      ],
+      "independent_M_norm": [
+        0.0001712705832643974,
+        0.00017127317062605636,
+        0.00017127333274065342,
+        0.00017127334287915115
+      ]
+    },
+    {
+      "index": 19039,
+      "family": "radial_mid_fixed_angle",
+      "xyz": [
+        0.30007488138074423,
+        0.002891328912398643,
+        0.0008033124532043853
+      ],
+      "selector_H": 2.4451869441899602e-06,
+      "selector_M_norm": 0.0001712733321428455,
+      "independent_H": [
+        2.4451905866664653e-06,
+        2.441474139691646e-06,
+        2.427830923922708e-06,
+        2.361203929289457e-06
+      ],
+      "independent_M_norm": [
+        0.0001712705719403343,
+        0.0001712731592094074,
+        0.00017127332171165772,
+        0.00017127333217935558
+      ]
+    },
+    {
+      "index": 23526,
+      "family": "fixed_r_polar_mid",
+      "xyz": [
+        -0.35275998109618967,
+        -0.24048973072759983,
+        -0.04202481590182608
+      ],
+      "selector_H": -7.696781156213128e-05,
+      "selector_M_norm": 1.415277025507798e-05,
+      "independent_H": [
+        -7.696836355251425e-05,
+        -7.697561131202733e-05,
+        -7.699761754117025e-05,
+        -7.712537743948699e-05
+      ],
+      "independent_M_norm": [
+        1.415276799231077e-05,
+        1.415277107028922e-05,
+        1.4152779539080493e-05,
+        1.4152776663123513e-05
+      ]
+    },
+    {
+      "index": 22575,
+      "family": "fixed_r_polar_mid",
+      "xyz": [
+        -0.3068962272744834,
+        0.0013739366178769116,
+        -0.007862441278550618
+      ],
+      "selector_H": -1.4446103044259096e-06,
+      "selector_M_norm": 7.843806670698564e-05,
+      "independent_H": [
+        -1.4452285808383772e-06,
+        -1.4425926577717532e-06,
+        -1.4368235246283237e-06,
+        -1.4468092542135533e-06
+      ],
+      "independent_M_norm": [
+        7.843782789876938e-05,
+        7.843805206239953e-05,
+        7.843806644298451e-05,
+        7.843806836417514e-05
+      ]
+    },
+    {
+      "index": 22841,
+      "family": "fixed_r_polar_mid",
+      "xyz": [
+        0.3068962272744834,
+        -0.0013739366178770406,
+        0.00786244127855135
+      ],
+      "selector_H": -1.4446154546361915e-06,
+      "selector_M_norm": 7.843805675034791e-05,
+      "independent_H": [
+        -1.445381800112451e-06,
+        -1.4504757535347204e-06,
+        -1.4559121986742682e-06,
+        -1.5071944613120544e-06
+      ],
+      "independent_M_norm": [
+        7.843781811053776e-05,
+        7.843804151437589e-05,
+        7.843805606019315e-05,
+        7.843805663489165e-05
+      ]
+    },
+    {
+      "index": 30711,
+      "family": "fixed_r_polar_cap",
+      "xyz": [
+        -0.44248778668703553,
+        -6.039312359996651e-19,
+        -0.00328764852266055
+      ],
+      "selector_H": 4.709434984770534e-05,
+      "selector_M_norm": 1.3248658879615156e-05,
+      "independent_H": [
+        4.709537563752546e-05,
+        4.709867280631744e-05,
+        4.7102065157984596e-05,
+        4.7138644477774026e-05
+      ],
+      "independent_M_norm": [
+        1.3248660405919743e-05,
+        1.3248658730018807e-05,
+        1.3248658746973922e-05,
+        1.3248659431252622e-05
+      ]
+    },
+    {
+      "index": 27907,
+      "family": "fixed_r_polar_cap",
+      "xyz": [
+        -0.2999022630257684,
+        0.0020497933258826102,
+        -0.007377735380455095
+      ],
+      "selector_H": 2.0743790332415955e-06,
+      "selector_M_norm": 0.0001852271839497209,
+      "independent_H": [
+        2.0732319146940514e-06,
+        2.0702378287912326e-06,
+        2.081103347137403e-06,
+        1.9367063411636354e-06
+      ],
+      "independent_M_norm": [
+        0.0001852265545326271,
+        0.00018522714441287304,
+        0.00018522718168413895,
+        0.0001852271816006668
+      ]
+    },
+    {
+      "index": 27857,
+      "family": "fixed_r_polar_cap",
+      "xyz": [
+        0.2999022630257684,
+        -0.002049793325882611,
+        0.007377735380455095
+      ],
+      "selector_H": 2.0743891341635703e-06,
+      "selector_M_norm": 0.00018522715647744542,
+      "independent_H": [
+        2.0733125654787132e-06,
+        2.069717107137936e-06,
+        2.059075530773044e-06,
+        2.0469369050018366e-06
+      ],
+      "independent_M_norm": [
+        0.00018522652700483306,
+        0.00018522711718673823,
+        0.00018522715373712304,
+        0.00018522715557982031
+      ]
+    },
+    {
+      "index": 31660,
+      "family": "two_puncture_neighborhood",
+      "xyz": [
+        -0.17733727083953935,
+        0.0,
+        0.0
+      ],
+      "selector_H": 0.00012008362356255601,
+      "selector_M_norm": 8.487988336934649e-05,
+      "independent_H": [
+        0.00012024822563305726,
+        0.00012010099144321718,
+        0.00012008313865363718,
+        0.00012013960275703006
+      ],
+      "independent_M_norm": [
+        8.479096848617692e-05,
+        8.487422373155093e-05,
+        8.487952634729707e-05,
+        8.487986166466197e-05
+      ]
+    },
+    {
+      "index": 31527,
+      "family": "two_puncture_neighborhood",
+      "xyz": [
+        -0.22715748673588598,
+        -0.0008011592048989249,
+        0.0028835788158374435
+      ],
+      "selector_H": -5.314309836511611e-06,
+      "selector_M_norm": 0.0004492183291481557,
+      "independent_H": [
+        -5.323495297249181e-06,
+        -5.311521090733962e-06,
+        -5.30566309553393e-06,
+        -5.261049823790387e-06
+      ],
+      "independent_M_norm": [
+        0.00044916863951380016,
+        0.0004492152088217602,
+        0.00044921813428752954,
+        0.00044921831758023157
+      ]
+    },
+    {
+      "index": 32022,
+      "family": "two_puncture_neighborhood",
+      "xyz": [
+        0.22715748673588598,
+        0.0008011592048989249,
+        -0.0028835788158374435
+      ],
+      "selector_H": -5.314311916371817e-06,
+      "selector_M_norm": 0.0004492182794417783,
+      "independent_H": [
+        -5.3231889634020035e-06,
+        -5.313875377277455e-06,
+        -5.301313821259868e-06,
+        -5.255028545203544e-06
+      ],
+      "independent_M_norm": [
+        0.00044916858967526555,
+        0.0004492151597022692,
+        0.00044921808558449477,
+        0.0004492182656859807
+      ]
+    },
+    {
+      "index": 32320,
+      "family": "interpuncture_rod",
+      "xyz": [
+        0.18,
+        0.0,
+        0.0
+      ],
+      "selector_H": 0.000123499112640218,
+      "selector_M_norm": 0.00014704669500434895,
+      "independent_H": [
+        0.00012375225970751025,
+        0.00012351183727854487,
+        0.00012347645172972044,
+        0.00012340694401069552
+      ],
+      "independent_M_norm": [
+        0.00014697123662235878,
+        0.0001470418685070926,
+        0.0001470463916312859,
+        0.00014704668015240403
+      ]
+    },
+    {
+      "index": 32087,
+      "family": "interpuncture_rod",
+      "xyz": [
+        -0.18,
+        -0.0009635036830882489,
+        -0.0002676950740588611
+      ],
+      "selector_H": -5.1047285025161656e-05,
+      "selector_M_norm": 0.00045965748383146245,
+      "independent_H": [
+        -5.070952851826682e-05,
+        -5.1025727065945325e-05,
+        -5.105467860166968e-05,
+        -5.1020103773113945e-05
+      ],
+      "independent_M_norm": [
+        0.0004593645545680154,
+        0.00045963896010392806,
+        0.00045965632263221306,
+        0.0004596574110113477
+      ]
+    },
+    {
+      "index": 32349,
+      "family": "interpuncture_rod",
+      "xyz": [
+        0.18,
+        0.0009635036830882488,
+        0.00026769507405886134
+      ],
+      "selector_H": -5.10468755019075e-05,
+      "selector_M_norm": 0.0004596572674605597,
+      "independent_H": [
+        -5.070913093274676e-05,
+        -5.102825963487767e-05,
+        -5.104867846483785e-05,
+        -5.105223918389079e-05
+      ],
+      "independent_M_norm": [
+        0.00045936433839034767,
+        0.0004596387435197937,
+        0.0004596561063663728,
+        0.0004596571955698386
+      ]
+    }
+  ],
+  "seconds": 32.55566845800001,
+  "runtime_source_sha256": {
+    "freeze-receipt.json": "8f2ab7261399711dd1a3b4fbbaa99f41887ea9e850d14fd8b5511a7592bc999a",
+    "python/hyperboloidal_curved.py": "4289af3d1bbcf7373f2079ddf1a263b4e4ba7f66409d7f5a3fd6075855901749",
+    "python/hyperboloidal_verify.py": "c8ccca793eb3792476a178cf582866da233edc277eb09de594808dc3e0deb8cd",
+    "python/hyperboloidal_curved_verify.py": "a82890bc2f985c0a35bdb625b8c662c957b0306e40a40ffc285c70b396a437d4",
+    "python/hyperboloidal_fastflow.py": "0ff39dec06e01c8591d81c5af0eec52ef0f2032ac9e5980e2d3f4df1f3ecd725",
+    "python/hyperboloidal_reference.py": "cef7a22b9d55ff5ca3f02e0705a415197d7383d9d066046b13e85e2b5c1ca753",
+    "python/hyperboloidal_parameter_control.py": "a3c0d70fa46577a4799c334019304f5f4b424d3fa44d43269d2862d15234a1a0",
+    "python/hyperboloidal_prolate.py": "9cdccc1c1846bcb9f9efddfd10b4940c8b802c6d3593aa7e4d95105686df7b72",
+    "python/hyperboloidal_binary_core.py": "da5288d7d30ba406f29444db860a84ba4f01ffa6cbc2c57038e541ba2b6e7f0b",
+    "python/hyperboloidal_hawking.py": "6afaa2ac8d5a4711084020ceca4c47574942f09c2403aab35d299df235525519",
+    "python/hyperboloidal_binary_sampler.py": "c5cf54f0ca1a7ef4eaac3e5eb47ed149c6aa6d50a43423aa2b42dc092f245bce",
+    "python/hyperboloidal_puncture_log.py": "3e40fc8b6e6b5117f070d884230b63376122ebde8041890a35411ba60f0eaca4",
+    "python/hyperboloidal_radial.py": "ff66022dfd99896693278d721b23c461d78b521c1ca03829ae5f15327097c82c",
+    "python/hyperboloidal_binary_solver.py": "6a46a19b33f002c2bd97f3a02b1856d64a8cdac6328c5f19d77f2d09fc1b8da5",
+    "python/hyperboloidal_vector_background.py": "aa063b221a23369c64eef28c1380b26d6a5d3f5315ebbe484915f9a304a6815f",
+    "python/hyperboloidal_grid.py": "a0ad2942651efc2f6083e81000a40c01cffe6656548804ea20d513b1f95df096",
+    "python/hyperboloidal_hispid.py": "3a251e69cca0d8f864c4dce73fd8d9dcd717f116d45bedb12d92a507417aaa27",
+    "python/hyperboloidal_evolution_export.py": "05263c5a9351e2ea09331d50d3a5dcf4d008cbbb20e3d47cdf383b5629bd9d10",
+    "python/hyperboloidal_bondi.py": "11ae7b59a49694092a1fc8c0ac520c2728c3e1c0a49d362e06e1d3becb4b9cbb",
+    "python/hyperboloidal_spherical_patch.py": "f82212122a1e75439caffa149d12c0532a86982169389c7f0eef353d26f748db",
+    "python/hyperboloidal_solver.py": "c832acd49f2c3f466e471911c28af63e34ecfb2a51cf0e8c3128d2b5a89f7efc",
+    "include/HiSpID.h": "1ca44210c17ceddab1cdf3eea88f12bb1b79ca1a7f3b3b396ab5c6a4105b9a0a",
+    "build-hyperboloidal/hispid-bridge/5b12b130db9808b7.json": "bf42eab07471350c3646b699d50ab8ee5132f271038b93b3459755cb24fb88e6",
+    "build-hyperboloidal/hispid-bridge/libhispid-hyperboloidal-5b12b130db9808b7.so": "59d8be4b429250bcbb32c455a2a84fc86123bd50d2085793637e73ed63f37a62",
+    "validation/hyperboloidal/prepare_binary_export.py": "be41ab1bc50159339cdc0e4b8f18f0d0cc7c4358e03125121bb6d4acededd9ed",
+    "validation/hyperboloidal/scan_binary.py": "ae09c33bcf789e0987c2699d691f334b28ebb32cfb4c3d52cd9c5a8e825b6caa",
+    "validation/hyperboloidal/validate_binary.py": "c2016f34661a45d7a67d8ed9c010ac9e12ce6dc592e21bac6f1f10e1393ab2bc",
+    "src/HiSpID_geometry_kernels.hpp": "1b1532f47910bcef8bde3e1f72ae19b999874fb8a1b604085cbd44e5c1e1f338",
+    "src/HiSpID_trumpet.hpp": "48ed6a44cc5fe84d914361956ef87fb542cba58408f7ab4d017422ea52146789",
+    "src/HiSpID_jets.hpp": "ab752f453e6a6fa16cb861edba6cb9736f48a34719e6a81091154611ef4b6449",
+    "src/hyperboloidal_hispid_bridge.cpp": "04c9467ce448c73963843e96732fc1e8be1a66a98cf444767d55e1f76c950356",
+    "src/HiSpID_geometry_types.hpp": "35ddf5e46531a1ff526ac67c3d63cf0d87e4fd5b178dda6b236c3bf9934e4753"
+  },
+  "script_sha256": "0503e4d47c002a6c112265bc8380a6f969bd8633450e21e2b4f6ee31093e2177",
+  "normalization": "Raw physical H and sqrt(gamma^ij M_i M_j); no L2/sphere/horizon-exterior interpretation.",
+  "qualification": "Selectors locate extrema; only saved FD4 points are independently observed. Four steps and selector differences remain visible, including possible second-derivative cancellation at tiny spacing. Config invariants enforce fixed physical free data/shell/layer/export, not identical core basis."
+}

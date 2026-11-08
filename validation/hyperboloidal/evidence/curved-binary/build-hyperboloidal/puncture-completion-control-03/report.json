@@ -1,0 +1,134 @@
+{
+  "status": "local-asymptotic-control-only; no binary solve or accuracy qualification",
+  "homogeneous_completion": [
+    {
+      "rho": 0.001,
+      "raw_scaled_error": 0.005109262996584096,
+      "completed_scaled_defect": 0.00527875604570398,
+      "completed_unscaled_defect": 5.278756045703981
+    },
+    {
+      "rho": 0.0001,
+      "raw_scaled_error": 0.0005120351439118487,
+      "completed_scaled_defect": 0.0005288873584866463,
+      "completed_unscaled_defect": 5.2888735848664625
+    },
+    {
+      "rho": 1e-05,
+      "raw_scaled_error": 5.1214628651319316e-05,
+      "completed_scaled_defect": 5.289887338281833e-05,
+      "completed_unscaled_defect": 5.289887338281833
+    }
+  ],
+  "native_puncture": {
+    "a": 92.31672555121537,
+    "b": -17029.847434948086,
+    "d": 51104.450502893014,
+    "P": [
+      -0.0015253837023106141,
+      0.2698354795228868,
+      0.0
+    ],
+    "log_scale": 0.005
+  },
+  "radii": [
+    2e-05,
+    1e-05,
+    5e-06,
+    2.5e-06
+  ],
+  "native_vs_independent_BY_relative_error": [
+    1.1848109551842276e-08,
+    5.6144530885747395e-08,
+    4.056206569893674e-07,
+    7.526304404136766e-07
+  ],
+  "native_metric_minus_second_expansion_jets_linf": [
+    [
+      3.458084729679456e-08,
+      0.005049177846956687,
+      479.8494178079709
+    ],
+    [
+      4.492947569545436e-09,
+      0.001330131560261294,
+      260.17809154785937
+    ],
+    [
+      5.723610474461793e-10,
+      0.00034110826819422346,
+      135.22870942682493
+    ],
+    [
+      7.221956366265658e-11,
+      8.635503105858255e-05,
+      68.90890754130669
+    ]
+  ],
+  "residual_r_times_norm_before_W1": [
+    71997.20961538522,
+    72710.30329571391,
+    73451.71046500979,
+    74208.70079482405
+  ],
+  "residual_r_times_norm_after_W1": [
+    70264.0477602715,
+    70229.18950665639,
+    70210.49107190043,
+    70201.5023437297
+  ],
+  "successive_after_W1_differences": [
+    56.691924187514815,
+    29.15666126254655,
+    14.101006927056005
+  ],
+  "extrapolated_nonlog_source_max": 70191.24426711616,
+  "analytic_nonlog_source_max": 70194.58927462851,
+  "extrapolated_vs_analytic_nonlog_source_relative_linf": 4.764888796409736e-05,
+  "leading_metric_after_W1_r_norm": [
+    1266.6959111519716,
+    1274.6863344439091,
+    1279.1513260710062,
+    1281.6156487575226
+  ],
+  "second_metric_after_W1_r_norm": [
+    70026.90839106824,
+    70105.21686877201,
+    70147.1363732495,
+    70169.48055398955
+  ],
+  "native_minus_second_metric_r_residual_linf": [
+    237.05217463031295,
+    123.92746631709451,
+    63.331710585567635,
+    32.01019392660237
+  ],
+  "extrapolated_source_ell_power": [
+    25133109739.91612,
+    4.121989685869988e-08,
+    5727774909.003262,
+    2.547858127924174e-08,
+    0.13146437834614005,
+    1.9813821551920353e-08,
+    5.08189127922824e-08,
+    1.6717821721306802e-08,
+    6.25504675059959e-09
+  ],
+  "extrapolated_source_abs_m_power": [
+    26317922764.842457,
+    12167929.59393579,
+    4530793954.499065,
+    0.024230012728142545,
+    0.09115575334715066,
+    4.1160423035731106e-09,
+    3.337413914763298e-09,
+    5.497501724152547e-09,
+    8.138874289570128e-10
+  ],
+  "angular_reconstruction_relative_linf": 2.417741425041803e-09,
+  "source_hashes": {
+    "validation/hyperboloidal/audit_puncture_completion.py": "abd842c905ed3056283a8c6725ade169a9ea8a8de78ce8114949d3717658d268",
+    "python/hyperboloidal_hispid.py": "bc494f640c5a9a162480dd83c09d7c5047702ebbfb1ca4433c6ce7529a95b51c",
+    "python/hyperboloidal_curved_verify.py": "a82890bc2f985c0a35bdb625b8c662c957b0306e40a40ffc285c70b396a437d4"
+  }
+}

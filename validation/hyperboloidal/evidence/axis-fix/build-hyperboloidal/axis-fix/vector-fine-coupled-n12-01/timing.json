@@ -1,0 +1,82 @@
+{
+  "events": [
+    {
+      "kind": "audit_started",
+      "seconds": 0.0001290409999999964
+    },
+    {
+      "kind": "cached_binary_copied",
+      "seconds": 0.002289458000000022
+    },
+    {
+      "kind": "native_process_started",
+      "seconds": 20.796618041
+    },
+    {
+      "kind": "mesh_construction_started",
+      "seconds": 21.040905,
+      "line": "Constructing complete N12 SMR mesh"
+    },
+    {
+      "kind": "mesh_ready",
+      "seconds": 40.065093833,
+      "line": "READY 229392 864"
+    },
+    {
+      "kind": "export_started",
+      "seconds": 40.074338791,
+      "points": 229392
+    },
+    {
+      "kind": "export_completed",
+      "seconds": 67.162299666,
+      "points": 229392
+    },
+    {
+      "kind": "export_started",
+      "seconds": 67.162302083,
+      "points": 864
+    },
+    {
+      "kind": "export_completed",
+      "seconds": 67.234752791,
+      "points": 864
+    },
+    {
+      "kind": "rhs_pair_released",
+      "seconds": 67.250547625
+    },
+    {
+      "kind": "native_rhs_completed",
+      "seconds": 70.418620041,
+      "line": "native RHS complete clock=9.12784e-14 normal=6.04183e-16"
+    },
+    {
+      "kind": "candidate_rhs_completed",
+      "seconds": 73.561447041,
+      "line": "solved RHS complete clock=8.95671e-11 normal=6.43723e-16"
+    },
+    {
+      "kind": "audit_completed",
+      "seconds": 73.839018375
+    }
+  ],
+  "fill_calls": [
+    {
+      "points": 229392,
+      "seconds": 27.087955207999997
+    },
+    {
+      "points": 864,
+      "seconds": 0.07245016599999587
+    }
+  ],
+  "phase_seconds": {
+    "sampler_setup": 20.794328583,
+    "mesh_setup": 19.268475792,
+    "native_rhs_diagnostics_io": 3.168072416000001,
+    "candidate_rhs_diagnostics_io": 3.142826999999997,
+    "batched_field_export": 27.160405373999993
+  },
+  "qualification": "Wall-clock event timing; each RHS interval includes boundary audit and binary output, not a pure kernel benchmark. No pointwise Python geometry callback is used."
+}

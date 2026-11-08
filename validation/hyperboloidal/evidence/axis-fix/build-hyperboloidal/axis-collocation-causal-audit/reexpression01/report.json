@@ -1,0 +1,503 @@
+{
+  "status": "actual-C6-sampler-export-diagnostic",
+  "archive": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-rational-refinement-01",
+  "archive_sha256": "8bfcbd8413c33e308282290879bd44d06f51f9bc0fc3083746d9cc1b0af75e4e",
+  "source_sampler_path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-collocation-causal-audit/source_snapshot/hyperboloidal_binary_sampler.py",
+  "original_sampler_path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_binary_sampler.py",
+  "source_sampler_sha256": "c5cf54f0ca1a7ef4eaac3e5eb47ed149c6aa6d50a43423aa2b42dc092f245bce",
+  "native_bridge": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/hispid-bridge/libhispid-hyperboloidal-5b12b130db9808b7.so",
+  "native_bridge_sha256": "59d8be4b429250bcbb32c455a2a84fc86123bd50d2085793637e73ed63f37a62",
+  "bridge_source_sha256": {
+    "src/hyperboloidal_hispid_bridge.cpp": "04c9467ce448c73963843e96732fc1e8be1a66a98cf444767d55e1f76c950356",
+    "src/HiSpID_geometry_kernels.hpp": "1b1532f47910bcef8bde3e1f72ae19b999874fb8a1b604085cbd44e5c1e1f338",
+    "src/HiSpID_geometry_types.hpp": "35ddf5e46531a1ff526ac67c3d63cf0d87e4fd5b178dda6b236c3bf9934e4753",
+    "src/HiSpID_jets.hpp": "ab752f453e6a6fa16cb861edba6cb9736f48a34719e6a81091154611ef4b6449",
+    "src/HiSpID_trumpet.hpp": "48ed6a44cc5fe84d914361956ef87fb542cba58408f7ab4d017422ea52146789",
+    "include/HiSpID.h": "1ca44210c17ceddab1cdf3eea88f12bb1b79ca1a7f3b3b396ab5c6a4105b9a0a"
+  },
+  "dependency_snapshot": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-rational-refinement-01/source_snapshot",
+  "configuration": {
+    "binary": {
+      "total_mass": 0.3333333333333333,
+      "separation_over_mass": 12.0,
+      "chi": 0.7
+    },
+    "core": {
+      "radial_points": 56,
+      "polar_points": 72,
+      "mmax": 6,
+      "azimuth_points": 33,
+      "transverse_radius": 0.5,
+      "radial_stretch": 0.2,
+      "polar_stretch": 2.0,
+      "focus_order": 1
+    },
+    "shell": {
+      "radial_points": 44,
+      "lmax": 10,
+      "radial_bounds": [
+        0.4,
+        0.45,
+        0.6,
+        0.6402906611935943,
+        0.7302179958951958,
+        0.83,
+        0.9,
+        0.94,
+        0.97,
+        1.0
+      ]
+    },
+    "free_data": {
+      "outer_window": [
+        0.45,
+        0.6
+      ],
+      "companion_window": [
+        0.015,
+        0.04
+      ],
+      "background_vector": "core-zero",
+      "scalar_seed": "sum",
+      "scalar_outer_window": [
+        0.6,
+        0.6402906611935943
+      ],
+      "companion_profile": "rational4"
+    },
+    "core_log_profile": "global"
+  },
+  "sampling_override": {
+    "blend_radii": [
+      0.41,
+      0.49
+    ]
+  },
+  "normalization": "Unscaled physical H and momentum metric norm; no mass multiplier.",
+  "selection": {
+    "radial_indices": [
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ],
+    "axis_radii": [
+      0.36887494040525065,
+      0.3851887620531827,
+      0.4026234621832568,
+      0.4210082020070292,
+      0.4400540449071675,
+      0.45932867953267337,
+      0.4782407190202735,
+      0.49604376724415505
+    ],
+    "polar_indices": [
+      0,
+      1,
+      2,
+      3,
+      68,
+      69,
+      70,
+      71
+    ],
+    "polar_eta": [
+      -0.999965103281419,
+      -0.9996848742636221,
+      -0.9991187547422525,
+      -0.9982552605172658,
+      0.9982552605172658,
+      0.9991187547422525,
+      0.9996848742636221,
+      0.999965103281419
+    ],
+    "nphi": 33,
+    "modes": [
+      0,
+      1,
+      -1,
+      2,
+      -2,
+      3,
+      -3,
+      4,
+      -4,
+      5,
+      -5,
+      6,
+      -6
+    ]
+  },
+  "constraint_lift": [
+    {
+      "mode": 0,
+      "before": [
+        [
+          3.8415964144628156e-09,
+          6.285096760564955e-07,
+          -0.00022447336720175247,
+          1.3199193230984924e-11
+        ],
+        [
+          -0.000293262834737426,
+          0.021677470599651985,
+          -5.257528940646723,
+          1.4880685248339915e-05
+        ],
+        [
+          3.841597286268606e-09,
+          -6.285247771110938e-07,
+          0.0002244733634245091,
+          -1.4693551650265257e-11
+        ],
+        [
+          0.00029326293545059234,
+          0.02167536021049497,
+          -5.25753050314241,
+          1.4600689832259031e-05
+        ]
+      ],
+      "after": [
+        [
+          5.613959385321339e-20,
+          8.407227337813035e-19,
+          3.323313923419401e-17,
+          -2.684319551563219e-23
+        ],
+        [
+          6.6775576301831585e-15,
+          -1.098484347430843e-12,
+          -5.1527545525630216e-12,
+          2.8374329920440755e-19
+        ],
+        [
+          -2.083381932199876e-20,
+          -4.150487557009928e-18,
+          -4.525843944814695e-17,
+          -5.800043495380423e-24
+        ],
+        [
+          2.5877761656347572e-14,
+          3.0533340517396986e-13,
+          3.119298884771961e-12,
+          -1.4305307630888295e-20
+        ]
+      ],
+      "nodal_lift_linf": 0.05976825357529697
+    },
+    {
+      "mode": 1,
+      "before": [
+        [
+          -2.7686795389944375e-09,
+          -0.003974015501968948,
+          1.2981650350724229e-05,
+          -2.8230074964679067e-09
+        ],
+        [
+          2.7683596959411844e-09,
+          -0.003974052580241555,
+          1.2966837446366834e-05,
+          2.772412166568989e-09
+        ]
+      ],
+      "after": [
+        [
+          6.2219612231179986e-21,
+          -9.084896792399386e-16,
+          -1.3916560380272333e-18,
+          -1.5693574682656595e-23
+        ],
+        [
+          4.442541038573716e-22,
+          -3.822061788042807e-16,
+          6.352571205530772e-20,
+          6.226400702183005e-24
+        ]
+      ],
+      "nodal_lift_linf": 0.003973270932111893
+    },
+    {
+      "mode": -1,
+      "before": [
+        [
+          -7.941769189111588e-14,
+          1.4636827766216174e-07,
+          -4.125379408984282e-09,
+          1.0960027721525792e-05
+        ],
+        [
+          -3.2804698403991216e-14,
+          1.4175864527816157e-07,
+          4.3731181546238934e-09,
+          1.0962982208820902e-05
+        ]
+      ],
+      "after": [
+        [
+          4.524855424996366e-28,
+          -8.03852163063126e-23,
+          5.1014517062150736e-24,
+          -4.653960893986693e-18
+        ],
+        [
+          -7.109196200670527e-29,
+          -5.19727793765354e-22,
+          -1.6949652311878294e-24,
+          -8.553284733300754e-19
+        ]
+      ],
+      "nodal_lift_linf": 1.0960825583364046e-05
+    }
+  ],
+  "legacy": {
+    "radial-row/polar-row": {
+      "H_linf": 1.2736919251598253e-14,
+      "M_covector_linf": 5.694010888764829e-11,
+      "M_norm_linf": 5.033406434378351e-12,
+      "M_max_xyz": [
+        0.36854987111331666,
+        0.012945614680639027,
+        0.0
+      ]
+    },
+    "radial-row/polar-mid": {
+      "H_linf": 5.433667258906956e-08,
+      "M_covector_linf": 9.019509497037785e-06,
+      "M_norm_linf": 8.096852934295335e-07,
+      "M_max_xyz": [
+        -0.36839148360413326,
+        0.015785810893421185,
+        0.0
+      ]
+    },
+    "radial-row/axis": {
+      "H_linf": 5.625377318751276e-08,
+      "M_covector_linf": 8.68599891813189e-06,
+      "M_norm_linf": 7.795325805470183e-07,
+      "M_max_xyz": [
+        0.36887494040525065,
+        0.0,
+        0.0
+      ]
+    },
+    "radial-mid/polar-row": {
+      "H_linf": 0.00015950312599855203,
+      "M_covector_linf": 0.16794727081967448,
+      "M_norm_linf": 0.014925312934115254,
+      "M_max_xyz": [
+        -0.37671063908409375,
+        0.002654740849795411,
+        0.0
+      ]
+    },
+    "radial-mid/polar-mid": {
+      "H_linf": 0.00016044210143805325,
+      "M_covector_linf": 0.2207944981016473,
+      "M_norm_linf": 0.019614337081945078,
+      "M_max_xyz": [
+        -0.37665795143959574,
+        0.005940574926826865,
+        0.0
+      ]
+    },
+    "radial-mid/axis": {
+      "H_linf": 0.00014489843391635065,
+      "M_covector_linf": 0.013566740220672642,
+      "M_norm_linf": 0.0012661264671006804,
+      "M_max_xyz": [
+        -0.48689924978967214,
+        0.0,
+        0.0
+      ]
+    },
+    "m1_coefficient_tail": {
+      "full_l2": 100.77535665049412,
+      "radial_last4": 1.1174302952689568,
+      "polar_last4": 0.9272787477036244
+    }
+  },
+  "new_raw": {
+    "radial-row/polar-row": {
+      "H_linf": 3.3223937294613807e-06,
+      "M_covector_linf": 0.026814978552378518,
+      "M_norm_linf": 0.002405334068308154,
+      "M_max_xyz": [
+        -0.3688620678802637,
+        0.00012260280657035126,
+        -0.002573749649529429
+      ]
+    },
+    "radial-row/polar-mid": {
+      "H_linf": 2.8169007826280815e-06,
+      "M_covector_linf": 0.01759990498491548,
+      "M_norm_linf": 0.001580807710351113,
+      "M_max_xyz": [
+        -0.3688104779555711,
+        0.0002743511325132025,
+        -0.005759339047011785
+      ]
+    },
+    "radial-row/axis": {
+      "H_linf": 2.8970626274249876e-06,
+      "M_covector_linf": 0.0296871370787214,
+      "M_norm_linf": 0.0026628401671515006,
+      "M_max_xyz": [
+        -0.36887494040525065,
+        0.0,
+        0.0
+      ]
+    },
+    "radial-mid/polar-row": {
+      "H_linf": 0.00015311308951280987,
+      "M_covector_linf": 0.008165682025388667,
+      "M_norm_linf": 0.0008314513748967493,
+      "M_max_xyz": [
+        -0.37671063908409375,
+        0.002654740849795411,
+        0.0
+      ]
+    },
+    "radial-mid/polar-mid": {
+      "H_linf": 0.0001531815776160416,
+      "M_covector_linf": 0.006984792473122023,
+      "M_norm_linf": 0.0007203552630538007,
+      "M_max_xyz": [
+        -0.37665795143959574,
+        0.005940574926826865,
+        0.0
+      ]
+    },
+    "radial-mid/axis": {
+      "H_linf": 0.00015152184707202445,
+      "M_covector_linf": 0.009291285728725635,
+      "M_norm_linf": 0.0008369182274762528,
+      "M_max_xyz": [
+        -0.3767237855080194,
+        0.0,
+        0.0
+      ]
+    },
+    "m1_coefficient_tail": {
+      "full_l2": 17.532125338584063,
+      "radial_last4": 0.002858036765242231,
+      "polar_last4": 0.0002641703906717322
+    }
+  },
+  "new_lifted": {
+    "radial-row/polar-row": {
+      "H_linf": 1.16842955415313e-05,
+      "M_covector_linf": 0.02658055742971076,
+      "M_norm_linf": 0.0023843085450110497,
+      "M_max_xyz": [
+        -0.3688620678802637,
+        0.00012260280657035126,
+        -0.002573749649529429
+      ]
+    },
+    "radial-row/polar-mid": {
+      "H_linf": 1.157999633034415e-05,
+      "M_covector_linf": 0.017372648742962384,
+      "M_norm_linf": 0.0015604498066751045,
+      "M_max_xyz": [
+        -0.3688104779555711,
+        0.0002743511325132025,
+        -0.005759339047011785
+      ]
+    },
+    "radial-row/axis": {
+      "H_linf": 9.457841528036214e-06,
+      "M_covector_linf": 0.029450910821286935,
+      "M_norm_linf": 0.0026416518479165404,
+      "M_max_xyz": [
+        -0.36887494040525065,
+        0.0,
+        0.0
+      ]
+    },
+    "radial-mid/polar-row": {
+      "H_linf": 0.0001542769981287023,
+      "M_covector_linf": 0.008319866338686225,
+      "M_norm_linf": 0.0008429343186471439,
+      "M_max_xyz": [
+        -0.37671063908409375,
+        0.002654740849795411,
+        0.0
+      ]
+    },
+    "radial-mid/polar-mid": {
+      "H_linf": 0.0001543472699032614,
+      "M_covector_linf": 0.006978999449712395,
+      "M_norm_linf": 0.0007261519084229654,
+      "M_max_xyz": [
+        -0.37665795143959574,
+        0.005940574926826865,
+        0.0
+      ]
+    },
+    "radial-mid/axis": {
+      "H_linf": 0.00015269019307227462,
+      "M_covector_linf": 0.009447554435802447,
+      "M_norm_linf": 0.0008509926380142858,
+      "M_max_xyz": [
+        -0.3767237855080194,
+        0.0,
+        0.0
+      ]
+    },
+    "m1_coefficient_tail": {
+      "full_l2": 17.5329339671364,
+      "radial_last4": 0.0028580367652421817,
+      "polar_last4": 0.00026417039067187364
+    }
+  },
+  "offgrid_field_change": {
+    "new_raw": {
+      "phi_linf": 8.78313111130069e-09,
+      "W_linf": 0.0022820835412725726
+    },
+    "new_lifted": {
+      "phi_linf": 5.181248807772931e-07,
+      "W_linf": 0.009302050966003783
+    }
+  },
+  "legacy_maximum_independent": {
+    "point": [
+      -0.37665795143959574,
+      0.005940574926826865,
+      0.0
+    ],
+    "steps": [
+      {
+        "step": 0.0002,
+        "H_linf": 1.0016997592401e-05,
+        "M_covector_linf": 0.22078790461905595,
+        "M_norm_linf": 0.019614329363478587
+      },
+      {
+        "step": 0.0001,
+        "H_linf": 1.0019782174093615e-05,
+        "M_covector_linf": 0.22078798599551952,
+        "M_norm_linf": 0.01961433659941878
+      },
+      {
+        "step": 5e-05,
+        "H_linf": 1.000918595130552e-05,
+        "M_covector_linf": 0.22078799108162514,
+        "M_norm_linf": 0.019614337051689624
+      },
+      {
+        "step": 2.5e-05,
+        "H_linf": 1.0074128404815642e-05,
+        "M_covector_linf": 0.220787991401392,
+        "M_norm_linf": 0.019614337080108606
+      }
+    ]
+  },
+  "elapsed_seconds": 23.384740458,
+  "limits": "Node-preserving numerator re-expression and a documented low-degree focus constraint lift change the off-grid represented field. They are causal controls, not new solved data. No runtime source edit, no solve."
+}

@@ -1,0 +1,136 @@
+{
+  "status": "verified-from-saved-arrays-no-new-physical-sampling",
+  "rows": [
+    {
+      "level": "middle",
+      "patch_records": 2608,
+      "distinct_positions": 1240,
+      "auto_records": 1240,
+      "every_distinct_position_has_auto_selector": true,
+      "raw_independent_H_maximum": {
+        "scan_index": 687,
+        "xyz": [
+          -0.12561856035546187,
+          0.4832888938793854,
+          0.01799871976519617
+        ],
+        "radius": 0.49967202399786675,
+        "patch": "core",
+        "region": "prolate-volume",
+        "finest_H": 0.001632098665022051,
+        "H_by_step": [
+          0.0016370875798830931,
+          0.001636817632753582,
+          0.001636169094898165,
+          0.001632098665022051
+        ],
+        "selector_H": 0.0016371376310499043,
+        "actual_route_at_same_location": "shell because r >= 0.49",
+        "auto_scan_index": 2055,
+        "auto_selector_H": 1.8546904423036324e-06,
+        "auto_selector_M_norm": 1.009774344600566e-06,
+        "auto_at_same_location_independently_observed": false
+      },
+      "actual_export_independent_H_maximum": {
+        "scan_index": 2246,
+        "xyz": [
+          -0.34558628210558295,
+          -0.26223569836805166,
+          -0.10233477116811067
+        ],
+        "radius": 0.44572395635434375,
+        "region": "auto/overlap-core",
+        "H_by_step": [
+          0.00026989391435809526,
+          0.00026986924117048446,
+          0.0002698418180205753,
+          0.00026928411488460596
+        ],
+        "finest_H": 0.00026928411488460596,
+        "selector_H": 0.00026989754088267535
+      },
+      "mandatory_auto_H_index": 2246,
+      "mandatory_auto_M_index": 1810,
+      "independent_locations": 12,
+      "independent_auto_routes": 4
+    },
+    {
+      "level": "fine",
+      "patch_records": 2608,
+      "distinct_positions": 1240,
+      "auto_records": 1240,
+      "every_distinct_position_has_auto_selector": true,
+      "raw_independent_H_maximum": {
+        "scan_index": 687,
+        "xyz": [
+          -0.12561856035546187,
+          0.4832888938793854,
+          0.01799871976519617
+        ],
+        "radius": 0.49967202399786675,
+        "patch": "core",
+        "region": "prolate-volume",
+        "finest_H": 0.0019287317107201665,
+        "H_by_step": [
+          0.0019339491970504538,
+          0.0019337008708626734,
+          0.0019332082319922178,
+          0.0019287317107201665
+        ],
+        "selector_H": 0.0019340033934613099,
+        "actual_route_at_same_location": "shell because r >= 0.49",
+        "auto_scan_index": 2055,
+        "auto_selector_H": 1.8546155800900192e-06,
+        "auto_selector_M_norm": 1.0112066938521992e-06,
+        "auto_at_same_location_independently_observed": false
+      },
+      "actual_export_independent_H_maximum": {
+        "scan_index": 1579,
+        "xyz": [
+          0.18480204924777208,
+          0.020820668793219626,
+          0.003907141503793981
+        ],
+        "radius": 0.18601226682642089,
+        "region": "auto/puncture-0",
+        "H_by_step": [
+          -0.00012412815068751915,
+          -0.00012394468451082385,
+          -0.00012393439212066149,
+          -0.00012395514678686936
+        ],
+        "finest_H": -0.00012395514678686936,
+        "selector_H": -0.00012393170051867538
+      },
+      "mandatory_auto_H_index": 1579,
+      "mandatory_auto_M_index": 2190,
+      "independent_locations": 12,
+      "independent_auto_routes": 6
+    }
+  ],
+  "selection_rule": "Append an auto-route selector at every distinct location; make the global auto H and M selector maxima mandatory independent FD checks; fill the remaining 12-location budget by alternating all-route H/M rankings with coordinate deduplication. Raw H_linf includes all selected routes; composite_selected_H_linf includes only selected routes labeled auto.",
+  "automatic_export_rule": "Core for r<=.41, C6 total-field blend for .41<r<.49, shell for r>=.49. Explicit core/shell requests bypass this export routing.",
+  "limitation": "No physical position was omitted from the actual-export selector scan. Independent ADM checks cover selected locations/routes only. The auto shell value at the excluded raw-core maximum is a selector result, not a new independent FD observation. The reported composite maximum remains a sampled diagnostic, not a global bound.",
+  "source_locations": {
+    "scan_binary": [
+      "81-102: distinct selection",
+      "138-151: every-position auto selectors and mandatory extrema",
+      "157-163: explicit versus auto independent observer route",
+      "182-192: raw versus composite maxima"
+    ],
+    "hyperboloidal_binary_sampler": [
+      "205-225: explicit override and C6 automatic routing"
+    ]
+  },
+  "input_sha256": {
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/final-constraints-middle-01/standard-dense/report.json": "42143ef1c7558ce976a570795d69a3840b0c8f936f2553c1c640bf71856d7117",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/final-constraints-middle-01/standard-dense/profiles.npz": "f7b98408dad783b652301738564c90ddfe355107e50c409b95df3868bcb80635",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/final-constraints-fine-01/standard-dense/report.json": "c4384027a50d32199c3ce88cd6a802d2d2c23bae2f394474aeada78860aa5282",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/final-constraints-fine-01/standard-dense/profiles.npz": "b90a10f1cfad7ccda70b8acf09365cd653d042a169da58e8368a15d0a11cf7d6"
+  },
+  "source_sha256": {
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/final-validation-runtime-01/validation/hyperboloidal/scan_binary.py": "ae09c33bcf789e0987c2699d691f334b28ebb32cfb4c3d52cd9c5a8e825b6caa",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/final-validation-runtime-01/python/hyperboloidal_binary_sampler.py": "c5cf54f0ca1a7ef4eaac3e5eb47ed149c6aa6d50a43423aa2b42dc092f245bce"
+  },
+  "script_sha256": "bfdc447e8be9eed19e2d0e7c70d698d1b2254a8f45100b90a5c54f12164b4d0c"
+}

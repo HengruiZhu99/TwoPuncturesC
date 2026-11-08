@@ -1,0 +1,275 @@
+{
+  "status": "conditional-fixed-cut-bondi-diagnostic-no-calibration",
+  "archive": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/vector-40x52/solution.npz",
+  "archive_sha256": "97310f4f9572f1aaf0c4d2ae046f718ae69dc4e13e6811fab7ec7b6fa5f24284",
+  "configuration": {
+    "binary": {
+      "total_mass": 0.3333333333333333,
+      "separation_over_mass": 12.0,
+      "chi": 0.7
+    },
+    "core": {
+      "radial_points": 40,
+      "polar_points": 52,
+      "mmax": 4,
+      "azimuth_points": 25,
+      "transverse_radius": 0.5,
+      "radial_stretch": 0.2,
+      "polar_stretch": 2.0,
+      "focus_order": 1,
+      "constrained_low_modes": true,
+      "low_mode_fields": "vector"
+    },
+    "shell": {
+      "radial_points": 44,
+      "lmax": 10,
+      "radial_bounds": [
+        0.4,
+        0.45,
+        0.6,
+        0.6402906611935943,
+        0.7302179958951958,
+        0.83,
+        0.9,
+        0.94,
+        0.97,
+        1.0
+      ]
+    },
+    "free_data": {
+      "outer_window": [
+        0.45,
+        0.6
+      ],
+      "companion_window": [
+        0.015,
+        0.04
+      ],
+      "background_vector": "core-zero",
+      "scalar_seed": "sum",
+      "scalar_outer_window": [
+        0.6,
+        0.6402906611935943
+      ],
+      "companion_profile": "rational4"
+    },
+    "core_log_profile": "global"
+  },
+  "charges": [
+    {
+      "frame": "fixed-unit-round-cut-cartesian-frame",
+      "cut_radius": 1.0,
+      "K_scri": -3.0,
+      "ntheta": 12,
+      "nphi": 25,
+      "energy": 0.33468123080419576,
+      "momentum": [
+        7.653892054944486e-11,
+        7.084721212493503e-09,
+        3.464718556732022e-14
+      ],
+      "momentum_norm": 7.085134639956724e-09,
+      "rest_mass_squared": 0.1120115262526113,
+      "rest_mass": 0.33468123080419565,
+      "future_timelike": true,
+      "angular_momentum": [
+        6.716178993848056e-16,
+        1.5322111010934966e-14,
+        0.16068843398763374
+      ],
+      "scalar_energy_piece": 0.41384494626884283,
+      "curvature_energy_piece": -0.07916371546464708,
+      "mass_aspect_min": 0.3092241741762375,
+      "mass_aspect_max": 0.37728247034695106,
+      "applicability": {
+        "sampled_collar_radii": [
+          0.98,
+          0.99
+        ],
+        "defects": {
+          "h_flat": 0.0,
+          "dh_flat": 0.0,
+          "ddh_flat": 0.0,
+          "K_constant": 0.0,
+          "dK_constant": 0.0,
+          "omega": 1.1102230246251565e-16,
+          "grad_omega": 5.551115123125783e-17,
+          "hess_omega": 0.0,
+          "phi_chart": 0.0,
+          "grad_phi_chart": 1.463672932855431e-18,
+          "hess_phi_chart": 2.1760540157910117e-16
+        },
+        "tolerance": 2e-10
+      },
+      "regularity": {
+        "robin_linf": 5.630773625142638e-13,
+        "Ahat_trace_linf": 2.8421709430404007e-13,
+        "Ahat_antisymmetric_linf": 0.0
+      },
+      "status": "conditional-fixed-cut-charge-diagnostic",
+      "qualification": "Assumes vacuum constraints and a regular shear-free flat CMC collar on this fixed cut. Sampled collar checks do not prove continuum regularity. J is the rotation charge about the stated origin; no center-of-mass charge, rest-frame transform, horizon calibration, eccentricity estimate, or physical error bound is supplied."
+    },
+    {
+      "frame": "fixed-unit-round-cut-cartesian-frame",
+      "cut_radius": 1.0,
+      "K_scri": -3.0,
+      "ntheta": 24,
+      "nphi": 49,
+      "energy": 0.33468123080419654,
+      "momentum": [
+        7.654157411067805e-11,
+        7.084720953139364e-09,
+        3.5037693818375625e-14
+      ],
+      "momentum_norm": 7.085134409285889e-09,
+      "rest_mass_squared": 0.11201152625261182,
+      "rest_mass": 0.3346812308041965,
+      "future_timelike": true,
+      "angular_momentum": [
+        2.977660427382793e-16,
+        1.543446907444377e-14,
+        0.16068843398763374
+      ],
+      "scalar_energy_piece": 0.4138449462688449,
+      "curvature_energy_piece": -0.07916371546464837,
+      "mass_aspect_min": 0.3090646806243919,
+      "mass_aspect_max": 0.37839675195894107,
+      "applicability": {
+        "sampled_collar_radii": [
+          0.98,
+          0.99
+        ],
+        "defects": {
+          "h_flat": 0.0,
+          "dh_flat": 0.0,
+          "ddh_flat": 0.0,
+          "K_constant": 0.0,
+          "dK_constant": 0.0,
+          "omega": 1.1102230246251565e-16,
+          "grad_omega": 5.551115123125783e-17,
+          "hess_omega": 0.0,
+          "phi_chart": 0.0,
+          "grad_phi_chart": 1.5720931501039814e-18,
+          "hess_phi_chart": 2.0701992199959442e-16
+        },
+        "tolerance": 2e-10
+      },
+      "regularity": {
+        "robin_linf": 5.69266855876549e-13,
+        "Ahat_trace_linf": 2.8421709430404007e-13,
+        "Ahat_antisymmetric_linf": 0.0
+      },
+      "status": "conditional-fixed-cut-charge-diagnostic",
+      "qualification": "Assumes vacuum constraints and a regular shear-free flat CMC collar on this fixed cut. Sampled collar checks do not prove continuum regularity. J is the rotation charge about the stated origin; no center-of-mass charge, rest-frame transform, horizon calibration, eccentricity estimate, or physical error bound is supplied."
+    }
+  ],
+  "hawking_spheres": [
+    {
+      "radius": 0.99,
+      "quadratures": [
+        {
+          "radius": 0.99,
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ntheta": 12,
+          "nphi": 25,
+          "area": 124403.95370148236,
+          "area_radius": 99.49749788755044,
+          "expansion_product_integral": -49.927324976680524,
+          "hawking_mass": 0.33468119256277173,
+          "theta_out_min": 4.000090912526174,
+          "theta_out_max": 4.000104457579932,
+          "theta_in_min": -0.00010038107819054787,
+          "theta_in_max": -0.00010023543873738383
+        },
+        {
+          "radius": 0.99,
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ntheta": 24,
+          "nphi": 49,
+          "area": 124403.9537014824,
+          "area_radius": 99.49749788755045,
+          "expansion_product_integral": -49.92732497670606,
+          "hawking_mass": 0.3346811925374975,
+          "theta_out_min": 4.00009073491549,
+          "theta_out_max": 4.000104466726642,
+          "theta_in_min": -0.00010038169367065919,
+          "theta_in_max": -0.00010023282518289989
+        }
+      ],
+      "energy_difference": -3.826669903173041e-08,
+      "angular_quadrature_change": -2.527422715559169e-11
+    }
+  ],
+  "finest_quadrature_change": {
+    "energy": 7.771561172376096e-16,
+    "momentum": [
+      2.6535612331921078e-15,
+      -2.5935413894952423e-16,
+      3.9050825105540796e-16
+    ],
+    "angular_momentum": [
+      -3.7385185664652627e-16,
+      1.1235806350880328e-16,
+      0.0
+    ],
+    "rest_mass": 8.326672684688674e-16
+  },
+  "uncertainty": {
+    "angular_quadrature": "The reported changes measure quadrature sensitivity only; they are not total errors.",
+    "radial_limit": "Finite-radius Hawking differences include physical asymptotic corrections and floating-point cancellation.",
+    "elliptic_discretization": "Not bounded by this report; compare identically constructed archives at different resolutions.",
+    "frame": "Fixed initial round cut, Cartesian origin and axes; no BMS/supertranslation or rest-frame adjustment.",
+    "regularity": "Flat collar and chart checked at sampled angles/radii; smooth completion and vacuum constraints remain assumptions."
+  },
+  "control_targets": {
+    "current": "Horizon MA=MB=1/6 and aligned dimensionless spins .7; asymptotic charges are monitors.",
+    "available": [
+      "E_B",
+      "P_B_x",
+      "P_B_y",
+      "P_B_z",
+      "J_B_x",
+      "J_B_y",
+      "J_B_z"
+    ],
+    "unavailable": [
+      "Bondi center of mass",
+      "eccentricity",
+      "post-junk horizon charges"
+    ],
+    "warning": "Availability of a measurement does not imply independent control rank."
+  },
+  "source_sha256": {
+    "validation/hyperboloidal/diagnose_bondi.py": "4d0c964db12f8e1e76e2d06cd509a12ef42abb8f5cad41178afddfa1fb4440ba",
+    "python/hyperboloidal_binary_core.py": "da5288d7d30ba406f29444db860a84ba4f01ffa6cbc2c57038e541ba2b6e7f0b",
+    "python/hyperboloidal_binary_sampler.py": "c5cf54f0ca1a7ef4eaac3e5eb47ed149c6aa6d50a43423aa2b42dc092f245bce",
+    "python/hyperboloidal_binary_solver.py": "6a46a19b33f002c2bd97f3a02b1856d64a8cdac6328c5f19d77f2d09fc1b8da5",
+    "python/hyperboloidal_bondi.py": "11ae7b59a49694092a1fc8c0ac520c2728c3e1c0a49d362e06e1d3becb4b9cbb",
+    "python/hyperboloidal_curved.py": "4289af3d1bbcf7373f2079ddf1a263b4e4ba7f66409d7f5a3fd6075855901749",
+    "python/hyperboloidal_curved_verify.py": "a82890bc2f985c0a35bdb625b8c662c957b0306e40a40ffc285c70b396a437d4",
+    "python/hyperboloidal_evolution_export.py": "05263c5a9351e2ea09331d50d3a5dcf4d008cbbb20e3d47cdf383b5629bd9d10",
+    "python/hyperboloidal_fastflow.py": "0ff39dec06e01c8591d81c5af0eec52ef0f2032ac9e5980e2d3f4df1f3ecd725",
+    "python/hyperboloidal_grid.py": "a0ad2942651efc2f6083e81000a40c01cffe6656548804ea20d513b1f95df096",
+    "python/hyperboloidal_hawking.py": "6afaa2ac8d5a4711084020ceca4c47574942f09c2403aab35d299df235525519",
+    "python/hyperboloidal_hispid.py": "3a251e69cca0d8f864c4dce73fd8d9dcd717f116d45bedb12d92a507417aaa27",
+    "python/hyperboloidal_parameter_control.py": "b045a39fa16058864de1f8e2265efe6296a29be5df987d5f2f928c9ddda9a2ab",
+    "python/hyperboloidal_prolate.py": "9cdccc1c1846bcb9f9efddfd10b4940c8b802c6d3593aa7e4d95105686df7b72",
+    "python/hyperboloidal_puncture_log.py": "3e40fc8b6e6b5117f070d884230b63376122ebde8041890a35411ba60f0eaca4",
+    "python/hyperboloidal_radial.py": "ff66022dfd99896693278d721b23c461d78b521c1ca03829ae5f15327097c82c",
+    "python/hyperboloidal_reference.py": "cef7a22b9d55ff5ca3f02e0705a415197d7383d9d066046b13e85e2b5c1ca753",
+    "python/hyperboloidal_solver.py": "c832acd49f2c3f466e471911c28af63e34ecfb2a51cf0e8c3128d2b5a89f7efc",
+    "python/hyperboloidal_spherical_patch.py": "f82212122a1e75439caffa149d12c0532a86982169389c7f0eef353d26f748db",
+    "python/hyperboloidal_vector_background.py": "aa063b221a23369c64eef28c1380b26d6a5d3f5315ebbe484915f9a304a6815f",
+    "python/hyperboloidal_verify.py": "c8ccca793eb3792476a178cf582866da233edc277eb09de594808dc3e0deb8cd"
+  },
+  "source_changes": {},
+  "seconds": 13.471976415999999
+}

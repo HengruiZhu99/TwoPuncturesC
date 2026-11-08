@@ -1,0 +1,97 @@
+{
+  "status": "frozen-state-representation-control-not-a-solution",
+  "archive": "build-hyperboloidal/axis-fix/corrected-40x52/solution.npz",
+  "archive_sha256": "2c1778fe87b66788e74c9710a00e0113d036c2a5631d17d1e11afa46f8fa2fa9",
+  "configuration": {
+    "binary": {
+      "total_mass": 0.3333333333333333,
+      "separation_over_mass": 12.0,
+      "chi": 0.7
+    },
+    "core": {
+      "radial_points": 40,
+      "polar_points": 52,
+      "mmax": 4,
+      "azimuth_points": 25,
+      "transverse_radius": 0.5,
+      "radial_stretch": 0.2,
+      "polar_stretch": 2.0,
+      "focus_order": 1,
+      "constrained_low_modes": true
+    },
+    "shell": {
+      "radial_points": 44,
+      "lmax": 10,
+      "radial_bounds": [
+        0.4,
+        0.45,
+        0.6,
+        0.6402906611935943,
+        0.7302179958951958,
+        0.83,
+        0.9,
+        0.94,
+        0.97,
+        1.0
+      ]
+    },
+    "free_data": {
+      "outer_window": [
+        0.45,
+        0.6
+      ],
+      "companion_window": [
+        0.015,
+        0.04
+      ],
+      "background_vector": "core-zero",
+      "scalar_seed": "sum",
+      "scalar_outer_window": [
+        0.6,
+        0.6402906611935943
+      ],
+      "companion_profile": "rational4"
+    },
+    "core_log_profile": "global"
+  },
+  "operation": "Only scalar m0: interpolate numerator/D as the legacy coefficient. Other scalar modes, vector fields, analytic baselines and prescribed free data unchanged. Physical field changes off grid by interpolation error; exact original nodal m0 values are preserved.",
+  "nodal_scalar_m0_value_difference_linf": 6.940628627383205e-15,
+  "peak_xyz": [
+    0.19403727083953934,
+    0.0,
+    0.0
+  ],
+  "peak_original_H": -0.0159822337216976,
+  "peak_reexpressed_H": 0.012100846196732145,
+  "peak_delta_phi": 1.9546404499207193e-06,
+  "peak_delta_gradient": [
+    0.000638816305312595,
+    0.0,
+    0.0
+  ],
+  "peak_delta_hessian": [
+    [
+      -0.026880414393616547,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      -9.422543737387002,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      -9.422543737387002
+    ]
+  ],
+  "rod_original_H_linf": 0.0159822337216976,
+  "rod_reexpressed_H_linf": 0.01836996637401291,
+  "qualification": "No Newton iteration or PDE correction. This isolates representational interpolation burden; it cannot establish that a mixed scalar/vector basis would yield an accepted nonlinear solution.",
+  "source_sha256": {
+    "build-hyperboloidal/scalar-axis-regression/m0_representation.py": "ea89c381c71b489b0f50b0a909a0a1e2e6abbbc4f9bd44d5e231d2f22314518f",
+    "python/hyperboloidal_prolate.py": "9cdccc1c1846bcb9f9efddfd10b4940c8b802c6d3593aa7e4d95105686df7b72",
+    "python/hyperboloidal_binary_sampler.py": "c5cf54f0ca1a7ef4eaac3e5eb47ed149c6aa6d50a43423aa2b42dc092f245bce"
+  }
+}

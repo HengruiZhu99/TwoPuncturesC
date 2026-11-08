@@ -62,8 +62,18 @@ it is separate from the native binary solver and is not an evolution code.
 An independent [hyperboloidal puncture backend](docs/HYPERBOLOIDAL.md) solves
 the coupled vacuum constraints on a compact domain reaching null infinity.
 Its first qualification reproduces the current Schwarzschild wormhole slice;
-binary data remain unqualified and curved conformal metrics are not implemented. Build and test this
-backend separately with `make -f Makefile.hyperboloidal test`.
+the [curved binary extension](docs/HYPERBOLOIDAL_BINARY.md) adds native Kerr
+puncture geometry, a prolate core, spherical shells, and a fixed hyperboloidal
+layer. The [axis correction](docs/HYPERBOLOIDAL_AXIS_FIX.md) has independent
+constraint-refinement checks. [Horizon parameter control and Bondi
+diagnostics](docs/HYPERBOLOIDAL_PARAMETER_CONTROL.md) calibrate the selected
+equal-mass, aligned-spin initial data without changing the bulk CTT equations.
+These bounded tests do not establish production binary evolution or orbital
+eccentricity, and the built-in horizon spins use coordinate rotations.
+
+Build this backend separately with `make -f Makefile.hyperboloidal`. The
+linked documents describe tests, saved coefficient archives, and external
+AthenaK/Kokkos prerequisites for the optional built-in horizon measurements.
 
 Use the `Makefile` here- as is.
 Linking without omp suppression in the header and compile Athena++.

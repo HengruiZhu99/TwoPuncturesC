@@ -1,0 +1,1673 @@
+{
+  "status": "diagnostics-only-no-acceptance-gates",
+  "archive": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-focus-cap-one-02/solution.npz",
+  "archive_sha256": "c9ef5e4dd0559c184d2edb75b7bf86431f22f89e80eb855f16343ee5a71fef44",
+  "configuration": {
+    "binary": {
+      "total_mass": 0.3333333333333333,
+      "separation_over_mass": 12.0,
+      "chi": 0.7
+    },
+    "core": {
+      "radial_points": 28,
+      "polar_points": 36,
+      "mmax": 4,
+      "azimuth_points": 17,
+      "transverse_radius": 0.5,
+      "radial_stretch": 0.2,
+      "polar_stretch": 2.0,
+      "focus_order": 1
+    },
+    "shell": {
+      "radial_points": 30,
+      "lmax": 4,
+      "radial_bounds": [
+        0.4,
+        0.45,
+        0.6,
+        0.6402906611935943,
+        0.7302179958951958,
+        0.83,
+        0.9,
+        0.94,
+        0.97,
+        1.0
+      ]
+    },
+    "free_data": {
+      "outer_window": [
+        0.45,
+        0.6
+      ],
+      "companion_window": [
+        0.015,
+        0.04
+      ],
+      "background_vector": "core-zero"
+    }
+  },
+  "physical_observer": [
+    {
+      "step": 0.0002,
+      "H_linf": 6.478711864971707,
+      "M_covector_linf": 21.877849032008307,
+      "M_norm_linf": 0.6069775057300005,
+      "actual_step_min": 4e-05,
+      "actual_step_max": 0.0002,
+      "regions": {
+        "puncture-0-inner": {
+          "H_linf": 0.009063081218020574,
+          "M_covector_linf": 0.14236971051203273,
+          "M_norm_linf": 0.0006486456100797373
+        },
+        "puncture-0-pre-vector-cutoff": {
+          "H_linf": 0.06429643364601834,
+          "M_covector_linf": 0.810612493752743,
+          "M_norm_linf": 0.009554643789661548
+        },
+        "puncture-0-vector-cutoff-inner": {
+          "H_linf": 0.6944460818803933,
+          "M_covector_linf": 5.831569368871941,
+          "M_norm_linf": 0.10939167105170583
+        },
+        "puncture-0-near-horizon": {
+          "H_linf": 0.36848844557575355,
+          "M_covector_linf": 21.877849032008307,
+          "M_norm_linf": 0.5574861477983547
+        },
+        "puncture-0-vector-cutoff-outer": {
+          "H_linf": 1.1008996812848968,
+          "M_covector_linf": 12.608840090710373,
+          "M_norm_linf": 0.42191600883600566
+        },
+        "puncture-0-post-vector-cutoff": {
+          "H_linf": 1.2628985843607976,
+          "M_covector_linf": 12.554998358444392,
+          "M_norm_linf": 0.48087871966772305
+        },
+        "puncture-0-companion-cutoff-inner": {
+          "H_linf": 1.1979448153630228,
+          "M_covector_linf": 5.497781724578266,
+          "M_norm_linf": 0.26802977135643496
+        },
+        "puncture-0-companion-cutoff-middle": {
+          "H_linf": 1.496923750473936,
+          "M_covector_linf": 3.693911618256621,
+          "M_norm_linf": 0.24290886116011978
+        },
+        "puncture-0-companion-cutoff-outer": {
+          "H_linf": 6.478711864971707,
+          "M_covector_linf": 2.8733883563424074,
+          "M_norm_linf": 0.20898221647015164
+        },
+        "puncture-0-post-companion-cutoff": {
+          "H_linf": 2.313826456304353,
+          "M_covector_linf": 0.6026914233536634,
+          "M_norm_linf": 0.04530234435172697
+        },
+        "puncture-0-outer": {
+          "H_linf": 1.0853854133310394,
+          "M_covector_linf": 1.060224164761566,
+          "M_norm_linf": 0.09190797864663226
+        },
+        "puncture-1-inner": {
+          "H_linf": 0.009810169540813207,
+          "M_covector_linf": 0.1629068975800223,
+          "M_norm_linf": 0.0007307170866350159
+        },
+        "puncture-1-pre-vector-cutoff": {
+          "H_linf": 0.11134134528273787,
+          "M_covector_linf": 0.7332475944906669,
+          "M_norm_linf": 0.010691797507357251
+        },
+        "puncture-1-vector-cutoff-inner": {
+          "H_linf": 0.63066572100389,
+          "M_covector_linf": 5.927231784927573,
+          "M_norm_linf": 0.1292086637539114
+        },
+        "puncture-1-near-horizon": {
+          "H_linf": 0.7265794137425926,
+          "M_covector_linf": 19.403130494020587,
+          "M_norm_linf": 0.5037687018279182
+        },
+        "puncture-1-vector-cutoff-outer": {
+          "H_linf": 0.641567709813974,
+          "M_covector_linf": 8.958739124942733,
+          "M_norm_linf": 0.27653316892947655
+        },
+        "puncture-1-post-vector-cutoff": {
+          "H_linf": 0.3788995835541549,
+          "M_covector_linf": 15.80299235690875,
+          "M_norm_linf": 0.6069775057300005
+        },
+        "puncture-1-companion-cutoff-inner": {
+          "H_linf": 0.3641607648257791,
+          "M_covector_linf": 5.2943211181520615,
+          "M_norm_linf": 0.25806476448009863
+        },
+        "puncture-1-companion-cutoff-middle": {
+          "H_linf": 1.918760818760042,
+          "M_covector_linf": 1.9084390418344446,
+          "M_norm_linf": 0.15495182901788732
+        },
+        "puncture-1-companion-cutoff-outer": {
+          "H_linf": 6.048200751284884,
+          "M_covector_linf": 2.0141998700825763,
+          "M_norm_linf": 0.20057557765865533
+        },
+        "puncture-1-post-companion-cutoff": {
+          "H_linf": 0.7756346911977743,
+          "M_covector_linf": 0.40724069061435886,
+          "M_norm_linf": 0.031259075551723074
+        },
+        "puncture-1-outer": {
+          "H_linf": 0.9655471239593441,
+          "M_covector_linf": 0.2788340559548208,
+          "M_norm_linf": 0.02421314718813634
+        },
+        "central-volume": {
+          "H_linf": 0.3923894492304529,
+          "M_covector_linf": 1.098159018192352,
+          "M_norm_linf": 0.09775322253254251
+        },
+        "overlap-core-auto": {
+          "H_linf": 0.564695069161786,
+          "M_covector_linf": 0.001930299772226008,
+          "M_norm_linf": 0.0001894178064077642
+        },
+        "overlap-shell-auto": {
+          "H_linf": 0.0005284648063186399,
+          "M_covector_linf": 0.00019739994884048254,
+          "M_norm_linf": 2.499192618802481e-05
+        },
+        "metric-cutoff": {
+          "H_linf": 0.0005587772730276403,
+          "M_covector_linf": 0.002436015938918887,
+          "M_norm_linf": 0.00028026948803242945
+        },
+        "Omega-transition": {
+          "H_linf": 5.627093968656293e-06,
+          "M_covector_linf": 9.1629758852552e-05,
+          "M_norm_linf": 9.384689219089971e-06
+        },
+        "slicing-transition": {
+          "H_linf": 7.971180160382119e-08,
+          "M_covector_linf": 0.0029119524969623,
+          "M_norm_linf": 0.00028642153550680386
+        },
+        "scri-collar": {
+          "H_linf": 1.416541640431035e-06,
+          "M_covector_linf": 6.378276644625203e-07,
+          "M_norm_linf": 1.3498301470377026e-08
+        }
+      }
+    },
+    {
+      "step": 0.0001,
+      "H_linf": 6.478704328513887,
+      "M_covector_linf": 21.879119398655206,
+      "M_norm_linf": 0.6069777543420661,
+      "actual_step_min": 2e-05,
+      "actual_step_max": 0.0001,
+      "regions": {
+        "puncture-0-inner": {
+          "H_linf": 0.009082181064078987,
+          "M_covector_linf": 0.14187869539325082,
+          "M_norm_linf": 0.0006463890563913649
+        },
+        "puncture-0-pre-vector-cutoff": {
+          "H_linf": 0.06413653754948478,
+          "M_covector_linf": 0.810259753618833,
+          "M_norm_linf": 0.00954843040675048
+        },
+        "puncture-0-vector-cutoff-inner": {
+          "H_linf": 0.6944947471139207,
+          "M_covector_linf": 5.83195116865538,
+          "M_norm_linf": 0.10940172289519927
+        },
+        "puncture-0-near-horizon": {
+          "H_linf": 0.3683758914276227,
+          "M_covector_linf": 21.879119398655206,
+          "M_norm_linf": 0.5575179111060209
+        },
+        "puncture-0-vector-cutoff-outer": {
+          "H_linf": 1.1008280088762041,
+          "M_covector_linf": 12.611641985750392,
+          "M_norm_linf": 0.4220262889459325
+        },
+        "puncture-0-post-vector-cutoff": {
+          "H_linf": 1.262938479712809,
+          "M_covector_linf": 12.554694629932479,
+          "M_norm_linf": 0.4808660911919304
+        },
+        "puncture-0-companion-cutoff-inner": {
+          "H_linf": 1.1979351560337546,
+          "M_covector_linf": 5.497801641381614,
+          "M_norm_linf": 0.2680312156892509
+        },
+        "puncture-0-companion-cutoff-middle": {
+          "H_linf": 1.4969208237402039,
+          "M_covector_linf": 3.6939295420490397,
+          "M_norm_linf": 0.24290997746188622
+        },
+        "puncture-0-companion-cutoff-outer": {
+          "H_linf": 6.478704328513887,
+          "M_covector_linf": 2.873398822587536,
+          "M_norm_linf": 0.20898299959132924
+        },
+        "puncture-0-post-companion-cutoff": {
+          "H_linf": 2.3138266024427128,
+          "M_covector_linf": 0.6026958540154423,
+          "M_norm_linf": 0.045302718600618255
+        },
+        "puncture-0-outer": {
+          "H_linf": 1.0853866221125212,
+          "M_covector_linf": 1.0602260462733462,
+          "M_norm_linf": 0.09190814397910932
+        },
+        "puncture-1-inner": {
+          "H_linf": 0.009673033111196078,
+          "M_covector_linf": 0.1631013697984809,
+          "M_norm_linf": 0.0007314469342709256
+        },
+        "puncture-1-pre-vector-cutoff": {
+          "H_linf": 0.11136667448970616,
+          "M_covector_linf": 0.7331109241675371,
+          "M_norm_linf": 0.010694564054200642
+        },
+        "puncture-1-vector-cutoff-inner": {
+          "H_linf": 0.6306919171671224,
+          "M_covector_linf": 5.927455901335362,
+          "M_norm_linf": 0.12920799869070332
+        },
+        "puncture-1-near-horizon": {
+          "H_linf": 0.7264645388633363,
+          "M_covector_linf": 19.40460225840767,
+          "M_norm_linf": 0.50381277729853
+        },
+        "puncture-1-vector-cutoff-outer": {
+          "H_linf": 0.6415717593273271,
+          "M_covector_linf": 8.961883388090762,
+          "M_norm_linf": 0.2766255505531539
+        },
+        "puncture-1-post-vector-cutoff": {
+          "H_linf": 0.37893618454126177,
+          "M_covector_linf": 15.802996343398304,
+          "M_norm_linf": 0.6069777543420661
+        },
+        "puncture-1-companion-cutoff-inner": {
+          "H_linf": 0.364178045672077,
+          "M_covector_linf": 5.294403737348416,
+          "M_norm_linf": 0.258068451767575
+        },
+        "puncture-1-companion-cutoff-middle": {
+          "H_linf": 1.918763003278025,
+          "M_covector_linf": 1.9084492440197351,
+          "M_norm_linf": 0.15495179643933785
+        },
+        "puncture-1-companion-cutoff-outer": {
+          "H_linf": 6.0481908689920045,
+          "M_covector_linf": 2.014210768453667,
+          "M_norm_linf": 0.2005759481939506
+        },
+        "puncture-1-post-companion-cutoff": {
+          "H_linf": 0.7756362176412748,
+          "M_covector_linf": 0.40724325126508076,
+          "M_norm_linf": 0.031259262726478644
+        },
+        "puncture-1-outer": {
+          "H_linf": 0.9655478105446873,
+          "M_covector_linf": 0.2788346523273426,
+          "M_norm_linf": 0.024213203316726096
+        },
+        "central-volume": {
+          "H_linf": 0.39238949616497,
+          "M_covector_linf": 1.098159198385931,
+          "M_norm_linf": 0.09775323857147292
+        },
+        "overlap-core-auto": {
+          "H_linf": 0.5646950763156527,
+          "M_covector_linf": 0.0019302997780441488,
+          "M_norm_linf": 0.00018941780677586995
+        },
+        "overlap-shell-auto": {
+          "H_linf": 0.0005284599232785322,
+          "M_covector_linf": 0.00019739994850053984,
+          "M_norm_linf": 2.4991926151899115e-05
+        },
+        "metric-cutoff": {
+          "H_linf": 0.0005558456042593964,
+          "M_covector_linf": 0.0024360159405213003,
+          "M_norm_linf": 0.0002802694882188239
+        },
+        "Omega-transition": {
+          "H_linf": 5.629383175852357e-06,
+          "M_covector_linf": 9.162975881327748e-05,
+          "M_norm_linf": 9.384689218425282e-06
+        },
+        "slicing-transition": {
+          "H_linf": 8.109914206855251e-08,
+          "M_covector_linf": 0.0029119887742758976,
+          "M_norm_linf": 0.0002864251261234382
+        },
+        "scri-collar": {
+          "H_linf": 8.651000982240475e-08,
+          "M_covector_linf": 6.381692472245959e-07,
+          "M_norm_linf": 1.350887694746722e-08
+        }
+      }
+    },
+    {
+      "step": 5e-05,
+      "H_linf": 6.478703862421609,
+      "M_covector_linf": 21.879199377351203,
+      "M_norm_linf": 0.606977769780324,
+      "actual_step_min": 1e-05,
+      "actual_step_max": 5e-05,
+      "regions": {
+        "puncture-0-inner": {
+          "H_linf": 0.009083381266866253,
+          "M_covector_linf": 0.14184811892887506,
+          "M_norm_linf": 0.0006462487129626259
+        },
+        "puncture-0-pre-vector-cutoff": {
+          "H_linf": 0.06412654260782802,
+          "M_covector_linf": 0.8102375877199024,
+          "M_norm_linf": 0.009548040855543978
+        },
+        "puncture-0-vector-cutoff-inner": {
+          "H_linf": 0.6944977930969163,
+          "M_covector_linf": 5.8319751192653415,
+          "M_norm_linf": 0.10940235312368173
+        },
+        "puncture-0-near-horizon": {
+          "H_linf": 0.36836885423680754,
+          "M_covector_linf": 21.879199377351203,
+          "M_norm_linf": 0.5575199112811299
+        },
+        "puncture-0-vector-cutoff-outer": {
+          "H_linf": 1.1008235312431445,
+          "M_covector_linf": 12.611820078341351,
+          "M_norm_linf": 0.4220332919675799
+        },
+        "puncture-0-post-vector-cutoff": {
+          "H_linf": 1.2629409751928267,
+          "M_covector_linf": 12.554675549205454,
+          "M_norm_linf": 0.480865298226378
+        },
+        "puncture-0-companion-cutoff-inner": {
+          "H_linf": 1.1979346148527217,
+          "M_covector_linf": 5.497802880527649,
+          "M_norm_linf": 0.268031305746275
+        },
+        "puncture-0-companion-cutoff-middle": {
+          "H_linf": 1.4969206394821133,
+          "M_covector_linf": 3.693930662031906,
+          "M_norm_linf": 0.2429100472179489
+        },
+        "puncture-0-companion-cutoff-outer": {
+          "H_linf": 6.478703862421609,
+          "M_covector_linf": 2.8733994779265646,
+          "M_norm_linf": 0.2089830486261431
+        },
+        "puncture-0-post-companion-cutoff": {
+          "H_linf": 2.3138266252004662,
+          "M_covector_linf": 0.6026961314081576,
+          "M_norm_linf": 0.045302742030774286
+        },
+        "puncture-0-outer": {
+          "H_linf": 1.0853867371273014,
+          "M_covector_linf": 1.0602261639414372,
+          "M_norm_linf": 0.09190815432084001
+        },
+        "puncture-1-inner": {
+          "H_linf": 0.009664469565360378,
+          "M_covector_linf": 0.16311358894875116,
+          "M_norm_linf": 0.0007314934593080023
+        },
+        "puncture-1-pre-vector-cutoff": {
+          "H_linf": 0.11136827246011816,
+          "M_covector_linf": 0.7331026291301352,
+          "M_norm_linf": 0.010694738465713933
+        },
+        "puncture-1-vector-cutoff-inner": {
+          "H_linf": 0.6306935562295148,
+          "M_covector_linf": 5.9274697025571825,
+          "M_norm_linf": 0.12920795475351454
+        },
+        "puncture-1-near-horizon": {
+          "H_linf": 0.7264573576857793,
+          "M_covector_linf": 19.404694636072232,
+          "M_norm_linf": 0.503815546783958
+        },
+        "puncture-1-vector-cutoff-outer": {
+          "H_linf": 0.6415720193394634,
+          "M_covector_linf": 8.962083423287053,
+          "M_norm_linf": 0.27663143095318
+        },
+        "puncture-1-post-vector-cutoff": {
+          "H_linf": 0.3789384724374909,
+          "M_covector_linf": 15.802996596427622,
+          "M_norm_linf": 0.606977769780324
+        },
+        "puncture-1-companion-cutoff-inner": {
+          "H_linf": 0.3641790614042796,
+          "M_covector_linf": 5.294408911211729,
+          "M_norm_linf": 0.25806868266619043
+        },
+        "puncture-1-companion-cutoff-middle": {
+          "H_linf": 1.9187631279254365,
+          "M_covector_linf": 1.9084498829018617,
+          "M_norm_linf": 0.1549517943632653
+        },
+        "puncture-1-companion-cutoff-outer": {
+          "H_linf": 6.0481902358701625,
+          "M_covector_linf": 2.0142114505131046,
+          "M_norm_linf": 0.20057597139005884
+        },
+        "puncture-1-post-companion-cutoff": {
+          "H_linf": 0.7756362948997533,
+          "M_covector_linf": 0.40724341158123484,
+          "M_norm_linf": 0.031259274444562286
+        },
+        "puncture-1-outer": {
+          "H_linf": 0.965547883607765,
+          "M_covector_linf": 0.27883468962612384,
+          "M_norm_linf": 0.024213206826100984
+        },
+        "central-volume": {
+          "H_linf": 0.39238950330654265,
+          "M_covector_linf": 1.0981592097578254,
+          "M_norm_linf": 0.0977532395837457
+        },
+        "overlap-core-auto": {
+          "H_linf": 0.5646951066601491,
+          "M_covector_linf": 0.0019302997930675152,
+          "M_norm_linf": 0.00018941780829508589
+        },
+        "overlap-shell-auto": {
+          "H_linf": 0.0005284764828531491,
+          "M_covector_linf": 0.0001973999480437939,
+          "M_norm_linf": 2.4991926112960556e-05
+        },
+        "metric-cutoff": {
+          "H_linf": 0.0005548030627891606,
+          "M_covector_linf": 0.0024360159406738554,
+          "M_norm_linf": 0.0002802694882470606
+        },
+        "Omega-transition": {
+          "H_linf": 5.622997197556838e-06,
+          "M_covector_linf": 9.162975898147809e-05,
+          "M_norm_linf": 9.384689226955568e-06
+        },
+        "slicing-transition": {
+          "H_linf": 8.44934855415147e-08,
+          "M_covector_linf": 0.002911991069652231,
+          "M_norm_linf": 0.00028642535316510635
+        },
+        "scri-collar": {
+          "H_linf": 1.1476449124359078e-08,
+          "M_covector_linf": 6.381906523245107e-07,
+          "M_norm_linf": 1.3509535282039708e-08
+        }
+      }
+    },
+    {
+      "step": 2.5e-05,
+      "H_linf": 6.478703868064462,
+      "M_covector_linf": 21.87920438527522,
+      "M_norm_linf": 0.6069777707506139,
+      "actual_step_min": 5e-06,
+      "actual_step_max": 2.5e-05,
+      "regions": {
+        "puncture-0-inner": {
+          "H_linf": 0.009083456007555002,
+          "M_covector_linf": 0.14184620962119288,
+          "M_norm_linf": 0.0006462399513623873
+        },
+        "puncture-0-pre-vector-cutoff": {
+          "H_linf": 0.06412589962394966,
+          "M_covector_linf": 0.8102362006505501,
+          "M_norm_linf": 0.009548016487617415
+        },
+        "puncture-0-vector-cutoff-inner": {
+          "H_linf": 0.6944979902903281,
+          "M_covector_linf": 5.831976618246941,
+          "M_norm_linf": 0.10940239255697982
+        },
+        "puncture-0-near-horizon": {
+          "H_linf": 0.3683684020520397,
+          "M_covector_linf": 21.87920438527522,
+          "M_norm_linf": 0.5575200365308628
+        },
+        "puncture-0-vector-cutoff-outer": {
+          "H_linf": 1.1008232495985726,
+          "M_covector_linf": 12.611831255685765,
+          "M_norm_linf": 0.42203373138629985
+        },
+        "puncture-0-post-vector-cutoff": {
+          "H_linf": 1.262941132350046,
+          "M_covector_linf": 12.55467435516336,
+          "M_norm_linf": 0.48086524860982516
+        },
+        "puncture-0-companion-cutoff-inner": {
+          "H_linf": 1.1979345763345606,
+          "M_covector_linf": 5.497802957850777,
+          "M_norm_linf": 0.26803131136943453
+        },
+        "puncture-0-companion-cutoff-middle": {
+          "H_linf": 1.4969205942092936,
+          "M_covector_linf": 3.693930732086891,
+          "M_norm_linf": 0.24291005158032636
+        },
+        "puncture-0-companion-cutoff-outer": {
+          "H_linf": 6.478703868064462,
+          "M_covector_linf": 2.8733995188575343,
+          "M_norm_linf": 0.20898305168950226
+        },
+        "puncture-0-post-companion-cutoff": {
+          "H_linf": 2.313826678010546,
+          "M_covector_linf": 0.6026961489415625,
+          "M_norm_linf": 0.04530274350907217
+        },
+        "puncture-0-outer": {
+          "H_linf": 1.0853868272977671,
+          "M_covector_linf": 1.0602261710873564,
+          "M_norm_linf": 0.09190815494723857
+        },
+        "puncture-1-inner": {
+          "H_linf": 0.009663928594484256,
+          "M_covector_linf": 0.1631143540669191,
+          "M_norm_linf": 0.0007314963757258065
+        },
+        "puncture-1-pre-vector-cutoff": {
+          "H_linf": 0.1113684078208852,
+          "M_covector_linf": 0.7331021154591113,
+          "M_norm_linf": 0.010694749395971518
+        },
+        "puncture-1-vector-cutoff-inner": {
+          "H_linf": 0.6306936886930936,
+          "M_covector_linf": 5.92747056260472,
+          "M_norm_linf": 0.12920795198038365
+        },
+        "puncture-1-near-horizon": {
+          "H_linf": 0.7264569226244422,
+          "M_covector_linf": 19.404700415784905,
+          "M_norm_linf": 0.5038157201085575
+        },
+        "puncture-1-vector-cutoff-outer": {
+          "H_linf": 0.6415720384748322,
+          "M_covector_linf": 8.962095980827458,
+          "M_norm_linf": 0.276631800152855
+        },
+        "puncture-1-post-vector-cutoff": {
+          "H_linf": 0.37893861162960696,
+          "M_covector_linf": 15.802996612475573,
+          "M_norm_linf": 0.6069777707506139
+        },
+        "puncture-1-companion-cutoff-inner": {
+          "H_linf": 0.36417914638474136,
+          "M_covector_linf": 5.294409234806023,
+          "M_norm_linf": 0.25806869710731456
+        },
+        "puncture-1-companion-cutoff-middle": {
+          "H_linf": 1.9187630822158,
+          "M_covector_linf": 1.9084499228050262,
+          "M_norm_linf": 0.15495179423042138
+        },
+        "puncture-1-companion-cutoff-outer": {
+          "H_linf": 6.048190134511411,
+          "M_covector_linf": 2.0142114932184274,
+          "M_norm_linf": 0.2005759728312834
+        },
+        "puncture-1-post-companion-cutoff": {
+          "H_linf": 0.7756361754477104,
+          "M_covector_linf": 0.40724342153189735,
+          "M_norm_linf": 0.03125927517267725
+        },
+        "puncture-1-outer": {
+          "H_linf": 0.9655479367961716,
+          "M_covector_linf": 0.27883469197646743,
+          "M_norm_linf": 0.02421320704788128
+        },
+        "central-volume": {
+          "H_linf": 0.3923894730597336,
+          "M_covector_linf": 1.098159210360707,
+          "M_norm_linf": 0.09775323963736807
+        },
+        "overlap-core-auto": {
+          "H_linf": 0.5646951550765812,
+          "M_covector_linf": 0.0019302997839472375,
+          "M_norm_linf": 0.0001894178084057438
+        },
+        "overlap-shell-auto": {
+          "H_linf": 0.0005284342862053576,
+          "M_covector_linf": 0.00019739994843730115,
+          "M_norm_linf": 2.499192616594342e-05
+        },
+        "metric-cutoff": {
+          "H_linf": 0.0005435398395855558,
+          "M_covector_linf": 0.002436015941284544,
+          "M_norm_linf": 0.0002802694882218895
+        },
+        "Omega-transition": {
+          "H_linf": 5.6920956238354405e-06,
+          "M_covector_linf": 9.162975953446794e-05,
+          "M_norm_linf": 9.384689289698605e-06
+        },
+        "slicing-transition": {
+          "H_linf": 5.2290905827589995e-08,
+          "M_covector_linf": 0.0029119907505439357,
+          "M_norm_linf": 0.0002864253210466826
+        },
+        "scri-collar": {
+          "H_linf": 2.0077873585933048e-08,
+          "M_covector_linf": 6.381910040431649e-07,
+          "M_norm_linf": 1.3509561521482854e-08
+        }
+      }
+    }
+  ],
+  "observer_spacing": "base_step*min(1, distance_to_nearest_puncture/.01, distance_to_scri/.01); four Cartesian FD4 steps at fixed points",
+  "successive_observer_differences": [
+    {
+      "coarse_step": 0.0002,
+      "fine_step": 0.0001,
+      "H_difference_linf": 0.00016169200023719021,
+      "M_difference_linf": 0.0040632450270523535,
+      "regions": {
+        "puncture-0-inner": {
+          "H_difference_linf": 0.0001367340369020642,
+          "M_difference_linf": 0.0008058389315883652
+        },
+        "puncture-0-pre-vector-cutoff": {
+          "H_difference_linf": 0.00015989609653355163,
+          "M_difference_linf": 0.000936263045358543
+        },
+        "puncture-0-vector-cutoff-inner": {
+          "H_difference_linf": 0.00014802747850284348,
+          "M_difference_linf": 0.0008109606602619834
+        },
+        "puncture-0-near-horizon": {
+          "H_difference_linf": 0.00011255414813082787,
+          "M_difference_linf": 0.0012703666468993902
+        },
+        "puncture-0-vector-cutoff-outer": {
+          "H_difference_linf": 7.16724086926579e-05,
+          "M_difference_linf": 0.0040632450270523535
+        },
+        "puncture-0-post-vector-cutoff": {
+          "H_difference_linf": 3.9895352011320995e-05,
+          "M_difference_linf": 0.0004512437817014714
+        },
+        "puncture-0-companion-cutoff-inner": {
+          "H_difference_linf": 2.3095913652237954e-05,
+          "M_difference_linf": 7.837593810178234e-05
+        },
+        "puncture-0-companion-cutoff-middle": {
+          "H_difference_linf": 2.9267337322558262e-06,
+          "M_difference_linf": 2.6703876150557804e-05
+        },
+        "puncture-0-companion-cutoff-outer": {
+          "H_difference_linf": 1.2044375659381323e-05,
+          "M_difference_linf": 1.0466245128792906e-05
+        },
+        "puncture-0-post-companion-cutoff": {
+          "H_difference_linf": 1.6058245626560108e-06,
+          "M_difference_linf": 4.430661778909162e-06
+        },
+        "puncture-0-outer": {
+          "H_difference_linf": 1.208781481798482e-06,
+          "M_difference_linf": 1.881511780155165e-06
+        },
+        "puncture-1-inner": {
+          "H_difference_linf": 0.00013713642961712957,
+          "M_difference_linf": 0.0008004636066865078
+        },
+        "puncture-1-pre-vector-cutoff": {
+          "H_difference_linf": 0.00016169200023719021,
+          "M_difference_linf": 0.0009185527432348239
+        },
+        "puncture-1-vector-cutoff-inner": {
+          "H_difference_linf": 0.00014882785725101044,
+          "M_difference_linf": 0.0007402938445758567
+        },
+        "puncture-1-near-horizon": {
+          "H_difference_linf": 0.00011487487925632145,
+          "M_difference_linf": 0.0015101863876285648
+        },
+        "puncture-1-vector-cutoff-outer": {
+          "H_difference_linf": 0.00010336370830810182,
+          "M_difference_linf": 0.0032147016485470914
+        },
+        "puncture-1-post-vector-cutoff": {
+          "H_difference_linf": 3.660098710689397e-05,
+          "M_difference_linf": 0.00014582749937375183
+        },
+        "puncture-1-companion-cutoff-inner": {
+          "H_difference_linf": 1.773138725535972e-05,
+          "M_difference_linf": 0.00013953615446071765
+        },
+        "puncture-1-companion-cutoff-middle": {
+          "H_difference_linf": 2.1845179829504957e-06,
+          "M_difference_linf": 1.1425036400947164e-05
+        },
+        "puncture-1-companion-cutoff-outer": {
+          "H_difference_linf": 1.0559636241858072e-05,
+          "M_difference_linf": 1.089837109091718e-05
+        },
+        "puncture-1-post-companion-cutoff": {
+          "H_difference_linf": 1.5264435004880283e-06,
+          "M_difference_linf": 2.577237209692995e-06
+        },
+        "puncture-1-outer": {
+          "H_difference_linf": 6.86585343245838e-07,
+          "M_difference_linf": 5.965185818218588e-07
+        },
+        "central-volume": {
+          "H_difference_linf": 5.7859167068574635e-08,
+          "M_difference_linf": 1.801935789469411e-07
+        },
+        "overlap-core-auto": {
+          "H_difference_linf": 8.916127391955797e-09,
+          "M_difference_linf": 1.5949406915625672e-11
+        },
+        "overlap-shell-auto": {
+          "H_difference_linf": 8.641076371909868e-09,
+          "M_difference_linf": 1.0793769036118034e-12
+        },
+        "metric-cutoff": {
+          "H_difference_linf": 2.9316687682438706e-06,
+          "M_difference_linf": 3.731366669638969e-12
+        },
+        "Omega-transition": {
+          "H_difference_linf": 5.70060937332828e-09,
+          "M_difference_linf": 6.745808339009285e-12
+        },
+        "slicing-transition": {
+          "H_difference_linf": 2.234040508142243e-09,
+          "M_difference_linf": 4.316827073580498e-08
+        },
+        "scri-collar": {
+          "H_difference_linf": 1.3300316306086302e-06,
+          "M_difference_linf": 8.984955002233619e-10
+        }
+      }
+    },
+    {
+      "coarse_step": 0.0001,
+      "fine_step": 5e-05,
+      "H_difference_linf": 1.009902635995541e-05,
+      "M_difference_linf": 0.0002578327994999796,
+      "regions": {
+        "puncture-0-inner": {
+          "H_difference_linf": 8.528521137557421e-06,
+          "M_difference_linf": 5.044808113119359e-05
+        },
+        "puncture-0-pre-vector-cutoff": {
+          "H_difference_linf": 9.994941656765732e-06,
+          "M_difference_linf": 5.861535271334262e-05
+        },
+        "puncture-0-vector-cutoff-inner": {
+          "H_difference_linf": 9.253310703449813e-06,
+          "M_difference_linf": 5.0773494754796644e-05
+        },
+        "puncture-0-near-horizon": {
+          "H_difference_linf": 7.037190815184502e-06,
+          "M_difference_linf": 7.997869599662977e-05
+        },
+        "puncture-0-vector-cutoff-outer": {
+          "H_difference_linf": 4.477633059662978e-06,
+          "M_difference_linf": 0.0002578327994999796
+        },
+        "puncture-0-post-vector-cutoff": {
+          "H_difference_linf": 2.495480017739027e-06,
+          "M_difference_linf": 2.8269421066262623e-05
+        },
+        "puncture-0-companion-cutoff-inner": {
+          "H_difference_linf": 1.425138026256434e-06,
+          "M_difference_linf": 4.915415838357973e-06
+        },
+        "puncture-0-companion-cutoff-middle": {
+          "H_difference_linf": 1.8425809056310527e-07,
+          "M_difference_linf": 1.6732729524182588e-06
+        },
+        "puncture-0-companion-cutoff-outer": {
+          "H_difference_linf": 7.69783924159384e-07,
+          "M_difference_linf": 6.55339028377e-07
+        },
+        "puncture-0-post-companion-cutoff": {
+          "H_difference_linf": 1.1045218945016089e-07,
+          "M_difference_linf": 2.7739271524218623e-07
+        },
+        "puncture-0-outer": {
+          "H_difference_linf": 1.1501478014430688e-07,
+          "M_difference_linf": 1.176680910486283e-07
+        },
+        "puncture-1-inner": {
+          "H_difference_linf": 8.563545835699182e-06,
+          "M_difference_linf": 5.011047807812474e-05
+        },
+        "puncture-1-pre-vector-cutoff": {
+          "H_difference_linf": 1.009902635995541e-05,
+          "M_difference_linf": 5.750495321088511e-05
+        },
+        "puncture-1-vector-cutoff-inner": {
+          "H_difference_linf": 9.30345549932099e-06,
+          "M_difference_linf": 4.634464035080388e-05
+        },
+        "puncture-1-near-horizon": {
+          "H_difference_linf": 7.181177556936369e-06,
+          "M_difference_linf": 9.517192191932367e-05
+        },
+        "puncture-1-vector-cutoff-outer": {
+          "H_difference_linf": 6.465631111285397e-06,
+          "M_difference_linf": 0.00020389494129346986
+        },
+        "puncture-1-post-vector-cutoff": {
+          "H_difference_linf": 2.287896229136166e-06,
+          "M_difference_linf": 9.107500446692285e-06
+        },
+        "puncture-1-companion-cutoff-inner": {
+          "H_difference_linf": 1.0514122918969804e-06,
+          "M_difference_linf": 8.755972537244361e-06
+        },
+        "puncture-1-companion-cutoff-middle": {
+          "H_difference_linf": 1.246474115035312e-07,
+          "M_difference_linf": 7.155531893676681e-07
+        },
+        "puncture-1-companion-cutoff-outer": {
+          "H_difference_linf": 6.80501814009915e-07,
+          "M_difference_linf": 6.820594373735389e-07
+        },
+        "puncture-1-post-companion-cutoff": {
+          "H_difference_linf": 7.725847850359457e-08,
+          "M_difference_linf": 1.6132203200375228e-07
+        },
+        "puncture-1-outer": {
+          "H_difference_linf": 7.306307769905374e-08,
+          "M_difference_linf": 3.742275284795982e-08
+        },
+        "central-volume": {
+          "H_difference_linf": 1.523433834638155e-08,
+          "M_difference_linf": 1.1371894537148819e-08
+        },
+        "overlap-core-auto": {
+          "H_difference_linf": 3.034449636007963e-08,
+          "M_difference_linf": 3.9509797804303595e-11
+        },
+        "overlap-shell-auto": {
+          "H_difference_linf": 3.310196877018344e-08,
+          "M_difference_linf": 4.567459420661696e-13
+        },
+        "metric-cutoff": {
+          "H_difference_linf": 1.0425414702358712e-06,
+          "M_difference_linf": 1.313239848897002e-11
+        },
+        "Omega-transition": {
+          "H_difference_linf": 5.1640187716342376e-08,
+          "M_difference_linf": 6.723846739803419e-13
+        },
+        "slicing-transition": {
+          "H_difference_linf": 7.10146341731388e-09,
+          "M_difference_linf": 2.8376163641041785e-09
+        },
+        "scri-collar": {
+          "H_difference_linf": 7.503356069804568e-08,
+          "M_difference_linf": 5.509548373083817e-11
+        }
+      }
+    },
+    {
+      "coarse_step": 5e-05,
+      "fine_step": 2.5e-05,
+      "H_difference_linf": 1.1263223203604759e-05,
+      "M_difference_linf": 1.6175610259239193e-05,
+      "regions": {
+        "puncture-0-inner": {
+          "H_difference_linf": 4.989204561434146e-07,
+          "M_difference_linf": 3.154011380290811e-06
+        },
+        "puncture-0-pre-vector-cutoff": {
+          "H_difference_linf": 6.429838783628128e-07,
+          "M_difference_linf": 3.664840280803716e-06
+        },
+        "puncture-0-vector-cutoff-inner": {
+          "H_difference_linf": 5.81547608735633e-07,
+          "M_difference_linf": 3.1750121278761867e-06
+        },
+        "puncture-0-near-horizon": {
+          "H_difference_linf": 4.521847678518043e-07,
+          "M_difference_linf": 5.007924016808829e-06
+        },
+        "puncture-0-vector-cutoff-outer": {
+          "H_difference_linf": 2.8164457188673e-07,
+          "M_difference_linf": 1.6175610259239193e-05
+        },
+        "puncture-0-post-vector-cutoff": {
+          "H_difference_linf": 1.5715721923825754e-07,
+          "M_difference_linf": 1.7678516162078495e-06
+        },
+        "puncture-0-companion-cutoff-inner": {
+          "H_difference_linf": 1.3392487741015202e-07,
+          "M_difference_linf": 3.0749271928698363e-07
+        },
+        "puncture-0-companion-cutoff-middle": {
+          "H_difference_linf": 4.5272819715336254e-08,
+          "M_difference_linf": 1.04592118743696e-07
+        },
+        "puncture-0-companion-cutoff-outer": {
+          "H_difference_linf": 2.989554559462704e-08,
+          "M_difference_linf": 4.093096972468402e-08
+        },
+        "puncture-0-post-companion-cutoff": {
+          "H_difference_linf": 1.5196943492501447e-07,
+          "M_difference_linf": 1.7533404950142994e-08
+        },
+        "puncture-0-outer": {
+          "H_difference_linf": 1.5524882038264742e-07,
+          "M_difference_linf": 7.145919189710526e-09
+        },
+        "puncture-1-inner": {
+          "H_difference_linf": 5.409708761228149e-07,
+          "M_difference_linf": 3.1333878462991294e-06
+        },
+        "puncture-1-pre-vector-cutoff": {
+          "H_difference_linf": 6.254669250305156e-07,
+          "M_difference_linf": 3.5953675019406717e-06
+        },
+        "puncture-1-vector-cutoff-inner": {
+          "H_difference_linf": 5.70173739333768e-07,
+          "M_difference_linf": 2.898000929840716e-06
+        },
+        "puncture-1-near-horizon": {
+          "H_difference_linf": 4.3506133717841067e-07,
+          "M_difference_linf": 5.960348237188384e-06
+        },
+        "puncture-1-vector-cutoff-outer": {
+          "H_difference_linf": 3.92293542983424e-07,
+          "M_difference_linf": 1.2790541422447177e-05
+        },
+        "puncture-1-post-vector-cutoff": {
+          "H_difference_linf": 1.3919211605539772e-07,
+          "M_difference_linf": 5.692241309418478e-07
+        },
+        "puncture-1-companion-cutoff-inner": {
+          "H_difference_linf": 8.498046177862761e-08,
+          "M_difference_linf": 5.477801447995034e-07
+        },
+        "puncture-1-companion-cutoff-middle": {
+          "H_difference_linf": 4.570963652028581e-08,
+          "M_difference_linf": 4.477760140453313e-08
+        },
+        "puncture-1-companion-cutoff-outer": {
+          "H_difference_linf": 1.0135875161410013e-07,
+          "M_difference_linf": 4.2705322833569426e-08
+        },
+        "puncture-1-post-companion-cutoff": {
+          "H_difference_linf": 1.1945204292374e-07,
+          "M_difference_linf": 1.0148716332591956e-08
+        },
+        "puncture-1-outer": {
+          "H_difference_linf": 1.7186107248434723e-07,
+          "M_difference_linf": 2.3503435864213884e-09
+        },
+        "central-volume": {
+          "H_difference_linf": 1.302860639647123e-07,
+          "M_difference_linf": 6.028815224823347e-10
+        },
+        "overlap-core-auto": {
+          "H_difference_linf": 4.841643208575164e-08,
+          "M_difference_linf": 5.661606339996128e-11
+        },
+        "overlap-shell-auto": {
+          "H_difference_linf": 2.1586907324823218e-07,
+          "M_difference_linf": 1.2279250458503786e-12
+        },
+        "metric-cutoff": {
+          "H_difference_linf": 1.1263223203604759e-05,
+          "M_difference_linf": 1.489793558700006e-11
+        },
+        "Omega-transition": {
+          "H_difference_linf": 1.1866625486546778e-07,
+          "M_difference_linf": 1.3291366976215385e-12
+        },
+        "slicing-transition": {
+          "H_difference_linf": 4.828080690799652e-08,
+          "M_difference_linf": 3.191082953435398e-10
+        },
+        "scri-collar": {
+          "H_difference_linf": 1.5572664935348257e-08,
+          "M_difference_linf": 1.5944578990456648e-11
+        }
+      }
+    }
+  ],
+  "interpretation": "Residual magnitude and successive FD-step differences are separate. Neither a single small residual nor a small observer difference establishes resolution convergence.",
+  "overlap": {
+    "phi_linf": 0.030871006323407002,
+    "W_linf": 0.004325557044729145,
+    "grad_phi_linf": 0.826768115056459,
+    "grad_W_linf": 0.11401230281715746,
+    "Ahat_linf": 0.1462577553587474,
+    "normal_phi_derivative_linf": 0.91792953344718,
+    "normal_W_derivative_linf": 0.12751325423194432,
+    "radii": [
+      0.411,
+      0.447,
+      0.489
+    ],
+    "note": "Both patches sampled at identical independent overlap points; no blending."
+  },
+  "punctures": [
+    {
+      "puncture": 0,
+      "radii": [
+        0.002,
+        0.001031338537721246,
+        0.0005318295896944989,
+        0.00027424817567620735,
+        0.0001414213562373095,
+        7.29266473721711e-05,
+        3.7606030930863934e-05,
+        1.9392274474868577e-05,
+        1e-05
+      ],
+      "max_abs_u_by_radius": [
+        0.016495794610280612,
+        0.01366756018594728,
+        0.012251322555052013,
+        0.011361300095920512,
+        0.010853102924173186,
+        0.010624520369077572,
+        0.01053136568731361,
+        0.01049314369674903,
+        0.01047658422362474
+      ],
+      "max_abs_r_u_by_radius": [
+        3.299158922056123e-05,
+        1.4095881536391989e-05,
+        6.515615847668272e-06,
+        3.11581582461612e-06,
+        1.5348605349196816e-06,
+        7.748106504541693e-07,
+        3.960428637813547e-07,
+        2.0348592267159433e-07,
+        1.0476584223624741e-07
+      ],
+      "max_abs_r2_normal_du_by_radius": [
+        9.833795881139988e-06,
+        3.473501698280612e-06,
+        9.673758346367651e-07,
+        2.88539417840253e-07,
+        7.279368179537546e-08,
+        1.5614246474012282e-08,
+        6.299935019408028e-09,
+        2.0956647136112123e-09,
+        6.233650392650147e-10
+      ],
+      "scalar_leading_coefficient_error_by_radius": [
+        0.004359539954497334,
+        0.00221069266752795,
+        0.001120832672827858,
+        0.0005709218037233885,
+        0.0002922118061613136,
+        0.00015005569925055466,
+        7.720567520425568e-05,
+        3.976563178164326e-05,
+        2.0493311336433964e-05
+      ],
+      "fitted_unwanted_inverse_radius_coefficient_linf": 3.948443849386345e-09,
+      "note": "Bounded-correction and unwanted 1/r diagnostics, not a finite-radius acceptance proof; no Neumann condition is imposed."
+    },
+    {
+      "puncture": 1,
+      "radii": [
+        0.002,
+        0.001031338537721246,
+        0.0005318295896944989,
+        0.00027424817567620735,
+        0.0001414213562373095,
+        7.29266473721711e-05,
+        3.7606030930863934e-05,
+        1.9392274474868577e-05,
+        1e-05
+      ],
+      "max_abs_u_by_radius": [
+        0.01699340527665072,
+        0.013919740389916058,
+        0.01238837458376807,
+        0.011443852247047914,
+        0.010896183432279827,
+        0.01064424771456629,
+        0.010539217624113917,
+        0.010495194888108017,
+        0.010475783179344944
+      ],
+      "max_abs_r_u_by_radius": [
+        3.398681055330144e-05,
+        1.4355964699195392e-05,
+        6.588504171867131e-06,
+        3.1384556014609565e-06,
+        1.5409530388035152e-06,
+        7.76249299622214e-07,
+        3.963381439595343e-07,
+        2.0352569993742826e-07,
+        1.0475783179344944e-07
+      ],
+      "max_abs_r2_normal_du_by_radius": [
+        1.06893525418673e-05,
+        3.398356353312311e-06,
+        9.178843102373619e-07,
+        3.0801674080159477e-07,
+        7.944220675983786e-08,
+        1.7436660651831035e-08,
+        6.092285252599723e-09,
+        2.019281483854965e-09,
+        5.994424405403281e-10
+      ],
+      "scalar_leading_coefficient_error_by_radius": [
+        0.004350623441641468,
+        0.002208187297188753,
+        0.0011202446876429455,
+        0.0005707662573974578,
+        0.00029216411260961014,
+        0.0001500411095899292,
+        7.720138958800145e-05,
+        3.9764402953621283e-05,
+        2.0492958556977275e-05
+      ],
+      "fitted_unwanted_inverse_radius_coefficient_linf": 4.013361887847904e-09,
+      "note": "Bounded-correction and unwanted 1/r diagnostics, not a finite-radius acceptance proof; no Neumann condition is imposed."
+    }
+  ],
+  "scri": {
+    "outer_robin_linf": 5.018208071305708e-13,
+    "phi_minus_one_linf": 0.0,
+    "phi_gradient_linf": 0.0,
+    "phi_hessian_linf": 0.0,
+    "null_normal_linf": 2.220446049250313e-16,
+    "leading_umbilic_shear_linf": 2.220446049250313e-16,
+    "Ahat_trace_linf": 2.2737367544323206e-13,
+    "Ahat_linf": 28.888078783420497,
+    "W_linf": 198.73443748065375,
+    "outer_w_min": -1.839677944185272,
+    "outer_w_max": -1.3666331847227229,
+    "note": "Actual solved angular data. Production tensor-pole/clock/D compatibility is a separate audit; no Bondi-mass formula is assumed here."
+  },
+  "angular_content": {
+    "lmax": 10,
+    "radii": [
+      0.31,
+      0.447,
+      0.757,
+      0.985,
+      1.0
+    ],
+    "scalar_quantity": [
+      "phi",
+      "phi",
+      "phi",
+      "outer_w",
+      "outer_w"
+    ],
+    "scalar_power_by_l": [
+      [
+        55.47002223953838,
+        9.351906396912977e-11,
+        0.0053189294089936836,
+        2.1127556217690424e-11,
+        0.0005330274273900594,
+        4.324000814808658e-12,
+        1.9641324901364314e-05,
+        7.131411454615591e-12,
+        6.938166379321318e-06,
+        8.400099710860725e-12,
+        2.846927034366579e-06
+      ],
+      [
+        53.84812256990467,
+        2.0511582477666152e-10,
+        0.0011589575710334588,
+        2.0114999789688344e-10,
+        6.0616236117488685e-06,
+        2.3315591889376065e-12,
+        0.000474188897492883,
+        3.725009877839079e-13,
+        5.773974137222014e-06,
+        3.826646627665655e-13,
+        2.2983411594054195e-05
+      ],
+      [
+        27.437596688140566,
+        2.4805802344434016e-11,
+        9.093145204250341e-06,
+        7.891094930384596e-12,
+        7.445504007817053e-08,
+        1.0892557067611236e-30,
+        4.044931519750809e-30,
+        1.3541901349910788e-29,
+        2.4242826019725043e-29,
+        5.933345497881251e-30,
+        4.516703557989249e-29
+      ],
+      [
+        38.804910264946294,
+        1.4955321938494414e-06,
+        0.2863144439729277,
+        1.4404144739345214e-07,
+        0.00010516848104095102,
+        1.9458064367420625e-30,
+        6.553790060149122e-30,
+        1.5945910714486544e-29,
+        3.5056352359295346e-29,
+        9.677413414614265e-30,
+        6.365181415879894e-29
+      ],
+      [
+        35.44813171789591,
+        1.366034255860319e-06,
+        0.2614821378392235,
+        1.3152011282203974e-07,
+        9.600333193025067e-05,
+        2.575637332217119e-30,
+        6.012326915609065e-30,
+        1.5625813810412595e-29,
+        3.129711732778711e-29,
+        8.683768680700478e-30,
+        6.081595285317559e-29
+      ]
+    ],
+    "vector_power_by_l": [
+      [
+        9.699911664221038e-06,
+        39.86919791487234,
+        2.67331223873008e-07,
+        0.027470182130732067,
+        1.0056683893984534e-06,
+        0.0015737638017200139,
+        1.7188686632128468e-06,
+        0.00020033677011775552,
+        2.5106587526068977e-06,
+        2.79170465981886e-05,
+        3.2243741256674667e-06
+      ],
+      [
+        1.0309260386676755e-05,
+        81.3154792080052,
+        7.150065173127121e-07,
+        0.0431764707047625,
+        6.291475016118061e-08,
+        4.7797181092573544e-05,
+        5.70840138571445e-08,
+        7.320371671449452e-06,
+        9.416072788893386e-08,
+        7.21182950632252e-07,
+        1.3775766214723373e-07
+      ],
+      [
+        6.713006599088025e-06,
+        231.00758163559885,
+        4.08830752189598e-06,
+        0.5035031596310805,
+        2.030509877604391e-07,
+        5.573319720576968e-29,
+        5.403666833810185e-29,
+        1.2473064443595016e-28,
+        7.357214249826999e-29,
+        2.6766488613669904e-28,
+        7.758117808350634e-29
+      ],
+      [
+        2.5564533674636194e-08,
+        488439.10066477535,
+        2.4625511234152085e-08,
+        0.0038727361635810895,
+        1.8576949236080092e-09,
+        1.1240724217986233e-25,
+        1.2897781143721743e-25,
+        2.163633485704964e-25,
+        1.61181051171621e-25,
+        5.657728508888485e-25,
+        1.5502942746581999e-25
+      ],
+      [
+        1.2764502614125423e-26,
+        501853.5455697534,
+        4.625830662760944e-26,
+        2.0226929539651355e-24,
+        1.54307596782309e-26,
+        1.3147702186663451e-25,
+        1.1350414525087043e-25,
+        2.0865615940663337e-25,
+        1.7468752477350386e-25,
+        7.001907503880445e-25,
+        1.4182968296080744e-25
+      ]
+    ],
+    "radial_Ahat_power_by_l": [
+      [
+        0.0347254301754492,
+        0.0009933801039231141,
+        38.526291465563226,
+        0.0018016782428056284,
+        42.14966372122548,
+        0.0019039771323254438,
+        19.245267009715263,
+        0.0010331194169054963,
+        6.6910393359888385,
+        0.00036016024611521945,
+        2.2041395808535307
+      ],
+      [
+        0.0017849615850409697,
+        0.006909939370416873,
+        8.507061445825563,
+        0.013791751681663102,
+        0.260088670688155,
+        0.015131882653742237,
+        0.015662033345369218,
+        0.013289153756962331,
+        0.00034908941287258385,
+        0.010537935849492273,
+        0.0013138209191195583
+      ],
+      [
+        0.31533920077305844,
+        2.6800341205208015e-06,
+        4.117144695471038,
+        7.153378816027842e-06,
+        0.030930633469638466,
+        8.672492111468548e-10,
+        8.414424315568188e-30,
+        3.806569732435821e-30,
+        1.3235132317362368e-29,
+        4.451697380701344e-30,
+        1.99845706114551e-29
+      ],
+      [
+        10047.923343143533,
+        0.0003826809503429921,
+        70.79073278754407,
+        3.3823511874128524e-05,
+        0.029703180786168744,
+        2.8314627728745616e-10,
+        1.777864139455895e-27,
+        7.170794562986227e-27,
+        1.0061777317993131e-26,
+        1.4770667820100164e-27,
+        1.4448982895368973e-26
+      ],
+      [
+        9176.85133319259,
+        0.00035170987410032485,
+        65.16093913783865,
+        3.112890657973252e-05,
+        0.02918181639778728,
+        2.8196758646648515e-10,
+        6.0349555701040164e-27,
+        1.7159560468642826e-26,
+        2.653335096591689e-26,
+        2.1556958681521792e-26,
+        5.754776011556125e-26
+      ]
+    ],
+    "solved_shell_lmax": 4,
+    "phi_or_w_relative_power_above_solved_lmax": [
+      5.304363921780729e-07,
+      9.339800235185594e-06,
+      3.426658148241373e-30,
+      3.397967835565015e-30,
+      3.500745656313517e-30
+    ],
+    "note": "Angular projection is a diagnostic only; no averaging enters the fields or constraints."
+  },
+  "inner_angular_content": {
+    "puncture": 0,
+    "radii": [
+      0.007,
+      0.01,
+      0.025,
+      0.035
+    ],
+    "solved_mmax": 4,
+    "observer_azimuth_points": 41,
+    "H_power_by_abs_m": [
+      [
+        0.16222466428411045,
+        1.0079643005903684e-08,
+        8.739344675440731e-05,
+        6.321189570383474e-11,
+        5.346341457529576e-08,
+        6.125281660127918e-11,
+        5.543757848468584e-09,
+        3.1866398386581743e-13,
+        2.7292889320619158e-17,
+        8.086678939550804e-16,
+        4.217539668123671e-15,
+        2.376814705344349e-17,
+        2.1970247350620126e-17,
+        1.842179628343915e-17,
+        6.7337371999532534e-18,
+        2.2037226150048943e-18,
+        1.0176164902229131e-17,
+        4.114375147020093e-19,
+        4.256091916616415e-18,
+        1.1547304921179453e-18,
+        1.073572517471185e-18
+      ],
+      [
+        0.5332470019762745,
+        8.393716725734166e-09,
+        0.0002453920809520109,
+        1.1965905323851522e-10,
+        9.541212135513923e-08,
+        2.4088445390095427e-10,
+        7.340281601492395e-08,
+        1.1733854429775657e-12,
+        8.590774089390278e-12,
+        2.6230525144780244e-15,
+        1.6191285909553328e-16,
+        6.460848737029538e-18,
+        7.083457071240517e-18,
+        2.7669373394972895e-18,
+        6.160557993328296e-18,
+        1.3969342007962781e-18,
+        2.9523710215690874e-19,
+        1.1713462542713556e-18,
+        4.690215380595273e-18,
+        2.1506390045878137e-18,
+        2.3965738050499793e-18
+      ],
+      [
+        1.6905160811763966,
+        1.2318647857465756e-09,
+        0.0007694622005018411,
+        6.785031660400779e-14,
+        7.53702861859327e-08,
+        4.2394784151669133e-11,
+        7.702109380166209e-13,
+        5.846863629096801e-14,
+        2.015238311041188e-14,
+        4.388701827695124e-17,
+        3.2225237377930144e-17,
+        1.6926764010946712e-16,
+        1.2512701747988949e-17,
+        3.623713470951503e-17,
+        7.286865464629968e-17,
+        2.84951829627415e-17,
+        1.117794146624656e-16,
+        9.474210353630663e-18,
+        8.188131469471904e-17,
+        8.240378906273787e-17,
+        9.288103099628476e-17
+      ],
+      [
+        0.181660631775916,
+        2.150205666205189e-11,
+        2.4573501270314076e-05,
+        2.4440515964149743e-14,
+        1.1888010654353153e-09,
+        3.831029422109093e-12,
+        3.297073422780402e-11,
+        3.0299802366089472e-15,
+        5.644270074667599e-16,
+        4.641192838535089e-17,
+        3.276534227335815e-17,
+        9.661124549864545e-17,
+        1.7043540300306084e-16,
+        1.1491523594500362e-16,
+        2.430810062789749e-16,
+        1.9981217122305834e-16,
+        3.483119767709916e-17,
+        7.003289776926978e-17,
+        4.4258178453474543e-16,
+        9.518981455495178e-18,
+        1.7649509277387888e-16
+      ]
+    ],
+    "M_covector_power_by_abs_m": [
+      [
+        14.444830348528376,
+        4.5991941754797185,
+        6.976954649670985,
+        4.333895174665246e-06,
+        0.005683446359089423,
+        0.0009118507126476865,
+        0.0007682567041499093,
+        7.720089115253748e-06,
+        5.348954500697986e-06,
+        1.9593607901629604e-08,
+        1.3065488449394629e-08,
+        3.0988854028652094e-11,
+        2.0414239530578526e-11,
+        3.736172318304829e-14,
+        2.451793962204632e-14,
+        3.773629938487214e-17,
+        2.4655100624933635e-17,
+        3.506073023794435e-20,
+        1.767917436370486e-20,
+        8.923593581986305e-22,
+        2.9822522873771495e-22
+      ],
+      [
+        226.21961396896884,
+        148.58381049071048,
+        41.0209283340792,
+        0.1561893475995167,
+        0.03293422128250274,
+        0.00037825271801331534,
+        0.0001905484321191337,
+        6.411793892303217e-06,
+        2.995634902378435e-06,
+        1.6508582646358727e-08,
+        7.918191102435643e-09,
+        2.4494972765487083e-11,
+        1.203708504649923e-11,
+        2.710699684491478e-14,
+        1.3571874182476395e-14,
+        2.501608962231985e-17,
+        1.2655556837063478e-17,
+        1.9724058398994277e-20,
+        1.0112857453907549e-20,
+        3.019689291047337e-22,
+        2.0857621552416418e-22
+      ],
+      [
+        0.31206868377575314,
+        0.778446399411614,
+        0.2548656721569536,
+        0.0009429940897957276,
+        0.00027509615238430115,
+        1.3818831362050871e-05,
+        4.1948469719625855e-06,
+        1.4383255402972522e-08,
+        5.635468777040915e-09,
+        7.907654563900499e-12,
+        3.386655597761049e-12,
+        2.956574821486659e-15,
+        1.3247375987953746e-15,
+        8.636990443395407e-19,
+        4.248217751360292e-19,
+        4.299519188883177e-22,
+        3.450619337520435e-22,
+        3.6884294322751235e-22,
+        1.8248232166405154e-22,
+        1.2770489242217803e-22,
+        1.5452807718329465e-22
+      ],
+      [
+        2.636130341307008e-05,
+        0.013624948947468763,
+        0.08495752798233638,
+        4.400988116764566e-06,
+        1.8910613895998569e-06,
+        1.795330687515286e-07,
+        1.2674730974745213e-10,
+        2.627558789294153e-10,
+        3.4016423511172395e-11,
+        7.533164127692573e-14,
+        1.3925326448750623e-14,
+        1.287366032501702e-17,
+        2.7211683639603816e-18,
+        1.8163962574782897e-21,
+        7.2812020662718e-22,
+        2.6708591415893095e-22,
+        9.28961328051764e-22,
+        4.2610224281910265e-22,
+        7.152255064172686e-22,
+        3.9508642030087025e-23,
+        3.27518312960504e-22
+      ]
+    ],
+    "H_relative_power_above_solved_mmax": [
+      3.453429252831261e-08,
+      1.3805903092896764e-07,
+      2.5568945605914258e-11,
+      2.025866401209552e-10
+    ],
+    "M_relative_power_above_solved_mmax": [
+      6.50524720099382e-05,
+      1.3899363155786382e-06,
+      1.3391862699826992e-05,
+      1.8248350808755247e-06
+    ],
+    "H_linf_by_radius": [
+      0.416309986582589,
+      0.753345145268387,
+      1.3397190004945614,
+      0.4332485357015674
+    ],
+    "M_covector_linf_by_radius": [
+      6.7460802385374254,
+      20.762133305844774,
+      1.2999532823761348,
+      0.29961193452217416
+    ],
+    "H_observer_halving_difference_by_radius": [
+      3.9168037657688615e-07,
+      2.802023209014237e-07,
+      8.000649254213954e-08,
+      1.488470181554291e-07
+    ],
+    "M_observer_halving_difference_by_radius": [
+      6.273644620691243e-06,
+      1.369009571661195e-05,
+      5.829716942518104e-08,
+      3.2586712994664424e-08
+    ],
+    "correction_fourier_tail_linf_by_radius": [
+      4.716074529299385e-16,
+      2.6953674673824976e-16,
+      4.952645836359461e-15,
+      1.5158258614065052e-14
+    ],
+    "note": "Physical constraints evaluated independently before Fourier projection. High-m constraint power with tiny correction tail diagnoses unresolved nonlinear/angular content; it alone does not prove aliasing is the only source."
+  },
+  "elapsed_seconds": 6.259362958,
+  "observer_source_sha256": {
+    "validation/hyperboloidal/validate_binary.py": "55245b527360d57fd5693257f33bb7bc74ec02a8039ef611de7174c4d77593af",
+    "python/hyperboloidal_binary_sampler.py": "14b92781f3d23175204de1a60cc8062437460e23c933f2b7113f6888fe025728",
+    "python/hyperboloidal_curved_verify.py": "a82890bc2f985c0a35bdb625b8c662c957b0306e40a40ffc285c70b396a437d4"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "returncode": 0,
+  "seconds": 257.019153959,
+  "command": [
+    "/Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/bin/python",
+    "-m",
+    "hyperboloidal_fastflow",
+    "--solution",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-scalar-window-01/solution.npz",
+    "--output",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-scalar-window-01/fastflow-diagnostic-01",
+    "--lmax",
+    "8",
+    "--ntheta",
+    "12",
+    "--iterations",
+    "300",
+    "--seconds",
+    "120"
+  ]
+}

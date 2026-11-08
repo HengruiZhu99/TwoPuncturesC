@@ -1,0 +1,450 @@
+"""Finite two-focus spectral patch, without an asymptotically flat factor.
+
+The two foci are at ``(+/- b, 0, 0)``.  Open Chebyshev points cover the
+entire spheroid except coordinate endpoints: no finite ball is excised.
+Unknowns are nodal values of P_m(s, z), with each physical mode equal to
+``[sqrt(t)*sqrt(1-eta**2)]**abs(m) P_m F_m(phi)``.  Both sine and cosine
+modes are present.  The complete power is retained for every m, without
+the optional native C2 cap.  This basis is regular on the ordinary axis;
+it does NOT establish the appropriate puncture Frobenius class.  In
+particular a boosted curved seed may require an additional singular vector
+ansatz, which must be supplied by the constraint formulation.
+
+Coefficient shape is (radial_points, polar_points, 2*mmax+1, ...).
+Cartesian component axes precede the final derivative axes in returned
+jets.  Values use flattened physical collocation nodes.  Boundary rows are
+tau rows evaluated on the exact outer spheroid, not on the last root.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+from scipy import sparse
+from scipy.sparse.linalg import splu
+
+
+def _roots(n, lower, upper):
+    if not isinstance(n, (int, np.integer)) or n < 4:
+        raise ValueError("each meridional direction needs at least four points")
+    theta = np.pi * (np.arange(n) + .5) / n
+    x = lower + .5 * (upper-lower) * (1-np.cos(theta))
+    weights = (-1.)**np.arange(n) * np.sin(theta)
+    dx = x[:, None]-x[None, :]
+    np.fill_diagonal(dx, 1.)
+    first = weights[None, :]/weights[:, None]/dx
+    np.fill_diagonal(first, 0.)
+    np.fill_diagonal(first, -np.sum(first, axis=1))
+    # Analytic second-derivative identity avoids multiplying two rounded D's.
+    second = 2*first*(np.diag(first)[:, None]-1/dx)
+    np.fill_diagonal(second, 0.)
+    np.fill_diagonal(second, -np.sum(second, axis=1))
+    return x, weights, first, second
+
+
+def _interpolation(nodes, weights, points):
+    points = np.asarray(points, dtype=float).reshape(-1)
+    delta = points[:, None]-nodes[None, :]
+    exact = delta == 0
+    safe = np.where(exact, 1., delta)
+    rows = weights[None, :]/safe
+    hit = np.any(exact, axis=1)
+    rows[hit] = exact[hit]
+    rows /= np.sum(rows, axis=1)[:, None]
+    return rows
+
+
+def _finite_difference(nodes):
+    """Three-point local polynomial matrices, including one-sided endpoints."""
+    n = len(nodes)
+    first, second = sparse.lil_matrix((n, n)), sparse.lil_matrix((n, n))
+    for i in range(n):
+        index = np.arange(max(0, min(i-1, n-3)), max(0, min(i-1, n-3))+3)
+        delta = nodes[index]-nodes[i]
+        vandermonde = np.vstack((np.ones(3), delta, delta**2))
+        first[i, index] = np.linalg.solve(vandermonde, [0., 1., 0.])
+        second[i, index] = np.linalg.solve(vandermonde, [0., 0., 2.])
+    return first.tocsr(), second.tocsr()
+
+
+class ProlatePunctureGrid:
+    """Two-focus finite spheroid and its Cartesian differential operators.
+
+    ``transverse_radius`` is the minor semiaxis of the outer spheroid; its
+    major semiaxis is sqrt(transverse_radius**2+b**2).  An overlapping
+    exterior spherical shell must start at a radius strictly between b and
+    transverse_radius.  The patch has no compactified-infinity assumption.
+
+    The optional native-style focus map is
+    t=tmax*lambda*s/(1-(1-lambda)*s), eta=tanh(k*z)/tanh(k), with s in [0,1]
+    and z in [-1,1]. Defaults (lambda,k)=(1,0) retain the original linear
+    map. The native choice (.2,2) concentrates the foci, but also steepens
+    smooth fields in computational coordinates; it requires a separate
+    resolution check and is never selected implicitly.
+    """
+
+    def __init__(self, b, transverse_radius=.5, radial_points=24,
+                 polar_points=32, mmax=6, azimuth_points=None,
+                 radial_stretch=1., polar_stretch=0.):
+        if not np.isfinite(b) or b <= 0:
+            raise ValueError("positive finite focal distance b required")
+        if not np.isfinite(transverse_radius) or transverse_radius <= 0:
+            raise ValueError("positive finite transverse radius required")
+        if not isinstance(mmax, (int, np.integer)) or mmax < 0:
+            raise ValueError("mmax must be a nonnegative integer")
+        if not np.isfinite(radial_stretch) or radial_stretch <= 0:
+            raise ValueError("radial_stretch must be positive and finite")
+        if not np.isfinite(polar_stretch) or polar_stretch < 0 or polar_stretch > 6:
+            raise ValueError("polar_stretch must be finite in [0,6]")
+        self.radial_stretch, self.polar_stretch = float(radial_stretch), float(polar_stretch)
+        self.b, self.transverse_radius = float(b), float(transverse_radius)
+        self.major_radius = np.hypot(b, transverse_radius)
+        xi_outer = self.major_radius/self.b
+        self.tmax = (xi_outer-1)/(xi_outer+1)
+        self.radial_coordinate, self.tw, self.Ds, self.Dss = _roots(radial_points, 0., 1.)
+        self.polar_coordinate, self.ew, self.Dz, self.Dzz = _roots(polar_points, -1., 1.)
+        self.t, ts, tss = self._radial_map(self.radial_coordinate)
+        self.eta, ez, ezz = self._polar_map(self.polar_coordinate)
+        self.Dt = self.Ds/ts[:, None]
+        self.Dtt = self.Dss/ts[:, None]**2-tss[:, None]*self.Ds/ts[:, None]**3
+        self.De = self.Dz/ez[:, None]
+        self.Dee = self.Dzz/ez[:, None]**2-ezz[:, None]*self.Dz/ez[:, None]**3
+        self.modes = (0,) + tuple(v for m in range(1, mmax+1) for v in (m, -m))
+        self.exponents = tuple(abs(m) for m in self.modes)
+        self.nm = 2*mmax+1
+        if azimuth_points is None:
+            azimuth_points = self.nm
+        if not isinstance(azimuth_points, (int, np.integer)) or azimuth_points < self.nm:
+            raise ValueError("azimuth_points must be an integer at least 2*mmax+1")
+        self.nphi = int(azimuth_points)
+        self.phi = 2*np.pi*np.arange(self.nphi)/self.nphi
+        self.fourier = np.ones((self.nphi, self.nm))
+        for k, m in enumerate(self.modes[1:], 1):
+            self.fourier[:, k] = np.sqrt(2)*(np.cos(m*self.phi) if m > 0 else np.sin(-m*self.phi))
+        self.coefficient_shape = (radial_points, polar_points, self.nm)
+        self.point_shape = (radial_points, polar_points, self.nphi)
+        self.npoints = int(np.prod(self.point_shape))
+        tt, ee, pp = np.meshgrid(self.t, self.eta, self.phi, indexing="ij")
+        self.xyz = self._forward(tt, ee, pp).reshape(-1, 3)
+        ee, pp = np.meshgrid(self.eta, self.phi, indexing="ij")
+        self.outer_xyz = self._forward(self.tmax, ee, pp).reshape(-1, 3)
+        self.outer_weights = _interpolation(self.radial_coordinate, self.tw, [1.])[0]
+        self._coordinates = self._coordinate_jets(self.xyz)
+        self._basis = self._basis_jets(self.xyz, self._coordinates)
+        self.mode_factors = np.sqrt(self.t[:, None, None]*(1-self.eta[None, :, None]**2))**np.array(self.exponents)[None, None, :]
+        self._preconditioners = {}
+
+    def _radial_map(self, s):
+        """Finite native-style Mobius map t=tmax*lambda*s/(1-(1-lambda)s)."""
+        lam = self.radial_stretch
+        denominator = 1-(1-lam)*s
+        return (self.tmax*lam*s/denominator, self.tmax*lam/denominator**2,
+                2*self.tmax*lam*(1-lam)/denominator**3)
+
+    def _polar_map(self, z):
+        k = self.polar_stretch
+        if k == 0:
+            return z, np.ones_like(z), np.zeros_like(z)
+        tanh = np.tanh(k*z)
+        first = k*(1-tanh*tanh)/np.tanh(k)
+        return tanh/np.tanh(k), first, -2*k*tanh*first
+
+    def _forward(self, t, eta, phi):
+        xi = (1+t)/(1-t)
+        rho = 2*self.b*np.sqrt(t)*np.sqrt(1-eta**2)/(1-t)
+        return np.stack(np.broadcast_arrays(self.b*xi*eta, rho*np.cos(phi), rho*np.sin(phi)), axis=-1)
+
+    def _coordinate_jets(self, xyz):
+        xyz = np.asarray(xyz, dtype=float).reshape(-1, 3)
+        distance, gradient, hessian = [], [], []
+        for center in (self.b, -self.b):
+            delta = xyz-np.array([center, 0., 0.])
+            radius = np.linalg.norm(delta, axis=1)
+            if np.any(radius == 0):
+                raise ValueError("Cartesian jets are undefined at a puncture focus")
+            normal = delta/radius[:, None]
+            distance.append(radius)
+            gradient.append(normal)
+            hessian.append((np.eye(3)-normal[:, :, None]*normal[:, None, :])/radius[:, None, None])
+        xi = np.maximum(1., (distance[0]+distance[1])/(2*self.b))
+        eta = np.clip((distance[1]-distance[0])/(2*self.b), -1., 1.)
+        gx = (gradient[0]+gradient[1])/(2*self.b)
+        ge = (gradient[1]-gradient[0])/(2*self.b)
+        hx = (hessian[0]+hessian[1])/(2*self.b)
+        he = (hessian[1]-hessian[0])/(2*self.b)
+        t = (xi-1)/(xi+1)
+        dt = 2/(xi+1)**2
+        ddt = -4/(xi+1)**3
+        gt = dt[:, None]*gx
+        ht = dt[:, None, None]*hx+ddt[:, None, None]*gx[:, :, None]*gx[:, None, :]
+        lam = self.radial_stretch
+        denominator = lam+(1-lam)*t/self.tmax
+        s = (t/self.tmax)/denominator
+        st = lam/(self.tmax*denominator**2)
+        stt = -2*lam*(1-lam)/(self.tmax**2*denominator**3)
+        gs = st[:, None]*gt
+        hs = st[:, None, None]*ht+stt[:, None, None]*gt[:, :, None]*gt[:, None, :]
+        k = self.polar_stretch
+        if k == 0:
+            return s, eta, gs, ge, hs, he
+        T = np.tanh(k)
+        denominator = 1-T*T*eta*eta
+        z = np.arctanh(T*eta)/k
+        ze = T/(k*denominator)
+        zee = 2*T**3*eta/(k*denominator**2)
+        gz = ze[:, None]*ge
+        hz = ze[:, None, None]*he+zee[:, None, None]*ge[:, :, None]*ge[:, None, :]
+        return s, z, gs, gz, hs, hz
+
+    def _basis_jets(self, xyz, coordinate):
+        """Solid cylindrical harmonics avoid any 1/rho on the ordinary axis."""
+        s, _, gs, _, hs, _ = coordinate
+        t, ts, tss = self._radial_map(s)
+        gt = ts[:, None]*gs
+        ht = ts[:, None, None]*hs+tss[:, None, None]*gs[:, :, None]*gs[:, None, :]
+        z = xyz[:, 1]+1j*xyz[:, 2]
+        ez = np.array([0., 1., 1j])
+        value = np.ones((len(xyz), self.nm))
+        grad = np.zeros((len(xyz), self.nm, 3))
+        hess = np.zeros((len(xyz), self.nm, 3, 3))
+        q = (1-t)/(2*self.b)
+        for k, mode in enumerate(self.modes[1:], 1):
+            m = abs(mode)
+            exponent = self.exponents[k]
+            a = q**exponent
+            at = -exponent*q**(exponent-1)/(2*self.b)
+            att = np.zeros_like(q) if exponent == 1 else exponent*(exponent-1)*q**(exponent-2)/(4*self.b**2)
+            ag = at[:, None]*gt
+            ah = at[:, None, None]*ht+att[:, None, None]*gt[:, :, None]*gt[:, None, :]
+            p = z**m
+            pg = m*z[:, None]**(m-1)*ez[None, :]
+            ph = np.zeros((len(xyz), 3, 3), dtype=complex) if m == 1 else m*(m-1)*z[:, None, None]**(m-2)*ez[None, :, None]*ez[None, None, :]
+            v = a*p
+            g = a[:, None]*pg+p[:, None]*ag
+            h = a[:, None, None]*ph+p[:, None, None]*ah+ag[:, :, None]*pg[:, None, :]+pg[:, :, None]*ag[:, None, :]
+            part = np.real if mode > 0 else np.imag
+            value[:, k], grad[:, k], hess[:, k] = np.sqrt(2)*part(v), np.sqrt(2)*part(g), np.sqrt(2)*part(h)
+        return value, grad, hess
+
+    def _checked(self, coefficients):
+        coefficients = np.asarray(coefficients, dtype=float)
+        if coefficients.shape[:3] != self.coefficient_shape:
+            raise ValueError(f"coefficient leading shape must be {self.coefficient_shape}")
+        if not np.all(np.isfinite(coefficients)):
+            raise ValueError("coefficients must be finite")
+        return coefficients, coefficients.shape[3:]
+
+    def _partials(self, coefficients):
+        c, _ = self._checked(coefficients)
+        c = c.reshape(self.coefficient_shape+(-1,))
+        # Difference form annihilates constants exactly in each direction.
+        ct = np.einsum("ij,jkmc->ikmc", self.Ds, c-c[:1], optimize=False)
+        ce = np.einsum("jk,ikmc->ijmc", self.Dz, c-c[:, :1], optimize=False)
+        ctt = np.einsum("ij,jkmc->ikmc", self.Dss, c-c[:1], optimize=False)
+        cee = np.einsum("jk,ikmc->ijmc", self.Dzz, c-c[:, :1], optimize=False)
+        cte = np.einsum("ij,jkmc->ikmc", self.Ds, ce-ce[:1], optimize=False)
+        return c, ct, ce, ctt, cte, cee
+
+    coefficient_partials = _partials
+
+    @staticmethod
+    def _assemble(partials, coordinate, basis, trailing):
+        _, _, gt, ge, ht, he = coordinate
+        bv, bg, bh = basis
+        n, nm, nc = partials[0].shape
+        value, grad, hess = np.zeros((n, nc)), np.zeros((n, nc, 3)), np.zeros((n, nc, 3, 3))
+        for m in range(nm):
+            p, pt, pe, ptt, pte, pee = (a[:, m] for a in partials)
+            pg = pt[:, :, None]*gt[:, None, :]+pe[:, :, None]*ge[:, None, :]
+            ph = (pt[:, :, None, None]*ht[:, None]+pe[:, :, None, None]*he[:, None]
+                  +ptt[:, :, None, None]*(gt[:, :, None]*gt[:, None, :])[:, None]
+                  +pee[:, :, None, None]*(ge[:, :, None]*ge[:, None, :])[:, None]
+                  +pte[:, :, None, None]*(gt[:, :, None]*ge[:, None, :]+ge[:, :, None]*gt[:, None, :])[:, None])
+            value += bv[:, m, None]*p
+            grad += bv[:, m, None, None]*pg+p[:, :, None]*bg[:, m, None]
+            hess += (bv[:, m, None, None, None]*ph+p[:, :, None, None]*bh[:, m, None]
+                     +bg[:, m, None, :, None]*pg[:, :, None, :]+pg[:, :, :, None]*bg[:, m, None, None, :])
+        return {"values": value.reshape((n,)+trailing), "gradient": grad.reshape((n,)+trailing+(3,)),
+                "hessian": hess.reshape((n,)+trailing+(3, 3))}
+
+    def field_jets(self, coefficients):
+        """Physical Cartesian jets on all collocation points; no projection."""
+        c, trailing = self._checked(coefficients)
+        partials = [np.repeat(a[:, :, None], self.nphi, axis=2).reshape(self.npoints, self.nm, -1) for a in self._partials(c)]
+        return self._assemble(partials, self._coordinates, self._basis, trailing)
+
+    def evaluate(self, coefficients):
+        c, trailing = self._checked(coefficients)
+        c = c.reshape(self.coefficient_shape+(-1,))
+        basis = self._basis[0].reshape(self.point_shape+(self.nm,))
+        values = np.einsum("ijkm,ijmc->ijkc", basis, c, optimize=False)
+        return values.reshape((self.npoints,)+trailing)
+
+    def project(self, values):
+        """Fourier transform of physical rows, WITHOUT dividing axis factors.
+
+        This maps residual rows into the coefficient ordering; it is not the
+        inverse of evaluate.  Use fit_values for a physical field's unknowns.
+        """
+        v = np.asarray(values, dtype=float)
+        if v.shape[0] != self.npoints:
+            raise ValueError("physical values need npoints as their first axis")
+        trailing = v.shape[1:]
+        v = v.reshape(self.point_shape+(-1,))
+        anchor = v[:, :, 0]
+        c = np.einsum("km,ijkc->ijmc", self.fourier/self.nphi, v-anchor[:, :, None], optimize=False)
+        c[:, :, 0] += anchor
+        return c.reshape(self.coefficient_shape+trailing)
+
+    def fit_values(self, values):
+        """Convert physical values into modal P; use cautiously near axes."""
+        c = self.project(values)
+        factor = self.mode_factors
+        return c/factor.reshape(factor.shape+(1,)*(c.ndim-3))
+
+    def inverse_project(self, residual_coefficients):
+        """Evaluate physical Fourier rows; inverse on the retained subspace.
+
+        With azimuthal oversampling, project(inverse_project(c)) == c, while
+        inverse_project(project(v)) intentionally removes unresolved modes.
+        There is no axis regularity factor in this residual-row operation.
+        """
+        c, trailing = self._checked(residual_coefficients)
+        values = np.einsum("km,ijmc->ijkc", self.fourier, c.reshape(self.coefficient_shape+(-1,)), optimize=False)
+        return values.reshape((self.npoints,)+trailing)
+
+    def plan(self, xyz):
+        """Cache an interface-sized arbitrary point set for repeated sampling."""
+        return ProlateSamplingPlan(self, xyz)
+
+    def sample(self, coefficients, xyz, chunk_size=1024, partials=None):
+        """Cartesian jets with bounded memory and optional fixed-state cache.
+
+        ``partials=coefficient_partials(coefficients)`` can be reused across
+        arbitrary point sets for a fixed solved state. Refresh it whenever
+        the coefficients change; no implicit mutable state cache is used.
+        """
+        c, trailing = self._checked(coefficients)
+        xyz = np.asarray(xyz, dtype=float)
+        if xyz.ndim != 2 or xyz.shape[1] != 3 or not np.all(np.isfinite(xyz)):
+            raise ValueError("sample points must be finite with shape (n,3)")
+        if not isinstance(chunk_size, (int, np.integer)) or chunk_size <= 0:
+            raise ValueError("chunk_size must be a positive integer")
+        if partials is None:
+            partials = self._partials(c)
+        output = {"values": np.empty((len(xyz),)+trailing), "gradient": np.empty((len(xyz),)+trailing+(3,)),
+                  "hessian": np.empty((len(xyz),)+trailing+(3, 3))}
+        for start in range(0, len(xyz), chunk_size):
+            rows = slice(start, start+chunk_size)
+            part = self.plan(xyz[rows]).from_partials(partials, trailing)
+            for key in output:
+                output[key][rows] = part[key]
+        return output
+
+    def outer_values(self, coefficients):
+        """Values on the exact outer spheroid, preserving component axes."""
+        c, trailing = self._checked(coefficients)
+        endpoint = np.einsum("i,ijmc->jmc", self.outer_weights, c.reshape(self.coefficient_shape+(-1,)), optimize=False)
+        q = np.sqrt(self.tmax*(1-self.eta**2))
+        basis = self.fourier[None, :, :]*q[:, None, None]**np.array(self.exponents)[None, None, :]
+        endpoint_values = np.einsum("jkm,jmc->jkc", basis, endpoint, optimize=False)
+        return endpoint_values.reshape((len(self.outer_xyz),)+trailing)
+
+    def replace_outer_rows(self, residual, coefficients, outer_values):
+        """Replace one radial root plane with exact-surface Dirichlet tau rows."""
+        c, trailing = self._checked(coefficients)
+        r = np.array(residual, dtype=float, copy=True)
+        if r.shape != (self.npoints,)+trailing:
+            raise ValueError("residual physical point/component shape mismatch")
+        outer_values = np.asarray(outer_values, dtype=float)
+        if outer_values.shape != (len(self.outer_xyz),)+trailing:
+            raise ValueError("outer values point/component shape mismatch")
+        r.reshape(self.point_shape+(-1,))[-1] = (self.outer_values(c)-outer_values).reshape(len(self.eta), self.nphi, -1)
+        return r
+
+    def _build_preconditioner(self, order):
+        nt, ne, _ = self.coefficient_shape
+        dt, dtt = _finite_difference(self.t)
+        de, dee = _finite_difference(self.eta)
+        it, ie = sparse.eye(nt), sparse.eye(ne)
+        exponent = self.exponents[self.modes.index(order)]
+        radial = (sparse.diags(self.t*(1-self.t)**2)@dtt+sparse.diags((exponent+1)*(1-self.t)**2)@dt
+                  +sparse.diags((exponent**2-order**2)*(1-self.t)**2/(4*self.t)))
+        polar = (sparse.diags(1-self.eta**2)@dee+sparse.diags(-2*(exponent+1)*self.eta)@de
+                 +sparse.diags((exponent**2-order**2)/(1-self.eta**2)))
+        operator = sparse.kron(radial, ie)+sparse.kron(it, polar)-exponent*(exponent+1)*sparse.eye(nt*ne)
+        xi = (1+self.t)/(1-self.t)
+        q = np.sqrt(self.t[:, None]*(1-self.eta[None, :]**2))
+        scale = q**exponent/(self.b**2*(xi[:, None]**2-self.eta[None, :]**2))
+        operator = (sparse.diags(scale.reshape(-1))@operator).tolil()
+        for j in range(ne):
+            row = (nt-1)*ne+j
+            operator.rows[row] = list(np.arange(nt)*ne+j)
+            operator.data[row] = list(self.outer_weights*(self.tmax*(1-self.eta[j]**2))**(.5*exponent))
+        return splu(operator.tocsc())
+
+    def laplacian_preconditioner(self, residual_coefficients):
+        """Sparse modal flat-Laplacian inverse for physical Fourier PDE/tau rows.
+
+        This is a preconditioner, not the spectral constraint operator.  It
+        has no symmetry reduction and caches one sparse factor per |m|.
+        """
+        r, trailing = self._checked(residual_coefficients)
+        r = r.reshape(self.coefficient_shape+(-1,))
+        out = np.empty_like(r)
+        for k, mode in enumerate(self.modes):
+            m = abs(mode)
+            if m not in self._preconditioners:
+                self._preconditioners[m] = self._build_preconditioner(m)
+            out[:, :, k] = self._preconditioners[m].solve(r[:, :, k].reshape(-1, r.shape[-1])).reshape(r.shape[0], r.shape[1], -1)
+        return out.reshape(self.coefficient_shape+trailing)
+
+
+class ProlateSamplingPlan:
+    """Reusable value-only and complete-jet interpolation on a finite patch."""
+
+    def __init__(self, grid, xyz):
+        self.grid = grid
+        self.xyz = np.asarray(xyz, dtype=float).copy()
+        if self.xyz.ndim != 2 or self.xyz.shape[1] != 3 or not np.all(np.isfinite(self.xyz)):
+            raise ValueError("sample points must be finite with shape (n,3)")
+        self.coordinate = grid._coordinate_jets(self.xyz)
+        s, z = self.coordinate[:2]
+        if np.any(s < -2e-14) or np.any(s > 1+2e-14) or np.any(np.abs(z)>1+2e-14):
+            raise ValueError("sample lies outside the finite prolate patch")
+        wt, we = _interpolation(grid.radial_coordinate, grid.tw, s), _interpolation(grid.polar_coordinate, grid.ew, z)
+        self.rows = (wt[:, :, None]*we[:, None, :]).reshape(len(self.xyz), -1)
+        self.basis = grid._basis_jets(self.xyz, self.coordinate)
+
+    def _interpolate(self, a, anchored=False):
+        c = a.reshape(-1, a.shape[-2], a.shape[-1])
+        if anchored:
+            anchor = c[0]
+            return anchor+np.einsum("pi,imc->pmc", self.rows, c-anchor, optimize=True)
+        return np.einsum("pi,imc->pmc", self.rows, c, optimize=True)
+
+    def values(self, coefficients, partials=None):
+        c, trailing = self.grid._checked(coefficients)
+        c = c.reshape(self.grid.coefficient_shape+(-1,)) if partials is None else partials[0]
+        modal = self._interpolate(c, anchored=True)
+        result = np.einsum("pm,pmc->pc", self.basis[0], modal, optimize=False)
+        return result.reshape((len(self.xyz),)+trailing)
+
+    def from_partials(self, partials, trailing=()):
+        """Sample a fixed state's six cached meridional coefficient arrays."""
+        if len(partials) != 6:
+            raise ValueError("six meridional partial arrays are required")
+        nc = int(np.prod(trailing)) if trailing else 1
+        shape = self.grid.coefficient_shape+(nc,)
+        if any(np.shape(a) != shape for a in partials):
+            raise ValueError(f"cached partial arrays must have shape {shape}")
+        evaluated = [self._interpolate(a, anchored=(k == 0)) for k, a in enumerate(partials)]
+        return self.grid._assemble(evaluated, self.coordinate, self.basis, trailing)
+
+    def field_jets(self, coefficients, partials=None):
+        c, trailing = self.grid._checked(coefficients)
+        if partials is None:
+            partials = self.grid._partials(c)
+        return self.from_partials(partials, trailing)
+
+    sample = field_jets
+    __call__ = field_jets

@@ -1,0 +1,490 @@
+{
+  "status": "complete",
+  "qualified": true,
+  "thresholds": {
+    "expansion_rms": 1e-08,
+    "area_relative_change": 1e-09,
+    "dimensionless_spin_vector_change": 1e-08,
+    "native_independent_expansion_difference_linf": 1e-10
+  },
+  "archive": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/vector-56x72/smooth-export-01/solution.npz",
+  "archive_sha256": "47a7f99ae8895259042483ba8b353057c844ae5e15c9e18bfc1b429fc96dcf70",
+  "source_snapshot": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/vector-56x72/source_snapshot",
+  "native_seed_library_sha256": "59d8be4b429250bcbb32c455a2a84fc86123bd50d2085793637e73ed63f37a62",
+  "observer_sha256": "a97cac036642118608be38ffd27fb2407fa792498ff91ca55556b1271db7ed2b",
+  "method": "SciPy complex harmonics with analytic ladder/PDE derivatives; Cartesian level-set expansion; full physical induced area and coordinate-rotation spin.",
+  "limitations": "Fixed represented geometry and surfaces; not continuum elliptic error bounds, AKV spin, or independent finder iteration.",
+  "surfaces": [
+    {
+      "run": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/fine-angular-l32-n40-hole0-01",
+      "hole": 0,
+      "lmax": 32,
+      "trial_sha256": "bb47d10d0fadc72878c13f1a7c802e5c5f57de0abfef6c879f591d65abe13f1b",
+      "result_sha256": "b102fc6f3123389465a9bf2d9cdae2a32c85f875f354b9a468b11ff741528020",
+      "qualified": true,
+      "quadratures": [
+        {
+          "ntheta": 40,
+          "nphi": 80,
+          "samples": 3200,
+          "expansion_rms": 9.770182915458865e-09,
+          "expansion_linf": 3.9662416261021516e-08,
+          "area": 1.233331253152718,
+          "spin": [
+            -1.5104871479624803e-17,
+            1.1321721453462631e-17,
+            0.019444443855594698
+          ],
+          "mass": 0.16848933273113087,
+          "chi": [
+            -5.320742159042759e-16,
+            3.988114743752445e-16,
+            0.6849371232397438
+          ],
+          "tangent_projected_coordinate_spin": [
+            -1.5914401644915752e-17,
+            1.1374149225764204e-17,
+            0.019446507462897382
+          ],
+          "tangent_projection_spin_change": [
+            -8.095301652909493e-19,
+            5.242777230157209e-20,
+            2.063607302683901e-06
+          ],
+          "minimum_radius": 0.006899549811041852,
+          "maximum_radius": 0.007189296302618552,
+          "native_independent_expansion_difference_linf": 5.31179601296547e-14,
+          "native_reported_expansion_rms": 9.770182649088725e-09,
+          "native_area_relative_difference": 2.1604376377304398e-15,
+          "native_spin_difference": [
+            -4.797532387906575e-20,
+            -1.742554717559031e-19,
+            3.469446951953614e-18
+          ],
+          "area_relative_change_from_native_grid": 0.0,
+          "mass_change_from_native_grid": 0.0,
+          "spin_change_from_native_grid": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "chi_change_from_native_grid": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "ntheta": 48,
+          "nphi": 96,
+          "samples": 4608,
+          "expansion_rms": 9.770182688605323e-09,
+          "expansion_linf": 4.5666396233934314e-08,
+          "area": 1.2333312531527183,
+          "spin": [
+            -1.6425920132768222e-17,
+            1.1559370556832224e-17,
+            0.01944444385559454
+          ],
+          "mass": 0.1684893327311307,
+          "chi": [
+            -5.786086023266197e-16,
+            4.071827445648855e-16,
+            0.6849371232397394
+          ],
+          "tangent_projected_coordinate_spin": [
+            -1.7232138982597143e-17,
+            1.1609643804740245e-17,
+            0.019446507462897222
+          ],
+          "tangent_projection_spin_change": [
+            -8.062188498289217e-19,
+            5.0273247908020994e-20,
+            2.063607302683901e-06
+          ],
+          "minimum_radius": 0.006899504209737077,
+          "maximum_radius": 0.007189329522316884,
+          "area_relative_change_from_native_grid": 1.800364698108696e-16,
+          "mass_change_from_native_grid": -1.6653345369377348e-16,
+          "spin_change_from_native_grid": [
+            -1.321048653143419e-18,
+            2.376491033695922e-19,
+            -1.5959455978986625e-16
+          ],
+          "chi_change_from_native_grid": [
+            -4.653438642234381e-17,
+            8.371270189641022e-18,
+            -4.3298697960381105e-15
+          ]
+        },
+        {
+          "ntheta": 64,
+          "nphi": 128,
+          "samples": 8192,
+          "expansion_rms": 9.770182808659052e-09,
+          "expansion_linf": 5.092588702473866e-08,
+          "area": 1.233331253152718,
+          "spin": [
+            -1.5624450387917628e-17,
+            1.1442845632396748e-17,
+            0.019444443855594643
+          ],
+          "mass": 0.16848933273113081,
+          "chi": [
+            -5.50376558999563e-16,
+            4.0307811461911264e-16,
+            0.6849371232397423
+          ],
+          "tangent_projected_coordinate_spin": [
+            -1.6432812629496844e-17,
+            1.1494982729984073e-17,
+            0.019446507462897326
+          ],
+          "tangent_projection_spin_change": [
+            -8.083622415792163e-19,
+            5.213709758732513e-20,
+            2.063607302683901e-06
+          ],
+          "minimum_radius": 0.006899488969081114,
+          "maximum_radius": 0.007189334082198726,
+          "area_relative_change_from_native_grid": 0.0,
+          "mass_change_from_native_grid": -5.551115123125783e-17,
+          "spin_change_from_native_grid": [
+            -5.195789082928253e-19,
+            1.211241789341166e-19,
+            -5.551115123125783e-17
+          ],
+          "chi_change_from_native_grid": [
+            -1.8302343095287055e-17,
+            4.2666402438681465e-18,
+            -1.4432899320127035e-15
+          ]
+        }
+      ]
+    },
+    {
+      "run": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/fine-angular-l32-n40-hole1-01",
+      "hole": 1,
+      "lmax": 32,
+      "trial_sha256": "f24ea434dfa87da3589de0a3e01df5e288d1c43becbda0e5285574ac15dea11b",
+      "result_sha256": "36f94261e374bc92ec50caaf64e3781238f31103d2e800b035aab5e555662b1b",
+      "qualified": true,
+      "quadratures": [
+        {
+          "ntheta": 40,
+          "nphi": 80,
+          "samples": 3200,
+          "expansion_rms": 9.77020500854247e-09,
+          "expansion_linf": 3.9662693074316024e-08,
+          "area": 1.233331253187191,
+          "spin": [
+            -1.7620125176534202e-17,
+            -4.3200921849058006e-17,
+            0.019444443855594275
+          ],
+          "mass": 0.16848933273284603,
+          "chi": [
+            -6.20674879617157e-16,
+            -1.5217671100159815e-15,
+            0.684937123225784
+          ],
+          "tangent_projected_coordinate_spin": [
+            -1.8132867470388328e-17,
+            -4.254161157212595e-17,
+            0.019446507462898933
+          ],
+          "tangent_projection_spin_change": [
+            -5.12742293854126e-19,
+            6.593102769320572e-19,
+            2.063607304658016e-06
+          ],
+          "minimum_radius": 0.006899549810901413,
+          "maximum_radius": 0.0071892963024264515,
+          "native_independent_expansion_difference_linf": 6.753086784929817e-14,
+          "native_reported_expansion_rms": 9.770205099509341e-09,
+          "native_area_relative_difference": 1.2602552886408634e-15,
+          "native_spin_difference": [
+            -1.1059643397744459e-19,
+            6.876284045491448e-20,
+            -3.469446951953614e-18
+          ],
+          "area_relative_change_from_native_grid": 0.0,
+          "mass_change_from_native_grid": 0.0,
+          "spin_change_from_native_grid": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "chi_change_from_native_grid": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "ntheta": 48,
+          "nphi": 96,
+          "samples": 4608,
+          "expansion_rms": 9.770204649576411e-09,
+          "expansion_linf": 4.566654882021126e-08,
+          "area": 1.233331253187191,
+          "spin": [
+            -1.614616097112113e-17,
+            -4.326489974285386e-17,
+            0.019444443855594223
+          ],
+          "mass": 0.16848933273284597,
+          "chi": [
+            -5.687539910542815e-16,
+            -1.5240207530027412e-15,
+            0.6849371232257827
+          ],
+          "tangent_projected_coordinate_spin": [
+            -1.665215159196694e-17,
+            -4.26090987981075e-17,
+            0.01944650746289888
+          ],
+          "tangent_projection_spin_change": [
+            -5.05990620845808e-19,
+            6.558009447463644e-19,
+            2.063607304658016e-06
+          ],
+          "minimum_radius": 0.006899504209597144,
+          "maximum_radius": 0.007189329522124607,
+          "area_relative_change_from_native_grid": 0.0,
+          "mass_change_from_native_grid": -5.551115123125783e-17,
+          "spin_change_from_native_grid": [
+            1.473964205413071e-18,
+            -6.397789379585717e-20,
+            -5.204170427930421e-17
+          ],
+          "chi_change_from_native_grid": [
+            5.192088856287549e-17,
+            -2.253642986759642e-18,
+            -1.3322676295501878e-15
+          ]
+        },
+        {
+          "ntheta": 64,
+          "nphi": 128,
+          "samples": 8192,
+          "expansion_rms": 9.770204838950582e-09,
+          "expansion_linf": 5.0925993248795987e-08,
+          "area": 1.2333312531871907,
+          "spin": [
+            -1.6939040824385017e-17,
+            -4.317371929696786e-17,
+            0.01944444385559419
+          ],
+          "mass": 0.16848933273284591,
+          "chi": [
+            -5.966834525390856e-16,
+            -1.5208088909014952e-15,
+            0.684937123225782
+          ],
+          "tangent_projected_coordinate_spin": [
+            -1.7439013186265738e-17,
+            -4.2520973889702116e-17,
+            0.01944650746289885
+          ],
+          "tangent_projection_spin_change": [
+            -4.999723618807207e-19,
+            6.5274540726574415e-19,
+            2.063607304658016e-06
+          ],
+          "minimum_radius": 0.006899488968941767,
+          "maximum_radius": 0.007189334082006952,
+          "area_relative_change_from_native_grid": -1.800364698058374e-16,
+          "mass_change_from_native_grid": -1.1102230246251565e-16,
+          "spin_change_from_native_grid": [
+            6.810843521491847e-19,
+            2.7202552090145406e-20,
+            -8.326672684688674e-17
+          ],
+          "chi_change_from_native_grid": [
+            2.3991427078071395e-17,
+            9.582191144863231e-19,
+            -1.9984014443252818e-15
+          ]
+        }
+      ]
+    },
+    {
+      "run": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/fine-angular-l36-n48-01",
+      "hole": 0,
+      "lmax": 36,
+      "trial_sha256": "a8bd7bf73a40b1959d5c8a91b10415fa39b6647a9e9e8469a99836e0652f639c",
+      "result_sha256": "8244238c64d171fcb94bf471a99c09745adfe5b086e22e5368953178104090a6",
+      "qualified": true,
+      "quadratures": [
+        {
+          "ntheta": 48,
+          "nphi": 96,
+          "samples": 4608,
+          "expansion_rms": 9.55946521558815e-09,
+          "expansion_linf": 1.0848422202225372e-08,
+          "area": 1.233331253153684,
+          "spin": [
+            -1.5440732449148388e-17,
+            1.1188226760330105e-17,
+            0.01944444385559462
+          ],
+          "mass": 0.16848933273117886,
+          "chi": [
+            -5.439050323563382e-16,
+            3.941090785769701e-16,
+            0.6849371232393509
+          ],
+          "tangent_projected_coordinate_spin": [
+            -1.6222729468921887e-17,
+            1.1230539281728941e-17,
+            0.019446507462901934
+          ],
+          "tangent_projection_spin_change": [
+            -7.819970197734989e-19,
+            4.231252139883603e-20,
+            2.063607307312143e-06
+          ],
+          "minimum_radius": 0.006899504220395487,
+          "maximum_radius": 0.007189329534464535,
+          "native_independent_expansion_difference_linf": 6.738202401034587e-14,
+          "native_reported_expansion_rms": 9.559465325939071e-09,
+          "native_area_relative_difference": 1.9804011679180188e-15,
+          "native_spin_difference": [
+            -2.2159308360005288e-21,
+            -3.0736824857693277e-20,
+            -3.469446951953614e-18
+          ],
+          "area_relative_change_from_native_grid": 0.0,
+          "mass_change_from_native_grid": 0.0,
+          "spin_change_from_native_grid": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "chi_change_from_native_grid": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "run": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/parameter-control/fine-angular-l36-n48-01",
+      "hole": 1,
+      "lmax": 36,
+      "trial_sha256": "5b705e64b5e1dab12260850e7b8a5ed162d28bda8789c6f83e80289714629c18",
+      "result_sha256": "4d7a29cf672ed1df20a487271181869e15b9f842d011a927d0b94b995e21e440",
+      "qualified": true,
+      "quadratures": [
+        {
+          "ntheta": 48,
+          "nphi": 96,
+          "samples": 4608,
+          "expansion_rms": 9.559465792669573e-09,
+          "expansion_linf": 1.0848347029718264e-08,
+          "area": 1.2333312531881568,
+          "spin": [
+            -1.7562416450181933e-17,
+            -4.280373783728555e-17,
+            0.01944444385559423
+          ],
+          "mass": 0.16848933273289404,
+          "chi": [
+            -6.18642070177445e-16,
+            -1.5077761686215256e-15,
+            0.6849371232253921
+          ],
+          "tangent_projected_coordinate_spin": [
+            -1.8032999713544738e-17,
+            -4.216374959144028e-17,
+            0.019446507462903516
+          ],
+          "tangent_projection_spin_change": [
+            -4.70583263362805e-19,
+            6.399882458452742e-19,
+            2.0636073092862584e-06
+          ],
+          "minimum_radius": 0.006899504220255558,
+          "maximum_radius": 0.007189329534272256,
+          "native_independent_expansion_difference_linf": 6.666388751105532e-14,
+          "native_reported_expansion_rms": 9.559465912081545e-09,
+          "native_area_relative_difference": -2.5205105772797432e-15,
+          "native_spin_difference": [
+            5.901258679664622e-20,
+            9.589377500848457e-22,
+            0.0
+          ],
+          "area_relative_change_from_native_grid": 0.0,
+          "mass_change_from_native_grid": 0.0,
+          "spin_change_from_native_grid": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "chi_change_from_native_grid": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ],
+  "elapsed_seconds": 12.292311166999998,
+  "geometry_modules": {
+    "hyperboloidal_reference": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/vector-56x72/source_snapshot/hyperboloidal_reference.py",
+      "sha256": "cef7a22b9d55ff5ca3f02e0705a415197d7383d9d066046b13e85e2b5c1ca753"
+    },
+    "hyperboloidal_hispid": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/vector-56x72/source_snapshot/hyperboloidal_hispid.py",
+      "sha256": "3a251e69cca0d8f864c4dce73fd8d9dcd717f116d45bedb12d92a507417aaa27"
+    },
+    "hyperboloidal_curved": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/vector-56x72/source_snapshot/hyperboloidal_curved.py",
+      "sha256": "4289af3d1bbcf7373f2079ddf1a263b4e4ba7f66409d7f5a3fd6075855901749"
+    },
+    "hyperboloidal_solver": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/vector-56x72/source_snapshot/hyperboloidal_solver.py",
+      "sha256": "c832acd49f2c3f466e471911c28af63e34ecfb2a51cf0e8c3128d2b5a89f7efc"
+    },
+    "hyperboloidal_binary_solver": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/vector-56x72/source_snapshot/hyperboloidal_binary_solver.py",
+      "sha256": "04af52d312a440d5a9b04c113e9c1d0e8f364361718ce1d00695e669c6090b66"
+    },
+    "hyperboloidal_binary_sampler": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/vector-56x72/source_snapshot/hyperboloidal_binary_sampler.py",
+      "sha256": "c5cf54f0ca1a7ef4eaac3e5eb47ed149c6aa6d50a43423aa2b42dc092f245bce"
+    },
+    "hyperboloidal_prolate": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/vector-56x72/source_snapshot/hyperboloidal_prolate.py",
+      "sha256": "9cdccc1c1846bcb9f9efddfd10b4940c8b802c6d3593aa7e4d95105686df7b72"
+    },
+    "hyperboloidal_grid": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/vector-56x72/source_snapshot/hyperboloidal_grid.py",
+      "sha256": "a0ad2942651efc2f6083e81000a40c01cffe6656548804ea20d513b1f95df096"
+    },
+    "hyperboloidal_vector_background": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/vector-56x72/source_snapshot/hyperboloidal_vector_background.py",
+      "sha256": "aa063b221a23369c64eef28c1380b26d6a5d3f5315ebbe484915f9a304a6815f"
+    },
+    "hyperboloidal_binary_core": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/vector-56x72/source_snapshot/hyperboloidal_binary_core.py",
+      "sha256": "da5288d7d30ba406f29444db860a84ba4f01ffa6cbc2c57038e541ba2b6e7f0b"
+    },
+    "hyperboloidal_verify": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/vector-56x72/source_snapshot/hyperboloidal_verify.py",
+      "sha256": "c8ccca793eb3792476a178cf582866da233edc277eb09de594808dc3e0deb8cd"
+    },
+    "hyperboloidal_spherical_patch": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/vector-56x72/source_snapshot/hyperboloidal_spherical_patch.py",
+      "sha256": "f82212122a1e75439caffa149d12c0532a86982169389c7f0eef353d26f748db"
+    },
+    "hyperboloidal_puncture_log": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/axis-fix/vector-56x72/source_snapshot/hyperboloidal_puncture_log.py",
+      "sha256": "3e40fc8b6e6b5117f070d884230b63376122ebde8041890a35411ba60f0eaca4"
+    }
+  }
+}

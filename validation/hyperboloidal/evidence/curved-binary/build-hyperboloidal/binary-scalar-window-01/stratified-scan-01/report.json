@@ -1,0 +1,500 @@
+{
+  "status": "diagnostic-only-no-acceptance-gates",
+  "archive": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-scalar-window-01/solution.npz",
+  "archive_sha256": "eb717d625bf06499874649aa1c365a015a2e1aca3f9c6a9f119cb795f4d0b189",
+  "configuration": {
+    "binary": {
+      "total_mass": 0.3333333333333333,
+      "separation_over_mass": 12.0,
+      "chi": 0.7
+    },
+    "core": {
+      "radial_points": 40,
+      "polar_points": 52,
+      "mmax": 4,
+      "azimuth_points": 25,
+      "transverse_radius": 0.5,
+      "radial_stretch": 0.2,
+      "polar_stretch": 2.0,
+      "focus_order": 1
+    },
+    "shell": {
+      "radial_points": 36,
+      "lmax": 8,
+      "radial_bounds": [
+        0.4,
+        0.45,
+        0.6,
+        0.6402906611935943,
+        0.7302179958951958,
+        0.83,
+        0.9,
+        0.94,
+        0.97,
+        1.0
+      ]
+    },
+    "free_data": {
+      "outer_window": [
+        0.45,
+        0.6
+      ],
+      "companion_window": [
+        0.015,
+        0.04
+      ],
+      "background_vector": "core-zero",
+      "scalar_seed": "sum",
+      "scalar_outer_window": [
+        0.6,
+        0.6402906611935943
+      ]
+    }
+  },
+  "seed": 97133,
+  "sampled_patch_records": 1368,
+  "distinct_positions": 1240,
+  "point_counts_by_region": {
+    "puncture-0": 300,
+    "puncture-1": 300,
+    "prolate-volume": 256,
+    "overlap-core": 128,
+    "overlap-shell": 128,
+    "shell-interiors": 256
+  },
+  "selection_method": "Exact represented phi/W jets and native free data evaluated through CurvedCTTOperator; these selector values are NOT independent physical validation.",
+  "selector_maxima": {
+    "H_linf": 0.35251149713277113,
+    "M_covector_linf": 12.67139064510402,
+    "M_norm_linf": 0.37605086245643254
+  },
+  "composite_switch_radius": 0.46,
+  "composite_selector_maxima": {
+    "H_linf": 0.35251149713277113,
+    "M_covector_linf": 12.67139064510402,
+    "M_norm_linf": 0.37605086245643254
+  },
+  "patch_note": "All-patch maxima include the core beyond the automatic composite switch; these diagnose patch closure/overlap and are not mislabeled as exported composite maxima. Composite H and M worst locations are mandatory independent checks.",
+  "selector_regions": {
+    "puncture-0": {
+      "H_linf": 0.2884658472191928,
+      "M_norm_linf": 0.37605086245643254
+    },
+    "puncture-1": {
+      "H_linf": 0.35251149713277113,
+      "M_norm_linf": 0.30144630005011624
+    },
+    "prolate-volume": {
+      "H_linf": 0.2646145691297016,
+      "M_norm_linf": 0.09781079865792525
+    },
+    "overlap-core": {
+      "H_linf": 0.004592491579939093,
+      "M_norm_linf": 0.02011227040952897
+    },
+    "overlap-shell": {
+      "H_linf": 3.0501096551342694e-05,
+      "M_norm_linf": 1.3298216764901132e-05
+    },
+    "shell-interiors": {
+      "H_linf": 3.1865365443365396e-05,
+      "M_norm_linf": 2.1189855854578722e-05
+    }
+  },
+  "independent_method": "Physical gamma,K sampled by a separate Cartesian ADM FD4 observer at distinct selected locations; four locally scaled steps; explicit core/shell branch.",
+  "observer_step_rule": "base*min(1,nearest_puncture_distance/.01,distance_to_scri/.01,selected_patch_or_shell_join_margin/.01)",
+  "independent_steps": [
+    {
+      "base_step": 0.0002,
+      "actual_step_min": 0.0001634608446710558,
+      "actual_step_max": 0.0002,
+      "H_linf": 0.35251153255519785,
+      "M_covector_linf": 12.668934828670517,
+      "M_norm_linf": 0.37599521598192087,
+      "composite_selected_H_linf": 0.35251153255519785,
+      "composite_selected_M_norm_linf": 0.37599521598192087
+    },
+    {
+      "base_step": 0.0001,
+      "actual_step_min": 8.17304223355279e-05,
+      "actual_step_max": 0.0001,
+      "H_linf": 0.3525115014208488,
+      "M_covector_linf": 12.671236121548581,
+      "M_norm_linf": 0.37604736059353644,
+      "H_previous_step_difference_linf": 5.8005824946416595e-05,
+      "M_previous_step_difference_linf": 0.003518682921360039,
+      "composite_selected_H_linf": 0.3525115014208488,
+      "composite_selected_M_norm_linf": 0.37604736059353644
+    },
+    {
+      "base_step": 5e-05,
+      "actual_step_min": 4.086521116776395e-05,
+      "actual_step_max": 5e-05,
+      "H_linf": 0.35251150400184106,
+      "M_covector_linf": 12.671380971106018,
+      "M_norm_linf": 0.3760506432115269,
+      "H_previous_step_difference_linf": 3.8038952420715866e-06,
+      "M_previous_step_difference_linf": 0.00022409721932170612,
+      "composite_selected_H_linf": 0.35251150400184106,
+      "composite_selected_M_norm_linf": 0.3760506432115269
+    },
+    {
+      "base_step": 2.5e-05,
+      "actual_step_min": 2.0432605583881974e-05,
+      "actual_step_max": 2.5e-05,
+      "H_linf": 0.35251150440152607,
+      "M_covector_linf": 12.671390040265777,
+      "M_norm_linf": 0.37605084874743233,
+      "H_previous_step_difference_linf": 2.1943338390784106e-07,
+      "M_previous_step_difference_linf": 1.407203691528025e-05,
+      "composite_selected_H_linf": 0.35251150440152607,
+      "composite_selected_M_norm_linf": 0.37605084874743233
+    }
+  ],
+  "selected_points": [
+    {
+      "scan_index": 546,
+      "xyz": [
+        -0.18989654115899512,
+        0.0010912994086318694,
+        0.03800049092599129
+      ],
+      "patch": "core",
+      "region": "puncture-1",
+      "selected_by_automatic_composite": true,
+      "selector_H": -0.35251149713277113,
+      "selector_M_norm": 0.0036403121085334562,
+      "independent_H_by_step": [
+        -0.35251153255519785,
+        -0.3525115014208488,
+        -0.35251150400184106,
+        -0.35251150440152607
+      ],
+      "independent_M_norm_by_step": [
+        0.003640145824978765,
+        0.0036403016814935364,
+        0.0036403114594141276,
+        0.0036403120719644263
+      ],
+      "finest_H_minus_selector": -7.268754931288868e-09,
+      "finest_M_component_difference_from_selector": 5.405141889625042e-10
+    },
+    {
+      "scan_index": 127,
+      "xyz": [
+        0.19546003895773378,
+        -0.003939182865164134,
+        0.00199628138049526
+      ],
+      "patch": "core",
+      "region": "puncture-0",
+      "selected_by_automatic_composite": true,
+      "selector_H": -0.014886384058528856,
+      "selector_M_norm": 0.37605086245643254,
+      "independent_H_by_step": [
+        -0.014895891013744667,
+        -0.014886977320903938,
+        -0.01488642323031275,
+        -0.014886383916489443
+      ],
+      "independent_M_norm_by_step": [
+        0.37599521598192087,
+        0.37604736059353644,
+        0.3760506432115269,
+        0.37605084874743233
+      ],
+      "finest_H_minus_selector": 1.4203941321733193e-10,
+      "finest_M_component_difference_from_selector": 4.152247576882928e-07
+    },
+    {
+      "scan_index": 548,
+      "xyz": [
+        -0.18956110488476652,
+        0.037380493738493156,
+        -0.006282377843028728
+      ],
+      "patch": "core",
+      "region": "puncture-1",
+      "selected_by_automatic_composite": true,
+      "selector_H": -0.32013576543327804,
+      "selector_M_norm": 0.0030716805244662645,
+      "independent_H_by_step": [
+        -0.3201357584119041,
+        -0.32013576394452986,
+        -0.32013575027983654,
+        -0.3201357056716596
+      ],
+      "independent_M_norm_by_step": [
+        0.0030715126563938522,
+        0.0030716699913092243,
+        0.0030716798662517907,
+        0.003071680491150733
+      ],
+      "finest_H_minus_selector": 5.976161843168626e-08,
+      "finest_M_component_difference_from_selector": 3.8743355051940043e-10
+    },
+    {
+      "scan_index": 137,
+      "xyz": [
+        0.19518491932526894,
+        -0.004096767567948833,
+        0.002076141447617802
+      ],
+      "patch": "core",
+      "region": "puncture-0",
+      "selected_by_automatic_composite": true,
+      "selector_H": -0.007160693711157684,
+      "selector_M_norm": 0.37402196109747704,
+      "independent_H_by_step": [
+        -0.007168489509979281,
+        -0.007161181729221866,
+        -0.0071607278576157896,
+        -0.007160716398039391
+      ],
+      "independent_M_norm_by_step": [
+        0.3739503870787821,
+        0.374017452013542,
+        0.37402167871800507,
+        0.37402194344530443
+      ],
+      "finest_H_minus_selector": -2.268688170659061e-08,
+      "finest_M_component_difference_from_selector": 6.048382434897803e-07
+    },
+    {
+      "scan_index": 534,
+      "xyz": [
+        -0.18297608214449992,
+        -0.009873911572859318,
+        -0.02582078121526211
+      ],
+      "patch": "core",
+      "region": "puncture-1",
+      "selected_by_automatic_composite": true,
+      "selector_H": -0.2913156392454961,
+      "selector_M_norm": 0.021176244026686202,
+      "independent_H_by_step": [
+        -0.291315000272012,
+        -0.29131560169856957,
+        -0.29131563325122,
+        -0.29131563935932686
+      ],
+      "independent_M_norm_by_step": [
+        0.021175879383569074,
+        0.021176221217810785,
+        0.021176242607252507,
+        0.021176243929111077
+      ],
+      "finest_H_minus_selector": -1.1383077813675868e-10,
+      "finest_M_component_difference_from_selector": 1.4712215334888867e-09
+    },
+    {
+      "scan_index": 444,
+      "xyz": [
+        -0.1964572061247496,
+        -0.0029987435147202372,
+        -0.007841866887598123
+      ],
+      "patch": "core",
+      "region": "puncture-1",
+      "selected_by_automatic_composite": true,
+      "selector_H": -0.03230043184714055,
+      "selector_M_norm": 0.30144630005011624,
+      "independent_H_by_step": [
+        -0.03227247069334194,
+        -0.032298684980811565,
+        -0.03230031733043104,
+        -0.032300405937302434
+      ],
+      "independent_M_norm_by_step": [
+        0.3013627959428983,
+        0.30144101623416747,
+        0.30144596878961044,
+        0.3014462793302962
+      ],
+      "finest_H_minus_selector": 2.5909838115290018e-08,
+      "finest_M_component_difference_from_selector": 5.917781944475564e-07
+    },
+    {
+      "scan_index": 241,
+      "xyz": [
+        0.17683149397878695,
+        0.030284609153774,
+        0.005683114914609426
+      ],
+      "patch": "core",
+      "region": "puncture-0",
+      "selected_by_automatic_composite": true,
+      "selector_H": -0.2884658472191928,
+      "selector_M_norm": 0.02127372879646771,
+      "independent_H_by_step": [
+        -0.28846560781506503,
+        -0.28846582945699584,
+        -0.2884658394612326,
+        -0.2884657640366729
+      ],
+      "independent_M_norm_by_step": [
+        0.02127374329087565,
+        0.02127372974576402,
+        0.021273728865027885,
+        0.021273728782983708
+      ],
+      "finest_H_minus_selector": 8.31825198721603e-08,
+      "finest_M_component_difference_from_selector": 3.973272821866658e-10
+    },
+    {
+      "scan_index": 147,
+      "xyz": [
+        0.19371237636644856,
+        -0.00494021971429124,
+        0.002503582333892055
+      ],
+      "patch": "core",
+      "region": "puncture-0",
+      "selected_by_automatic_composite": true,
+      "selector_H": -0.032459025564943345,
+      "selector_M_norm": 0.2992517501812169,
+      "independent_H_by_step": [
+        -0.03246076028836331,
+        -0.03245913278676493,
+        -0.03245903446667331,
+        -0.03245903837328079
+      ],
+      "independent_M_norm_by_step": [
+        0.29916583365290567,
+        0.2992462862682584,
+        0.2992514072098557,
+        0.29925172872122646
+      ],
+      "finest_H_minus_selector": -1.2808337446212903e-08,
+      "finest_M_component_difference_from_selector": 9.393429305504242e-07
+    },
+    {
+      "scan_index": 233,
+      "xyz": [
+        0.183464721573479,
+        -0.021660584966884885,
+        0.017711816482012407
+      ],
+      "patch": "core",
+      "region": "puncture-0",
+      "selected_by_automatic_composite": true,
+      "selector_H": -0.266298880477928,
+      "selector_M_norm": 0.015865181747459774,
+      "independent_H_by_step": [
+        -0.26629849509018166,
+        -0.26629885206684234,
+        -0.26629886210939074,
+        -0.26629885448504287
+      ],
+      "independent_M_norm_by_step": [
+        0.015864897980395982,
+        0.015865163962832458,
+        0.0158651806331889,
+        0.01586518168935532
+      ],
+      "finest_H_minus_selector": 2.5992885122061438e-08,
+      "finest_M_component_difference_from_selector": 9.490863372985103e-10
+    },
+    {
+      "scan_index": 143,
+      "xyz": [
+        0.1966056077291062,
+        -0.006578399878831706,
+        0.005379144264907472
+      ],
+      "patch": "core",
+      "region": "puncture-0",
+      "selected_by_automatic_composite": true,
+      "selector_H": -0.03450917992943889,
+      "selector_M_norm": 0.2947836242412739,
+      "independent_H_by_step": [
+        -0.03444730240995142,
+        -0.034505308234897836,
+        -0.03450893303299729,
+        -0.0345091524663812
+      ],
+      "independent_M_norm_by_step": [
+        0.29473699370323597,
+        0.2947806644217753,
+        0.29478343854069416,
+        0.2947836126222735
+      ],
+      "finest_H_minus_selector": 2.7463057689081083e-08,
+      "finest_M_component_difference_from_selector": 3.415308924559213e-07
+    },
+    {
+      "scan_index": 621,
+      "xyz": [
+        -0.20715466850638614,
+        -0.0012810508649544149,
+        -0.038710035745337414
+      ],
+      "patch": "core",
+      "region": "prolate-volume",
+      "selected_by_automatic_composite": true,
+      "selector_H": -0.2646145691297016,
+      "selector_M_norm": 0.0018542043392302163,
+      "independent_H_by_step": [
+        -0.2646723344928872,
+        -0.26461864516791506,
+        -0.264614841272673,
+        -0.2646146456974778
+      ],
+      "independent_M_norm_by_step": [
+        0.0018541674051185263,
+        0.0018542019317387265,
+        0.0018542041886328829,
+        0.0018542043315680076
+      ],
+      "finest_H_minus_selector": -7.656777617492949e-08,
+      "finest_M_component_difference_from_selector": 1.1124649465510394e-10
+    },
+    {
+      "scan_index": 157,
+      "xyz": [
+        0.19276665428403308,
+        -0.005481916182620923,
+        0.002778100834459692
+      ],
+      "patch": "core",
+      "region": "puncture-0",
+      "selected_by_automatic_composite": true,
+      "selector_H": -0.004821655625823969,
+      "selector_M_norm": 0.27127252128692747,
+      "independent_H_by_step": [
+        -0.004822253673687271,
+        -0.004821693678226602,
+        -0.004821661162038637,
+        -0.004821680516736926
+      ],
+      "independent_M_norm_by_step": [
+        0.2712270860157781,
+        0.27126953490975975,
+        0.2712723322365245,
+        0.2712725094290722
+      ],
+      "finest_H_minus_selector": -2.4890912956633537e-08,
+      "finest_M_component_difference_from_selector": 7.346730108714894e-07
+    }
+  ],
+  "interpretation": "This finite stratified scan can reveal maxima missed by fixed probes; it is not a global error bound. Independent physical evidence is confined to the selected points and their FD-step study. Large selector/observer disagreement or unresolved step dependence must be investigated before qualification. Scri is handled by the separate standard validator.",
+  "elapsed_seconds": 9.446270166,
+  "source_sha256": {
+    "validation/hyperboloidal/scan_binary.py": "b37889ee46141293256454cd4927ffb099fd484520441d6560f3d09a62232e9c",
+    "python/hyperboloidal_binary_sampler.py": "14b92781f3d23175204de1a60cc8062437460e23c933f2b7113f6888fe025728",
+    "python/hyperboloidal_binary_solver.py": "a9d34af1335670f4b8084a2a58df196488cbd160b30815e6f95040f9e464b0a1",
+    "python/hyperboloidal_curved.py": "4289af3d1bbcf7373f2079ddf1a263b4e4ba7f66409d7f5a3fd6075855901749",
+    "python/hyperboloidal_curved_verify.py": "a82890bc2f985c0a35bdb625b8c662c957b0306e40a40ffc285c70b396a437d4",
+    "python/hyperboloidal_hispid.py": "bc494f640c5a9a162480dd83c09d7c5047702ebbfb1ca4433c6ce7529a95b51c",
+    "python/hyperboloidal_prolate.py": "435bea3a5acb4dc82b25332026e652dba2f04b8d34571a05d103a3e242a631c3",
+    "python/hyperboloidal_spherical_patch.py": "f82212122a1e75439caffa149d12c0532a86982169389c7f0eef353d26f748db"
+  },
+  "native_bridge_source_sha256": {
+    "src/hyperboloidal_hispid_bridge.cpp": "5a14e5be028aba542ae55695417e768c61c390a59f0d52a80210ea4f8d416571",
+    "src/HiSpID_geometry_kernels.hpp": "1b1532f47910bcef8bde3e1f72ae19b999874fb8a1b604085cbd44e5c1e1f338",
+    "src/HiSpID_geometry_types.hpp": "35ddf5e46531a1ff526ac67c3d63cf0d87e4fd5b178dda6b236c3bf9934e4753",
+    "src/HiSpID_jets.hpp": "ab752f453e6a6fa16cb861edba6cb9736f48a34719e6a81091154611ef4b6449",
+    "src/HiSpID_trumpet.hpp": "48ed6a44cc5fe84d914361956ef87fb542cba58408f7ab4d017422ea52146789",
+    "include/HiSpID.h": "1ca44210c17ceddab1cdf3eea88f12bb1b79ca1a7f3b3b396ab5c6a4105b9a0a"
+  }
+}

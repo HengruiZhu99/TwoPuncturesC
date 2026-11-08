@@ -1,0 +1,74 @@
+{
+  "status": "bounded-finder-failed-no-surface-returned",
+  "qualification": "Physically unqualified original scalar-window01 represented slice; no binary acceptance, measured horizon charge, eccentricity or evolution claim.",
+  "source_archive": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/binary-scalar-window-01/solution.npz",
+  "archive_sha256": "eb717d625bf06499874649aa1c365a015a2e1aca3f9c6a9f119cb795f4d0b189",
+  "constrained_low_modes": false,
+  "parameters": {
+    "lmax": 8,
+    "ntheta": 12,
+    "iterations": 300,
+    "seconds_per_hole": 120,
+    "flow_alpha": 0.02,
+    "expansion_tolerance": 1e-08
+  },
+  "finder_calls": 2,
+  "complete_surfaces": 0,
+  "evolutions": 0,
+  "holes": [
+    {
+      "status": "failed",
+      "found": false,
+      "complete_surface": false,
+      "geometry_samples": 66029,
+      "seconds": 120.00082325,
+      "error": "FastFlow callback sample/wall budget exceeded",
+      "callback_errors": [],
+      "iterations": null,
+      "last_expansion_rms": null,
+      "mass": null,
+      "center": [
+        0.20233727083953934,
+        0.0,
+        0.0
+      ],
+      "initial_radius": 0.007225728846922195
+    },
+    {
+      "status": "failed",
+      "found": false,
+      "complete_surface": false,
+      "geometry_samples": 66197,
+      "seconds": 120.00188587499997,
+      "error": "FastFlow callback sample/wall budget exceeded",
+      "callback_errors": [],
+      "iterations": null,
+      "last_expansion_rms": null,
+      "mass": null,
+      "center": [
+        -0.20233727083953934,
+        0.0,
+        0.0
+      ],
+      "initial_radius": 0.007225728846922195
+    }
+  ],
+  "snapshot_hashes_verified_unchanged": true,
+  "native_dependencies_verified_unchanged": 51,
+  "cli_exit_status_caveat": "The wrapper subprocess returned0 after recording both per-hole failures; launch receipt completed is not finder convergence.",
+  "diagnostic_limit": "Wall-budget exception exits before native GetResult, so last iteration/expansion and masses/spins are unavailable. The outcome cannot distinguish slow convergence from failure to converge. No limits were extended and no retry was performed.",
+  "omitted_static_basis_tables": [
+    {
+      "source": "build-hyperboloidal/binary-scalar-window-01/fastflow-diagnostic-01/hole-0.horizon_ylm_0.txt",
+      "sha256": "91fd3632ddc9211851079f225cc736c75494fca7d76ac2650fe2d11de04640c4",
+      "bytes": 4951819,
+      "reason": "Deterministic native constructor spherical harmonic/quadrature basis table, not an iteration history or found horizon; original retained in build directory."
+    },
+    {
+      "source": "build-hyperboloidal/binary-scalar-window-01/fastflow-diagnostic-01/hole-1.horizon_ylm_0.txt",
+      "sha256": "91fd3632ddc9211851079f225cc736c75494fca7d76ac2650fe2d11de04640c4",
+      "bytes": 4951819,
+      "reason": "Deterministic native constructor spherical harmonic/quadrature basis table, not an iteration history or found horizon; original retained in build directory."
+    }
+  ]
+}
