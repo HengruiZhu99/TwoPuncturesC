@@ -1,0 +1,72 @@
+test_displaced_surface_and_rigid_coordinate_covariance (test_hyperboloidal_akv.KerrAKVTests) ... /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/tests/test_hyperboloidal_akv.py:27: RuntimeWarning: divide by zero encountered in matmul
+  p = n@delta
+/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/tests/test_hyperboloidal_akv.py:27: RuntimeWarning: overflow encountered in matmul
+  p = n@delta
+/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/tests/test_hyperboloidal_akv.py:27: RuntimeWarning: invalid value encountered in matmul
+  p = n@delta
+/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/tests/test_hyperboloidal_akv.py:30: RuntimeWarning: divide by zero encountered in matmul
+  c = Y.T@(radial*np.repeat(w, 64)*np.pi/32)
+/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/tests/test_hyperboloidal_akv.py:30: RuntimeWarning: overflow encountered in matmul
+  c = Y.T@(radial*np.repeat(w, 64)*np.pi/32)
+/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/tests/test_hyperboloidal_akv.py:30: RuntimeWarning: invalid value encountered in matmul
+  c = Y.T@(radial*np.repeat(w, 64)*np.pi/32)
+/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_akv.py:124: RuntimeWarning: divide by zero encountered in matmul
+  r = Y@c; dr = np.einsum('pma,m->pa', dY, c); ddr = np.einsum('pmab,m->pab', ddY, c)
+/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_akv.py:124: RuntimeWarning: overflow encountered in matmul
+  r = Y@c; dr = np.einsum('pma,m->pa', dY, c); ddr = np.einsum('pmab,m->pab', ddY, c)
+/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_akv.py:124: RuntimeWarning: invalid value encountered in matmul
+  r = Y@c; dr = np.einsum('pma,m->pa', dY, c); ddr = np.einsum('pmab,m->pab', ddY, c)
+/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_akv.py:264: RuntimeWarning: divide by zero encountered in matmul
+  B += V.T@V
+/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_akv.py:264: RuntimeWarning: overflow encountered in matmul
+  B += V.T@V
+/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_akv.py:264: RuntimeWarning: invalid value encountered in matmul
+  B += V.T@V
+/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_akv.py:267: RuntimeWarning: divide by zero encountered in matmul
+  A += V.T@V
+/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_akv.py:267: RuntimeWarning: overflow encountered in matmul
+  A += V.T@V
+/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_akv.py:267: RuntimeWarning: invalid value encountered in matmul
+  A += V.T@V
+/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_akv.py:272: RuntimeWarning: divide by zero encountered in matmul
+  eigres = np.linalg.norm(A@coeff-eigenvalues[0]*(B@coeff))/(np.linalg.norm(A, ord=np.inf)*np.linalg.norm(coeff)+abs(eigenvalues[0])*np.linalg.norm(B@coeff))
+/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_akv.py:272: RuntimeWarning: overflow encountered in matmul
+  eigres = np.linalg.norm(A@coeff-eigenvalues[0]*(B@coeff))/(np.linalg.norm(A, ord=np.inf)*np.linalg.norm(coeff)+abs(eigenvalues[0])*np.linalg.norm(B@coeff))
+/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_akv.py:272: RuntimeWarning: invalid value encountered in matmul
+  eigres = np.linalg.norm(A@coeff-eigenvalues[0]*(B@coeff))/(np.linalg.norm(A, ord=np.inf)*np.linalg.norm(coeff)+abs(eigenvalues[0])*np.linalg.norm(B@coeff))
+/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_akv.py:325: RuntimeWarning: divide by zero encountered in matmul
+  fields.update(potential=Y@coeff, potential_gradient=dpotential, vector=vector,
+/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_akv.py:325: RuntimeWarning: overflow encountered in matmul
+  fields.update(potential=Y@coeff, potential_gradient=dpotential, vector=vector,
+/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_akv.py:325: RuntimeWarning: invalid value encountered in matmul
+  fields.update(potential=Y@coeff, potential_gradient=dpotential, vector=vector,
+/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/tests/test_hyperboloidal_akv.py:128: RuntimeWarning: divide by zero encountered in matmul
+  f=self.geometry(y@R.T+shift)
+/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/tests/test_hyperboloidal_akv.py:128: RuntimeWarning: overflow encountered in matmul
+  f=self.geometry(y@R.T+shift)
+/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/tests/test_hyperboloidal_akv.py:128: RuntimeWarning: invalid value encountered in matmul
+  f=self.geometry(y@R.T+shift)
+FAIL
+test_exact_rotated_kerr_curvature_spin_and_normalization (test_hyperboloidal_akv.KerrAKVTests) ... /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/tests/test_hyperboloidal_akv.py:105: RuntimeWarning: divide by zero encountered in matmul
+  mu=f['geometry']['directions']@self.axis
+/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/tests/test_hyperboloidal_akv.py:105: RuntimeWarning: overflow encountered in matmul
+  mu=f['geometry']['directions']@self.axis
+/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/tests/test_hyperboloidal_akv.py:105: RuntimeWarning: invalid value encountered in matmul
+  mu=f['geometry']['directions']@self.axis
+ok
+test_conformal_to_physical_second_jets (test_hyperboloidal_akv.RoundSphereTests) ... ok
+test_curvature_spectrum_and_degenerate_rejection (test_hyperboloidal_akv.RoundSphereTests) ... ok
+test_failed_geometry_cannot_produce_a_charge (test_hyperboloidal_akv.RoundSphereTests) ... ok
+
+======================================================================
+FAIL: test_displaced_surface_and_rigid_coordinate_covariance (test_hyperboloidal_akv.KerrAKVTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/tests/test_hyperboloidal_akv.py", line 136, in test_displaced_surface_and_rigid_coordinate_covariance
+    self.assertTrue(second['qualified'],second)
+AssertionError: False is not true : {'qualified': False, 'reasons': ['metric must be symmetric'], 'method': 'Cook-Whiting curvature-weighted, divergence-free, full-m', 'settings': {'lmax': 8, 'ntheta': 28, 'nphi': 56, 'orientation': [-0.02162560817178638, -0.8136380540108317, 0.5809694055083], 'gap_tolerance': 1e-06, 'gauss_bonnet_tolerance': 1e-05, 'eigen_tolerance': 1e-09, 'critical_seeds': 98}, 'normalization': 'A/[2*pi*(max(z)-min(z))]; area-averaged orbit parameter 2*pi', 'scope': 'One represented surface and quadrature. Requires independent angular/grid comparisons; embedded axis is not an invariant spin three-vector.'}
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.940s
+
+FAILED (failures=1)

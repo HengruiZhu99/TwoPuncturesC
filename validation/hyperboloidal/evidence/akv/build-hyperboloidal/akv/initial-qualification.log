@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/qualify_akv_measurements.py", line 239, in <module>
+    if __name__=='__main__':main()
+  File "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/qualify_akv_measurements.py", line 208, in main
+    result=validate_reports(reports,**options)
+  File "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/qualify_akv_measurements.py", line 104, in validate_reports
+    target_error=float(np.max(abs(residuals['initial'])))
+TypeError: bad operand type for abs(): 'list'

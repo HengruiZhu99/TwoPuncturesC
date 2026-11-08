@@ -1,0 +1,82 @@
+{
+  "status": "complete",
+  "context": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/context.json",
+  "context_sha256": "65a1567e030dfbb103f8377ea91ac2da27f3755b0628180f4d42303a872d5db1",
+  "archive": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/solution.npz",
+  "archive_sha256": "5f12381a4a06d5712f42ed58737dd8020a5a263c85de8a350e9b8bbc7c720f3b",
+  "observer": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/diagnose_bondi.py",
+  "observer_sha256": "4d0c964db12f8e1e76e2d06cd509a12ef42abb8f5cad41178afddfa1fb4440ba",
+  "wrapper_sha256": "c5106d91b8a06da7739d65b674f067b5442efc36512308742a78b5dfbcb9a11b",
+  "native_seed_library": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/hispid-bridge/libhispid-hyperboloidal-5b12b130db9808b7.so",
+  "native_seed_library_sha256": "59d8be4b429250bcbb32c455a2a84fc86123bd50d2085793637e73ed63f37a62",
+  "geometry_modules": {
+    "hyperboloidal_reference": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_reference.py",
+      "sha256": "cef7a22b9d55ff5ca3f02e0705a415197d7383d9d066046b13e85e2b5c1ca753"
+    },
+    "hyperboloidal_hispid": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_hispid.py",
+      "sha256": "3a251e69cca0d8f864c4dce73fd8d9dcd717f116d45bedb12d92a507417aaa27"
+    },
+    "hyperboloidal_curved": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_curved.py",
+      "sha256": "4289af3d1bbcf7373f2079ddf1a263b4e4ba7f66409d7f5a3fd6075855901749"
+    },
+    "hyperboloidal_solver": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_solver.py",
+      "sha256": "c832acd49f2c3f466e471911c28af63e34ecfb2a51cf0e8c3128d2b5a89f7efc"
+    },
+    "hyperboloidal_binary_solver": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_binary_solver.py",
+      "sha256": "6a46a19b33f002c2bd97f3a02b1856d64a8cdac6328c5f19d77f2d09fc1b8da5"
+    },
+    "hyperboloidal_binary_sampler": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_binary_sampler.py",
+      "sha256": "c5cf54f0ca1a7ef4eaac3e5eb47ed149c6aa6d50a43423aa2b42dc092f245bce"
+    },
+    "hyperboloidal_bondi": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_bondi.py",
+      "sha256": "11ae7b59a49694092a1fc8c0ac520c2728c3e1c0a49d362e06e1d3becb4b9cbb"
+    },
+    "hyperboloidal_hawking": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_hawking.py",
+      "sha256": "6afaa2ac8d5a4711084020ceca4c47574942f09c2403aab35d299df235525519"
+    },
+    "hyperboloidal_prolate": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_prolate.py",
+      "sha256": "9cdccc1c1846bcb9f9efddfd10b4940c8b802c6d3593aa7e4d95105686df7b72"
+    },
+    "hyperboloidal_grid": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_grid.py",
+      "sha256": "a0ad2942651efc2f6083e81000a40c01cffe6656548804ea20d513b1f95df096"
+    },
+    "hyperboloidal_parameter_control": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_parameter_control.py",
+      "sha256": "ea05edce65c592b1fd770d7404f2747fc81e73f833dc1469fcefadd4ef1fe340"
+    },
+    "hyperboloidal_vector_background": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_vector_background.py",
+      "sha256": "aa063b221a23369c64eef28c1380b26d6a5d3f5315ebbe484915f9a304a6815f"
+    },
+    "hyperboloidal_binary_core": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_binary_core.py",
+      "sha256": "da5288d7d30ba406f29444db860a84ba4f01ffa6cbc2c57038e541ba2b6e7f0b"
+    },
+    "hyperboloidal_verify": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_verify.py",
+      "sha256": "c8ccca793eb3792476a178cf582866da233edc277eb09de594808dc3e0deb8cd"
+    },
+    "hyperboloidal_spherical_patch": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_spherical_patch.py",
+      "sha256": "f82212122a1e75439caffa149d12c0532a86982169389c7f0eef353d26f748db"
+    },
+    "hyperboloidal_puncture_log": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_puncture_log.py",
+      "sha256": "3e40fc8b6e6b5117f070d884230b63376122ebde8041890a35411ba60f0eaca4"
+    }
+  },
+  "modules_outside_snapshot": [],
+  "source_changes": [],
+  "report_sha256": "75d76c1c6bad796f40169c508922273be91dbd2560fa18c688c40b9648141c41",
+  "qualification": "Fixed-cut monitors on the calibrated saved geometry; no evolution, eccentricity, AKV or continuum-error qualification."
+}

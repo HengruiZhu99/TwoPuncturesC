@@ -1,0 +1,34 @@
+{
+  "status": "verified-explicit-planning-correction-no-data-change",
+  "initial_strict_check": {
+    "status": "rejected",
+    "exception": "ValueError: Middle configuration differs from the predeclared plan",
+    "reason": "Preparation inherited fine mmax=6,nphi=33; root intended middle mmax=5,nphi=29.",
+    "failure_recorded_after_check": true
+  },
+  "original_planned_configuration_sha256": "be04c8be56bc4e92a3d8ea42b15f8d96dfa629547cce539266a499fe94eb9ec2",
+  "actual_middle_differs_from_fine_only_in": {
+    "radial_points": {
+      "fine": 56,
+      "middle": 48
+    },
+    "polar_points": {
+      "fine": 72,
+      "middle": 62
+    },
+    "mmax": {
+      "fine": 6,
+      "middle": 5
+    },
+    "azimuth_points": {
+      "fine": 33,
+      "middle": 29
+    }
+  },
+  "root_configuration_receipt": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/final-middle-configuration-receipt.json",
+  "root_configuration_receipt_sha256": "22aa2d90c01489728ae3321bbed9b37a3f48c1b8ad2ba51c5d29ca2eaea378a7",
+  "point_archive_sha256": "869c3aca09f00874d27e4f1bd7362273f55db24d1cde89e183f177f673e3b133",
+  "baseline_point_archive_sha256": "869c3aca09f00874d27e4f1bd7362273f55db24d1cde89e183f177f673e3b133",
+  "original_plan_and_evidence_unchanged": true,
+  "runtime_or_solve_changed": false
+}

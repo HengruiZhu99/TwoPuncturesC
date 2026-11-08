@@ -1,0 +1,128 @@
+{
+  "status": "complete",
+  "test_lmax": 8,
+  "ntheta": 32,
+  "nphi": 64,
+  "area": 1.1966974582921215,
+  "curvature_min": 8.99761255233264,
+  "gauss_bonnet_relative_error": 2.220446049250313e-16,
+  "candidates": [
+    {
+      "trial_lmax": 4,
+      "native_eigenvalue": 1.6237828696315063e-15,
+      "common_rayleigh": 4.7050997410767446e-30,
+      "eigenvalue_shift": -1.6237828696315016e-15,
+      "B_norm_squared": 2.052320651736698,
+      "weak_residual_B_dual": 2.583808952808378e-15,
+      "rayleigh_residual_B_dual": 2.0098253398999667e-15,
+      "weak_residual_over_saved_gap": 8.007305302589653e-14,
+      "block_B_dual": {
+        "retained": 1.8791250918420726e-15,
+        "unresolved": 1.7947368443489435e-15
+      },
+      "block_caveat": "B couples blocks: these squared norms do not add",
+      "weak_residual_l2_by_ell": [
+        1.715083941916594e-14,
+        6.0222692660400114e-15,
+        2.461175295606734e-14,
+        1.1618090704457175e-14,
+        1.438069411892025e-14,
+        2.88731399666248e-14,
+        5.08686208806282e-14,
+        7.185229532431224e-14
+      ],
+      "normalized_coefficient_power_by_ell": [
+        0.037987229318395405,
+        1.7116341783916444e-34,
+        1.5209670308146904e-34,
+        4.039922892562648e-36,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "exact_gradient_spin_shifts": [
+        -1.0299920638612292e-18,
+        -9.000217943030808e-20,
+        2.168404344971009e-18
+      ],
+      "critical_points_found": 2,
+      "critical_starts_converged": 94,
+      "critical_seeds": 98,
+      "normalized_potential_range": 0.1904603158726983,
+      "normalization_relative_defect": -5.551115123125783e-16,
+      "area": 1.1966974582921215,
+      "signed_spin": 0.019444444444444438,
+      "christodoulou_mass": 0.16666666666666669,
+      "dimensionless_spin": 0.6999999999999996,
+      "spin_change_from_saved": -3.122502256758253e-17,
+      "mass_change_from_saved": 0.0
+    },
+    {
+      "trial_lmax": 6,
+      "native_eigenvalue": 7.802122137704602e-16,
+      "common_rayleigh": 1.8981339082174575e-29,
+      "eigenvalue_shift": -7.802122137704413e-16,
+      "B_norm_squared": 2.0523206517366996,
+      "weak_residual_B_dual": 3.823656396849812e-15,
+      "rayleigh_residual_B_dual": 3.743209470849035e-15,
+      "weak_residual_over_saved_gap": 1.1849636180752666e-13,
+      "block_B_dual": {
+        "retained": 3.503024829323822e-15,
+        "unresolved": 1.7422360430540835e-15
+      },
+      "block_caveat": "B couples blocks: these squared norms do not add",
+      "weak_residual_l2_by_ell": [
+        9.974475236025964e-15,
+        2.4096456912973884e-14,
+        3.1139253328843556e-14,
+        2.1194922200600115e-14,
+        9.493842827098709e-14,
+        3.2266645767152497e-14,
+        5.753857048327676e-14,
+        7.182032918745707e-14
+      ],
+      "normalized_coefficient_power_by_ell": [
+        0.03798722931839543,
+        1.132245390534176e-32,
+        6.38036057598498e-34,
+        6.029880810917333e-36,
+        7.857842079554925e-35,
+        5.006721263595001e-37,
+        0.0,
+        0.0
+      ],
+      "exact_gradient_spin_shifts": [
+        -5.421010862427522e-20,
+        -1.959236733911932e-18,
+        4.336808689942018e-19
+      ],
+      "critical_points_found": 2,
+      "critical_starts_converged": 94,
+      "critical_seeds": 98,
+      "normalized_potential_range": 0.1904603158726983,
+      "normalization_relative_defect": -5.551115123125783e-16,
+      "area": 1.1966974582921215,
+      "signed_spin": 0.019444444444444445,
+      "christodoulou_mass": 0.16666666666666669,
+      "dimensionless_spin": 0.6999999999999998,
+      "spin_change_from_saved": 1.0408340855860843e-17,
+      "mass_change_from_saved": 2.7755575615628914e-17
+    }
+  ],
+  "pairs": [
+    {
+      "first": 0,
+      "second": 1,
+      "comparison_sign_alignment": 1,
+      "B_overlap_cosine": 1.0,
+      "B_principal_angle": 0.0,
+      "physical_vector_relative_L2": 2.6478013536125865e-14,
+      "spin_difference": 6.938893903907228e-18,
+      "mass_difference": 0.0,
+      "chi_difference": 2.220446049250313e-16
+    }
+  ],
+  "scope": "Finite enlarged-space and common-quadrature audit, not a continuum error bound or exhaustive critical-point proof.",
+  "script_sha256": "e417e39bd15780b76e468a93265f88b94205784819bf81757b20aed0a287221b"
+}

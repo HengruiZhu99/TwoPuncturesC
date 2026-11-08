@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv-analytic-check-01/check_module.py", line 60, in <module>
+    gradient_error=float(np.max(abs(errors)))
+TypeError: bad operand type for abs(): 'list'

@@ -1,0 +1,296 @@
+{
+  "finder_settings": {
+    "lmax": 32,
+    "ntheta": 40,
+    "iterations": 240,
+    "seconds": 180.0,
+    "maximum_samples": 900000,
+    "flow_alpha": 0.02,
+    "expansion_tolerance": 1e-08,
+    "mass_tolerance": 1e-10,
+    "radius_factor": 1.0
+  },
+  "finder_identity": {
+    "library_sha256": "ef2342292ea14a961afb1f889b91945fb64c7f4f8b9e8df5d95a970237c1614e",
+    "dependencies": {
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/globals.cpp": "f73fe72a97af128bf12a4192946d23cbc51df53ad628866dcb4d3416f7bec7c4",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/globals.hpp": "b875795471560e77509994e20bc8af6c5cdddb44b9ace1a5ea606ea6efb66a23",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/athena.hpp": "322dd4f67ac4a718edf2afebe0e20aa302546cf96dd13640784fbbe4ced8d3d6",
+      "/Users/hz0693/.codex/worktrees/spherical-gauge-optimization/hyperboloidal/build-spherical-v26/config.hpp": "744da71e913f9fb3d5d82f487fffd538f87809f93c4b199837b8c2c918496536",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/outputs/io_wrapper.cpp": "7d77db6d4b961a57c091e41a377da477e458d4f080935bbf505dbee02521d30e",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/outputs/io_wrapper.hpp": "8a5563177539fe25887e37f807eff7cc29fec46d3be710eb03baf3855add8f14",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/parameter_input.cpp": "6e1f4151d8e6fffcc3dfa9dea09d730fa6d4ac233b26115ba7430d6e5418348d",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/parameter_input.hpp": "83fec3edab61685322ac1c44618403e657da652754a8524e2d70250690d47400",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/geodesic-grid/gauss_legendre.cpp": "18c212a527172a37ea24ab2397a57955a1410fe2ee63bb21d4d35b4f41957e92",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/utils/legendre_roots.hpp": "92aa2dd79ddf31b87b2f0af576a7158940134a1abf8d91b8173d9dedc97df9f2",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/utils/spherical_harm.hpp": "97754dc504d32d524e8cbb0b93d3f8010204d7a7a99f572f4f6be6192adb623f",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/geodesic-grid/gauss_legendre.hpp": "bc8a1d3507cf5370d6ab9bf3bd5011a067b16bd4fda3904f6c1196f13d967e73",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/athena_tensor.hpp": "5c51811935c26f19dbed6a317c8958da29678e4a699ca17f271bfd5733115f66",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/coordinates/coordinates.hpp": "0a92ee8cc8a349ca8cbce65e13a5b81d247a9a3bfa964b629921fcc3950bd65b",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/mesh/mesh.hpp": "35969f2e6f52e486481db170d9f17479281c8398dfc7c3150644beab746b873d",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/cyclic_zoom/cyclic_zoom.hpp": "99b982ef0a15bc6f288d27397688fd9e0d3819bbe6bb88e090e1ca9a8db86e23",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/mesh/mesh_refinement.hpp": "3e915d62f65df8039ad628f05efd1e0caaf81c5e277d9aa13af91a1a8217d63d",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/mesh/meshblock_tree.hpp": "49726ca5e189f83a6e0dfede235f94cc68a06bdc7cfb654e3d1902170ff86cb1",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/mesh/meshblock_pack.hpp": "8fbdd5e15f233ecff624aeb93dc0ed4791cc21f63a7583407c72cf6d109a64af",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/tasklist/task_list.hpp": "9e3ce488a2381b25e235c6732e43de480c80cb151485977343f4db71e81e8767",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/driver/driver.hpp": "07448f061f5f804a29b55b39c038fccc6f008b46bfc08542d9ac3f254b3d1f26",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/pgen/pgen.hpp": "c1e7abc0b785b49e25bd5744a64e27ae2da71893a9ae5ffd17eb14aa89037f3e",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/geodesic-grid/spherical_grid.hpp": "ab531cceda7f3953e6f086af0f70da2de3ae09fcf3f6b7cdbbd3efb47fc3880b",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/geodesic-grid/geodesic_grid.hpp": "58bf04e1352f0700aa3a54a4adc07a808b5197a5f9e0218f40859deb0f2bd944",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/outputs/outputs.hpp": "7b2b78789ba01f40ee2905daca95f8417410f1e1f77934d88e058136d817021c",
+      "/Users/hz0693/research/hyperboloidal/kokkos/containers/src/Kokkos_ScatterView.hpp": "0211b94981b7ea19ad0719203f5a62203091ffa9935008ec7a224547530d5361",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/diffusion/sts_types.hpp": "7e57de0472242773624e4b9c924fcc3bc74e5c73c280f4adc11da75490d69021",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/diffusion/sts_rkl2.hpp": "50e27a0be52657993d63df32f341f8dc249c352e70946a6b986cf55782416dcf",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/diffusion/parabolic_process.hpp": "1eb94a368e989c62664f08b7063132365f9d486c43c6fc45197fdbceeb522418",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/mesh/meshblock.hpp": "8fa8d29424ba7ecaa4125c4a082598741b95a03ebd26b18a15f643fd753edf90",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/bvals/bvals.hpp": "6f8472fc30ba21b49b3ddd517118118c347aab6ac14f758c441f3ffcee73c467",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/mesh/cubed_sphere/map.hpp": "b247d5f4845c5fce518c7874887d0b26df6c66c83855945f5c4a7852f7cb6b01",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/mhd/mhd.hpp": "d3520184c8dd8e723c2026625844ae497274685d89e0b95cfadc9fcfacff35a7",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/hydro/hydro.hpp": "c201814621c1290bab6b67575f37c5910ff253c7711d3bf6704705ba21395b83",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/coordinates/cell_locations.hpp": "f58f2490e69587b4f067b1ef801fe73c9da6079e40f22feaa415db8c89515829",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/z4c/fastflow.cpp": "6f9d42e18219f6043e2ab617babeb8448a9a7865d8e0897c500f8b3aece746eb",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/utils/inline_interpolator.hpp": "a09a0be36c11bf01793c81bab249f4361940f09662207e08bb9757be8c99ce61",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/z4c/z4c.hpp": "4486969dc2807491a6263778da0f7323b19ab513d01f8524d9d20a0383a49af6",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/utils/cart_grid.hpp": "e0b25599d2531c2f70042191ed73922a5453af71400225b1bfa7f264e80f58a3",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/utils/finite_diff.hpp": "203074210997f5d2bf6ce1960b4a9574d96c9c4e2df8a34f89b0b5f023f4cd42",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/utils/lagrange_interpolator.hpp": "75fcfe769904054fbe87418a044d95cb6ef4ce74be869719365253658d945f31",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/z4c/compact_object_tracker.hpp": "f1d03dad4de718f12667f1c6b4ebfc95a18d37d384d5bf837fd422b35f8a6a5d",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/z4c/z4c_macros.hpp": "35bec0854572c95eef713c3e1c5c2ca09f20aecc5eb374329abeca9361d2c36a",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/z4c/fastflow.hpp": "1d23bab2d031da747c12f4e3bb3c6d667ec0539aac504442a31aa5aacf0303d1",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/z4c/fastflow_surface.hpp": "36de80ace5a8b0788f954eec42b382b60e6763002f1186007c059a866f46058e",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/z4c/horizon_geometry.hpp": "4c174e8a5739232f335810d8127bda753a0f947653a9c49edb6a3073fc214789",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/coordinates/adm.hpp": "f14666210a4150f5c50a42ea5026f0f944e76709bbaa57cb7a507825f552cec0",
+      "/Users/hz0693/.codex/worktrees/scri-ko01/hyperboloidal/src/eos/primitive-solver/ps_types.hpp": "febe1af3f71dd5fd53fe354c3c32c798bad3df13837ef984e469c70ba0317094",
+      "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/src/hyperboloidal_fastflow_bridge.cpp": "a8df0bb466c97bddd1bb940b359a23e9a7b6ed1a449722c3fbabf435674f140a",
+      "/Users/hz0693/.codex/worktrees/spherical-gauge-optimization/hyperboloidal/build-spherical-v26/kokkos/core/src/libkokkoscore.a": "1d4b4b639af9de97a79f36389903824d7e5de22d1ea9f6663c5d343056a02672",
+      "/Users/hz0693/.codex/worktrees/spherical-gauge-optimization/hyperboloidal/build-spherical-v26/kokkos/KokkosCore_config.h": "499a23188b15602d3ad0b083a784a604181a445a994366c47aa254e795359da8"
+    },
+    "measurement_sources": {
+      "validation/hyperboloidal/measure_binary_horizons.py": "ed13fdeee53cf127546b0835c1b1eed710b853caa613d9bfe1b7e975847ee6b5",
+      "python/hyperboloidal_fastflow.py": "0ff39dec06e01c8591d81c5af0eec52ef0f2032ac9e5980e2d3f4df1f3ecd725"
+    }
+  },
+  "akv_observer_identity": {
+    "validation/hyperboloidal/measure_binary_akv.py": "02e01f11b3f65ea5835b238570a734957a17c0bdb262a1aea237405a6db80640",
+    "python/hyperboloidal_akv.py": "318eff4609747589a5cf690dee18f51d07f71625bc20aca4ee4857d34181e15a",
+    "python/hyperboloidal_parameter_control.py": "ea05edce65c592b1fd770d7404f2747fc81e73f833dc1469fcefadd4ef1fe340"
+  },
+  "mass_normalization": 0.16666666666666666,
+  "spin_normalization": "S_AKV/M_AKV^2",
+  "units": {
+    "mass_unit_code": 0.3333333333333333,
+    "mass_length_momentum_factor": 3.0,
+    "area_angular_momentum_factor": 9.0,
+    "normalization": "fixed reference mass; never the trial measured horizon-mass sum"
+  },
+  "spin_definition": "cook-whiting-akv",
+  "akv_settings": {
+    "lmax": 16,
+    "ntheta": 48,
+    "nphi": 96,
+    "orientation": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "gap_tolerance": 1e-06,
+    "gauss_bonnet_tolerance": 1e-05,
+    "eigen_tolerance": 1e-09,
+    "critical_seeds": 98
+  },
+  "angular_mass_relative_linf": 7.683853553430708e-13,
+  "angular_spin_linf": 2.6886270987347416e-12,
+  "grid_mass_relative_linf": 2.471249618274385e-07,
+  "grid_spin_linf": 2.0437544712148537e-07,
+  "operational_tolerance_floor": 2.471249618274385e-06,
+  "control_tolerance": 1e-05,
+  "comparison_sensitivities": {
+    "degree": {
+      "mass_relative_linf": 7.683853553430708e-13,
+      "spin_linf": 2.6886270987347416e-12
+    },
+    "quadrature": {
+      "mass_relative_linf": 3.3306690738754696e-16,
+      "spin_linf": 1.4432899320127035e-15
+    },
+    "surface": {
+      "mass_relative_linf": 2.995936831950985e-13,
+      "spin_linf": 1.4499512701604544e-13
+    },
+    "grid": {
+      "mass_relative_linf": 2.471249618274385e-07,
+      "spin_linf": 2.0437544712148537e-07
+    }
+  },
+  "initial_target_residual": [
+    3.871440832359241e-07,
+    3.8714395045325034e-07,
+    -2.8736067037016255e-07,
+    -2.8736048540700665e-07
+  ],
+  "initial_target_linf": 3.871440832359241e-07,
+  "targets_required": true,
+  "targets_satisfied": true,
+  "target_mass": 0.16666666666666666,
+  "target_spin": 0.7,
+  "axis_tolerance": 0.001,
+  "axis_tilt_radians": {
+    "initial": [
+      0.0,
+      0.0
+    ],
+    "degree": [
+      0.0,
+      0.0
+    ],
+    "quadrature": [
+      0.0,
+      0.0
+    ],
+    "surface": [
+      0.0,
+      0.0
+    ],
+    "grid": [
+      0.0,
+      0.0
+    ]
+  },
+  "qualified": true,
+  "initial_archive_sha256": "5f12381a4a06d5712f42ed58737dd8020a5a263c85de8a350e9b8bbc7c720f3b",
+  "initial_horizons_sha256": "7ba97bf2e926a0dee62e487aed873076d2b9c2a0923c004c234e4a3a0297bb82",
+  "inputs": {
+    "initial": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/horizons/horizons.json",
+      "sha256": "7ba97bf2e926a0dee62e487aed873076d2b9c2a0923c004c234e4a3a0297bb82",
+      "archive_sha256": "5f12381a4a06d5712f42ed58737dd8020a5a263c85de8a350e9b8bbc7c720f3b",
+      "native_report_sha256": "e321a15c2e0abc3be5598ddf9151a1230d3a6f80a8e6d9a7a4527f9c4c44c5a3"
+    },
+    "degree": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/final-degree-l24-n64-01/horizons.json",
+      "sha256": "ef40799e387bbd343f63f7b3848037fd89d729a17540c9d2503c9379f69db6f9",
+      "archive_sha256": "5f12381a4a06d5712f42ed58737dd8020a5a263c85de8a350e9b8bbc7c720f3b",
+      "native_report_sha256": "e321a15c2e0abc3be5598ddf9151a1230d3a6f80a8e6d9a7a4527f9c4c44c5a3"
+    },
+    "quadrature": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/final-quadrature-l16-n64-01/horizons.json",
+      "sha256": "99b2747169d218bee6b6a0d0f9c9700a1402e8f21ad489f3e0246973382143b2",
+      "archive_sha256": "5f12381a4a06d5712f42ed58737dd8020a5a263c85de8a350e9b8bbc7c720f3b",
+      "native_report_sha256": "e321a15c2e0abc3be5598ddf9151a1230d3a6f80a8e6d9a7a4527f9c4c44c5a3"
+    },
+    "surface": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/final-surface36-l16-n48-01/horizons.json",
+      "sha256": "93b280177b4fe4b0bedaed8f0b7f3a79ec9a23174a128cf5ec5fb1a1b6105066",
+      "archive_sha256": "5f12381a4a06d5712f42ed58737dd8020a5a263c85de8a350e9b8bbc7c720f3b",
+      "native_report_sha256": "ae94a0fbf88e87dc1eca63bc76991416e1de36c827005076dbe9ac0a54c9d45c"
+    },
+    "grid": {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/final-middle-l16-n48-01/horizons.json",
+      "sha256": "4213afc1d312980581c52e045f5c0d7d877cb548381cd66aac5acc58936d6a8f",
+      "archive_sha256": "da7eb22afe7fc3b4ea43afbd19dcd0c5c42acf5c8a5484ef9319ea3d849f3d3c",
+      "native_report_sha256": "8f0dcdc1ed14ef94931cbe016e121874c97f852c3282973a53e4ce8545e05c91"
+    }
+  },
+  "mode_audit": {
+    "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/final-common-mode-audit-01/report.json",
+    "sha256": "b35ade6cad8fc108905d1006dd6eb5150e723b92ea303622bfaca0583f14f050",
+    "holes": [
+      {
+        "hole_index": 0,
+        "physical_vector_relative_L2": 3.501593595442889e-10,
+        "weak_residual_B_dual": [
+          9.141189848459747e-08,
+          5.1473955834580845e-08
+        ],
+        "residual_over_gap": [
+          2.554159020607725e-06,
+          1.438244591794003e-06
+        ],
+        "retained_B_dual": [
+          1.3418148142943255e-13,
+          4.1343283351547307e-13
+        ],
+        "unresolved_B_dual": [
+          9.140341969112671e-08,
+          4.982418667552754e-08
+        ]
+      },
+      {
+        "hole_index": 1,
+        "physical_vector_relative_L2": 3.5015595796379995e-10,
+        "weak_residual_B_dual": [
+          9.141242520877747e-08,
+          5.1475149563088075e-08
+        ],
+        "residual_over_gap": [
+          2.554173737665398e-06,
+          1.438277945872689e-06
+        ],
+        "retained_B_dual": [
+          1.1462348377307698e-13,
+          3.1895394853897157e-13
+        ],
+        "unresolved_B_dual": [
+          9.14039461586949e-08,
+          4.982529733548238e-08
+        ]
+      }
+    ]
+  },
+  "independent_Kerr_checks": [
+    {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv-analytic-check-01/module-report.json",
+      "sha256": "da9a3742927d25f0f78e6d4866da35fcdb945530d47410c6897c65752cd226b8",
+      "module_sha256": "318eff4609747589a5cf690dee18f51d07f71625bc20aca4ee4857d34181e15a"
+    },
+    {
+      "path": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv-analytic-check-01/affine-kerr-report.json",
+      "sha256": "5f890feeae16e62bfef2f34670db72fa27396e81406bd48ee7b13e6d8ecf47de",
+      "module_sha256": "318eff4609747589a5cf690dee18f51d07f71625bc20aca4ee4857d34181e15a"
+    }
+  ],
+  "negative_controls": [
+    {
+      "name": "changed AKV observer",
+      "rejected": true,
+      "reason": "AKV observer identity changed from qualified baseline"
+    },
+    {
+      "name": "angular comparison on different archive",
+      "rejected": true,
+      "reason": "degree: angular comparison requires the exact same archive and physics"
+    },
+    {
+      "name": "axis tilt discarded",
+      "rejected": true,
+      "reason": "AKV pole-axis tilt exceeds aligned-control monitor"
+    },
+    {
+      "name": "grid comparison changes layer",
+      "rejected": true,
+      "reason": "grid comparison changes physics, layer, export or a non-core resolution setting"
+    },
+    {
+      "name": "same-state grid comparison",
+      "rejected": true,
+      "reason": "grid comparison must use a different resolved state"
+    },
+    {
+      "name": "native dependency mismatch",
+      "rejected": true,
+      "reason": "native finder identity changed from qualified baseline"
+    },
+    {
+      "name": "different spin target fails final target gate",
+      "rejected": true,
+      "reason": "final AKV target agreement exceeds the declared control tolerance"
+    }
+  ],
+  "qualifier_sha256": "e6f659c122dc9507f347cd7636b6106f844660f64c02e776ae55f7f38f16ebec",
+  "caveats": [
+    "Finite angular/grid differences are sensitivities, not rigorous continuum error bounds.",
+    "The nonzero enlarged-space weak residual is retained. Its gap quotient is a field diagnostic, not a proven spin-error floor.",
+    "The lowest mode is qualified only over the finite tested harmonic and quadrature family.",
+    "No evolution, eccentricity control, symmetry averaging, or trial-dependent unit renormalization."
+  ]
+}

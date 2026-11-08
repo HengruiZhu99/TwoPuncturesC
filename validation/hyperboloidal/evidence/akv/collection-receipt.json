@@ -1,0 +1,2012 @@
+{
+  "status": "collected-completed-bounded-evidence",
+  "source_root": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet",
+  "final_index": {
+    "path": "build-hyperboloidal/akv/final-acceptance-index.json",
+    "sha256": "024ad6225bf260652d970506e0b01e53e8f18492022a986694646021f4d9a85d"
+  },
+  "preserved_coordinate_baseline": {
+    "path": "validation/hyperboloidal/evidence/parameter-control/manifest.json",
+    "sha256": "b07d704be8932147a9d1f323eb469ad515bca32b303463bfc456c0b047b53f4f",
+    "git_commit": "22deb2d6e10f99e0cbc13badeebd9dd02cd6f6ca"
+  },
+  "copied_sources": {
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/akv.log": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/akv.log",
+      "bytes": 245,
+      "sha256": "9294c758bec7723aa2a46a62a95ade2ee51bc6091c98f9df59c917e3d47632e7"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/bondi/profiles.npz": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/bondi/profiles.npz",
+      "bytes": 63178,
+      "sha256": "41dd3835b0ac24531b331ccf39695c90862f4af234e798ecc19f36e7c64cbb5a"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/bondi/report.json": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/bondi/report.json",
+      "bytes": 12496,
+      "sha256": "08118d9cbe88f40564aa37b9d39927d8d129c17505d861343e2cf6a6f7faecb0"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/bondi.log": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/bondi.log",
+      "bytes": 2461,
+      "sha256": "c49d6788b4fde6262a8d235f24e5aaf5fd4e2437c6b9c85b6fbf91c5063ad6b0"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/configuration.json": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/configuration.json",
+      "bytes": 1518,
+      "sha256": "429805d910106595090eede6ad1dd0d01e2815d142c0a301d5a4e78db15e31a2"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/horizons/akv_source_snapshot/hyperboloidal_akv.py": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/horizons/akv_source_snapshot/hyperboloidal_akv.py",
+      "bytes": 20573,
+      "sha256": "318eff4609747589a5cf690dee18f51d07f71625bc20aca4ee4857d34181e15a"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/horizons/akv_source_snapshot/hyperboloidal_parameter_control.py": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/horizons/akv_source_snapshot/hyperboloidal_parameter_control.py",
+      "bytes": 16358,
+      "sha256": "ea05edce65c592b1fd770d7404f2747fc81e73f833dc1469fcefadd4ef1fe340"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/horizons/akv_source_snapshot/measure_binary_akv.py": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/horizons/akv_source_snapshot/measure_binary_akv.py",
+      "bytes": 9303,
+      "sha256": "02e01f11b3f65ea5835b238570a734957a17c0bdb262a1aea237405a6db80640"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/horizons/hole-0.native-trial.json": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/horizons/hole-0.native-trial.json",
+      "bytes": 293612,
+      "sha256": "9a18fb55bd4a8a652895f94be8d064a605ed76456001c92b61b77aaf97fcf8a2"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/horizons/hole-1.native-trial.json": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/horizons/hole-1.native-trial.json",
+      "bytes": 293671,
+      "sha256": "98f6773121b39ec7fd5f863dd66b40ffa0e79eb621a2741f530548047e4c0815"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/horizons/horizons.json": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/horizons/horizons.json",
+      "bytes": 108568,
+      "sha256": "7ba97bf2e926a0dee62e487aed873076d2b9c2a0923c004c234e4a3a0297bb82"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/horizons.log": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/horizons.log",
+      "bytes": 614,
+      "sha256": "1b12d68ef229f8a4edd2aaff9b7a160fc8610b11323360364623714cbc2ddb43"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/context.json": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/context.json",
+      "bytes": 25151,
+      "sha256": "65a1567e030dfbb103f8377ea91ac2da27f3755b0628180f4d42303a872d5db1"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/finder_source_snapshot/fastflow.cpp": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/finder_source_snapshot/fastflow.cpp",
+      "bytes": 63085,
+      "sha256": "6f9d42e18219f6043e2ab617babeb8448a9a7865d8e0897c500f8b3aece746eb"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/finder_source_snapshot/fastflow.hpp": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/finder_source_snapshot/fastflow.hpp",
+      "bytes": 8051,
+      "sha256": "1d23bab2d031da747c12f4e3bb3c6d667ec0539aac504442a31aa5aacf0303d1"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/finder_source_snapshot/hyperboloidal_fastflow.py": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/finder_source_snapshot/hyperboloidal_fastflow.py",
+      "bytes": 12495,
+      "sha256": "0ff39dec06e01c8591d81c5af0eec52ef0f2032ac9e5980e2d3f4df1f3ecd725"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/finder_source_snapshot/hyperboloidal_fastflow_bridge.cpp": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/finder_source_snapshot/hyperboloidal_fastflow_bridge.cpp",
+      "bytes": 9235,
+      "sha256": "a8df0bb466c97bddd1bb940b359a23e9a7b6ed1a449722c3fbabf435674f140a"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/finder_source_snapshot/measure_binary_horizons.py": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/finder_source_snapshot/measure_binary_horizons.py",
+      "bytes": 7414,
+      "sha256": "ed13fdeee53cf127546b0835c1b1eed710b853caa613d9bfe1b7e975847ee6b5"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/hole-0.horizon_shape_0.txt": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/hole-0.horizon_shape_0.txt",
+      "bytes": 14713,
+      "sha256": "094204ea40b88e101016c24ade5ab0b62694235405494768163df9bb3b5702c9"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/hole-0.horizon_summary_0.txt": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/hole-0.horizon_summary_0.txt",
+      "bytes": 317,
+      "sha256": "9d22b124f8cfd1187e0e2f13d7b2ef4edf1d39086490fd21065073fa3427f7bf"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/hole-0.horizon_verbose_0.txt": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/hole-0.horizon_verbose_0.txt",
+      "bytes": 28690,
+      "sha256": "e6ca58844655ea957e682467676d482ba18fcacb669fa12467abb908c47d8058"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/hole-0.last_trial.json": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/hole-0.last_trial.json",
+      "bytes": 293612,
+      "sha256": "9a18fb55bd4a8a652895f94be8d064a605ed76456001c92b61b77aaf97fcf8a2"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/hole-0.result.json": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/hole-0.result.json",
+      "bytes": 11821,
+      "sha256": "3fda338be09df4e47b2f4a4249f12a793f93d27c6337acfbaf90ccb71836d4cd"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/hole-1.horizon_shape_0.txt": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/hole-1.horizon_shape_0.txt",
+      "bytes": 14726,
+      "sha256": "76b430338ba1ad7ba0d46cf501fbe4ef5c8f9c1a1d2fe33927f5a44894493218"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/hole-1.horizon_summary_0.txt": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/hole-1.horizon_summary_0.txt",
+      "bytes": 318,
+      "sha256": "befdc206e7aca2682f2c628dfa35d9cec375758817e7e2a11c45aa3d9ab020bd"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/hole-1.horizon_verbose_0.txt": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/hole-1.horizon_verbose_0.txt",
+      "bytes": 28692,
+      "sha256": "9e1d73c4f849e9ed55de486674b2102f3f0e211eb2d8dcdb4951cc5358a838a1"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/hole-1.last_trial.json": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/hole-1.last_trial.json",
+      "bytes": 293671,
+      "sha256": "98f6773121b39ec7fd5f863dd66b40ffa0e79eb621a2741f530548047e4c0815"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/hole-1.result.json": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/hole-1.result.json",
+      "bytes": 11820,
+      "sha256": "28142926c894e4f1cc47b6e2ac3fa57f57de561e93e648c2bd86b615c6118985"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/horizons.json": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/horizons.json",
+      "bytes": 49962,
+      "sha256": "e321a15c2e0abc3be5598ddf9151a1230d3a6f80a8e6d9a7a4527f9c4c44c5a3"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/checkpoint-history.json": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/checkpoint-history.json",
+      "bytes": 1099,
+      "sha256": "f608c8b4c54c94c555345e74288c08047939cde522bf675af5a0556ef5850f4c"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/configuration.json": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/configuration.json",
+      "bytes": 1518,
+      "sha256": "429805d910106595090eede6ad1dd0d01e2815d142c0a301d5a4e78db15e31a2"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/report.json": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/report.json",
+      "bytes": 13676,
+      "sha256": "106485e8bbc44f237c6ddcb9c5f6c8f1094214eab1b6f0e070195d3f445420f9"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/solution.npz": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/solution.npz",
+      "bytes": 9323288,
+      "sha256": "5f12381a4a06d5712f42ed58737dd8020a5a263c85de8a350e9b8bbc7c720f3b"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_akv.py": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_akv.py",
+      "bytes": 20573,
+      "sha256": "318eff4609747589a5cf690dee18f51d07f71625bc20aca4ee4857d34181e15a"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_binary_core.py": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_binary_core.py",
+      "bytes": 9391,
+      "sha256": "da5288d7d30ba406f29444db860a84ba4f01ffa6cbc2c57038e541ba2b6e7f0b"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_binary_sampler.py": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_binary_sampler.py",
+      "bytes": 13443,
+      "sha256": "c5cf54f0ca1a7ef4eaac3e5eb47ed149c6aa6d50a43423aa2b42dc092f245bce"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_binary_solver.py": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_binary_solver.py",
+      "bytes": 23378,
+      "sha256": "6a46a19b33f002c2bd97f3a02b1856d64a8cdac6328c5f19d77f2d09fc1b8da5"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_bondi.py": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_bondi.py",
+      "bytes": 7400,
+      "sha256": "11ae7b59a49694092a1fc8c0ac520c2728c3e1c0a49d362e06e1d3becb4b9cbb"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_curved.py": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_curved.py",
+      "bytes": 7876,
+      "sha256": "4289af3d1bbcf7373f2079ddf1a263b4e4ba7f66409d7f5a3fd6075855901749"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_curved_verify.py": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_curved_verify.py",
+      "bytes": 7148,
+      "sha256": "a82890bc2f985c0a35bdb625b8c662c957b0306e40a40ffc285c70b396a437d4"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_evolution_export.py": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_evolution_export.py",
+      "bytes": 8019,
+      "sha256": "05263c5a9351e2ea09331d50d3a5dcf4d008cbbb20e3d47cdf383b5629bd9d10"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_fastflow.py": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_fastflow.py",
+      "bytes": 12495,
+      "sha256": "0ff39dec06e01c8591d81c5af0eec52ef0f2032ac9e5980e2d3f4df1f3ecd725"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_grid.py": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_grid.py",
+      "bytes": 18759,
+      "sha256": "a0ad2942651efc2f6083e81000a40c01cffe6656548804ea20d513b1f95df096"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_hawking.py": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_hawking.py",
+      "bytes": 4342,
+      "sha256": "6afaa2ac8d5a4711084020ceca4c47574942f09c2403aab35d299df235525519"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_hispid.py": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_hispid.py",
+      "bytes": 28426,
+      "sha256": "3a251e69cca0d8f864c4dce73fd8d9dcd717f116d45bedb12d92a507417aaa27"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_parameter_control.py": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_parameter_control.py",
+      "bytes": 16358,
+      "sha256": "ea05edce65c592b1fd770d7404f2747fc81e73f833dc1469fcefadd4ef1fe340"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_prolate.py": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_prolate.py",
+      "bytes": 33040,
+      "sha256": "9cdccc1c1846bcb9f9efddfd10b4940c8b802c6d3593aa7e4d95105686df7b72"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_puncture_log.py": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_puncture_log.py",
+      "bytes": 6004,
+      "sha256": "3e40fc8b6e6b5117f070d884230b63376122ebde8041890a35411ba60f0eaca4"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_radial.py": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_radial.py",
+      "bytes": 22390,
+      "sha256": "ff66022dfd99896693278d721b23c461d78b521c1ca03829ae5f15327097c82c"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_reference.py": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_reference.py",
+      "bytes": 13326,
+      "sha256": "cef7a22b9d55ff5ca3f02e0705a415197d7383d9d066046b13e85e2b5c1ca753"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_solver.py": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_solver.py",
+      "bytes": 21804,
+      "sha256": "c832acd49f2c3f466e471911c28af63e34ecfb2a51cf0e8c3128d2b5a89f7efc"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_spherical_patch.py": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_spherical_patch.py",
+      "bytes": 9074,
+      "sha256": "f82212122a1e75439caffa149d12c0532a86982169389c7f0eef353d26f748db"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_vector_background.py": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_vector_background.py",
+      "bytes": 3466,
+      "sha256": "aa063b221a23369c64eef28c1380b26d6a5d3f5315ebbe484915f9a304a6815f"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_verify.py": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_verify.py",
+      "bytes": 15837,
+      "sha256": "c8ccca793eb3792476a178cf582866da233edc277eb09de594808dc3e0deb8cd"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/include/HiSpID.h": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/include/HiSpID.h",
+      "bytes": 11465,
+      "sha256": "1ca44210c17ceddab1cdf3eea88f12bb1b79ca1a7f3b3b396ab5c6a4105b9a0a"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/run_binary.py": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/run_binary.py",
+      "bytes": 16868,
+      "sha256": "67cabde4152df6bcd5c43439a0993ae5e8b72e5ef4e7e209c9587dce16dd0b02"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/src/HiSpID_geometry_kernels.hpp": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/src/HiSpID_geometry_kernels.hpp",
+      "bytes": 15294,
+      "sha256": "1b1532f47910bcef8bde3e1f72ae19b999874fb8a1b604085cbd44e5c1e1f338"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/src/HiSpID_geometry_types.hpp": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/src/HiSpID_geometry_types.hpp",
+      "bytes": 1287,
+      "sha256": "35ddf5e46531a1ff526ac67c3d63cf0d87e4fd5b178dda6b236c3bf9934e4753"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/src/HiSpID_jets.hpp": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/src/HiSpID_jets.hpp",
+      "bytes": 5557,
+      "sha256": "ab752f453e6a6fa16cb861edba6cb9736f48a34719e6a81091154611ef4b6449"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/src/HiSpID_trumpet.hpp": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/src/HiSpID_trumpet.hpp",
+      "bytes": 5795,
+      "sha256": "48ed6a44cc5fe84d914361956ef87fb542cba58408f7ab4d017422ea52146789"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/src/hyperboloidal_hispid_bridge.cpp": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/src/hyperboloidal_hispid_bridge.cpp",
+      "bytes": 8147,
+      "sha256": "04c9467ce448c73963843e96732fc1e8be1a66a98cf444767d55e1f76c950356"
+    },
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve.log": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve.log",
+      "bytes": 10250,
+      "sha256": "a62c32ec07d833e30fe5e767f39eea2d791c3174de0ca587eb1023607c41e993"
+    },
+    "build-hyperboloidal/akv/calibration-01/report.json": {
+      "path": "build-hyperboloidal/akv/calibration-01/report.json",
+      "bytes": 50007,
+      "sha256": "c3ee0dd47a6c6ceede7cafbb5d097422a7d806c13eac5fe6128df07b56947c20"
+    },
+    "build-hyperboloidal/akv/calibration-01.log": {
+      "path": "build-hyperboloidal/akv/calibration-01.log",
+      "bytes": 510,
+      "sha256": "b07743c6d37ed3c2c6538706bb01fbecb576fd6bdce31303bda8429b41b1506e"
+    },
+    "build-hyperboloidal/akv/campaign-commands.json": {
+      "path": "build-hyperboloidal/akv/campaign-commands.json",
+      "bytes": 3243,
+      "sha256": "b887924fc3dc174f454234010f733ecb8261b820c12f0fdc8a7e1a95ba420420"
+    },
+    "build-hyperboloidal/akv/common-mode-audit-01/compare_akv_modes.py": {
+      "path": "build-hyperboloidal/akv/common-mode-audit-01/compare_akv_modes.py",
+      "bytes": 12316,
+      "sha256": "e417e39bd15780b76e468a93265f88b94205784819bf81757b20aed0a287221b"
+    },
+    "build-hyperboloidal/akv/common-mode-audit-01/hole-0.npz": {
+      "path": "build-hyperboloidal/akv/common-mode-audit-01/hole-0.npz",
+      "bytes": 880450,
+      "sha256": "8c6f5b29825d47711e190197cd236972513caa50fa2795f898612f77a6eddfe5"
+    },
+    "build-hyperboloidal/akv/common-mode-audit-01/hole-1.npz": {
+      "path": "build-hyperboloidal/akv/common-mode-audit-01/hole-1.npz",
+      "bytes": 880057,
+      "sha256": "52247f9704495b07bd168ff1198c5a474d7b8182ebedf7dc41b5366a969fee27"
+    },
+    "build-hyperboloidal/akv/common-mode-audit-01/report.json": {
+      "path": "build-hyperboloidal/akv/common-mode-audit-01/report.json",
+      "bytes": 22813,
+      "sha256": "1e47081517bd0cbc7f602f61bdf9615b306403332494180b8b9ef71aa35263f0"
+    },
+    "build-hyperboloidal/akv/common-mode-audit-01.log": {
+      "path": "build-hyperboloidal/akv/common-mode-audit-01.log",
+      "bytes": 786,
+      "sha256": "2f8ac1b77727485143154b13d7a62ed4423413abcc3a0309ce3245fbba88e099"
+    },
+    "build-hyperboloidal/akv/control-tests-01.log": {
+      "path": "build-hyperboloidal/akv/control-tests-01.log",
+      "bytes": 1938,
+      "sha256": "21324db7ad44cbe806000c81ff354d7c4053706e7333f73fb6090506be522fd9"
+    },
+    "build-hyperboloidal/akv/control-tests-02.log": {
+      "path": "build-hyperboloidal/akv/control-tests-02.log",
+      "bytes": 114,
+      "sha256": "3e995bc55d221b5a51d7ac99dd716e3402bdece035a847ed73ec1a399adbb0a3"
+    },
+    "build-hyperboloidal/akv/controller-cli-tests-01.log": {
+      "path": "build-hyperboloidal/akv/controller-cli-tests-01.log",
+      "bytes": 493,
+      "sha256": "77544daa332e8d0dfc67338d4cd10d482a2ebd85ca0c7e3b7979c2013e370cf4"
+    },
+    "build-hyperboloidal/akv/controller-source-01/manifest.json": {
+      "path": "build-hyperboloidal/akv/controller-source-01/manifest.json",
+      "bytes": 3084,
+      "sha256": "f96c1c07c1e08736db09a38c0488ac821b55334207fa5f170bafaed3a9cba06f"
+    },
+    "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_akv.py": {
+      "path": "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_akv.py",
+      "bytes": 20573,
+      "sha256": "318eff4609747589a5cf690dee18f51d07f71625bc20aca4ee4857d34181e15a"
+    },
+    "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_binary_core.py": {
+      "path": "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_binary_core.py",
+      "bytes": 9391,
+      "sha256": "da5288d7d30ba406f29444db860a84ba4f01ffa6cbc2c57038e541ba2b6e7f0b"
+    },
+    "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_binary_sampler.py": {
+      "path": "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_binary_sampler.py",
+      "bytes": 13443,
+      "sha256": "c5cf54f0ca1a7ef4eaac3e5eb47ed149c6aa6d50a43423aa2b42dc092f245bce"
+    },
+    "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_binary_solver.py": {
+      "path": "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_binary_solver.py",
+      "bytes": 23378,
+      "sha256": "6a46a19b33f002c2bd97f3a02b1856d64a8cdac6328c5f19d77f2d09fc1b8da5"
+    },
+    "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_bondi.py": {
+      "path": "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_bondi.py",
+      "bytes": 7400,
+      "sha256": "11ae7b59a49694092a1fc8c0ac520c2728c3e1c0a49d362e06e1d3becb4b9cbb"
+    },
+    "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_curved.py": {
+      "path": "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_curved.py",
+      "bytes": 7876,
+      "sha256": "4289af3d1bbcf7373f2079ddf1a263b4e4ba7f66409d7f5a3fd6075855901749"
+    },
+    "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_curved_verify.py": {
+      "path": "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_curved_verify.py",
+      "bytes": 7148,
+      "sha256": "a82890bc2f985c0a35bdb625b8c662c957b0306e40a40ffc285c70b396a437d4"
+    },
+    "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_evolution_export.py": {
+      "path": "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_evolution_export.py",
+      "bytes": 8019,
+      "sha256": "05263c5a9351e2ea09331d50d3a5dcf4d008cbbb20e3d47cdf383b5629bd9d10"
+    },
+    "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_fastflow.py": {
+      "path": "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_fastflow.py",
+      "bytes": 12495,
+      "sha256": "0ff39dec06e01c8591d81c5af0eec52ef0f2032ac9e5980e2d3f4df1f3ecd725"
+    },
+    "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_grid.py": {
+      "path": "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_grid.py",
+      "bytes": 18759,
+      "sha256": "a0ad2942651efc2f6083e81000a40c01cffe6656548804ea20d513b1f95df096"
+    },
+    "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_hawking.py": {
+      "path": "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_hawking.py",
+      "bytes": 4342,
+      "sha256": "6afaa2ac8d5a4711084020ceca4c47574942f09c2403aab35d299df235525519"
+    },
+    "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_hispid.py": {
+      "path": "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_hispid.py",
+      "bytes": 28426,
+      "sha256": "3a251e69cca0d8f864c4dce73fd8d9dcd717f116d45bedb12d92a507417aaa27"
+    },
+    "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_parameter_control.py": {
+      "path": "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_parameter_control.py",
+      "bytes": 16358,
+      "sha256": "ea05edce65c592b1fd770d7404f2747fc81e73f833dc1469fcefadd4ef1fe340"
+    },
+    "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_prolate.py": {
+      "path": "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_prolate.py",
+      "bytes": 33040,
+      "sha256": "9cdccc1c1846bcb9f9efddfd10b4940c8b802c6d3593aa7e4d95105686df7b72"
+    },
+    "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_puncture_log.py": {
+      "path": "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_puncture_log.py",
+      "bytes": 6004,
+      "sha256": "3e40fc8b6e6b5117f070d884230b63376122ebde8041890a35411ba60f0eaca4"
+    },
+    "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_radial.py": {
+      "path": "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_radial.py",
+      "bytes": 22390,
+      "sha256": "ff66022dfd99896693278d721b23c461d78b521c1ca03829ae5f15327097c82c"
+    },
+    "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_reference.py": {
+      "path": "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_reference.py",
+      "bytes": 13326,
+      "sha256": "cef7a22b9d55ff5ca3f02e0705a415197d7383d9d066046b13e85e2b5c1ca753"
+    },
+    "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_solver.py": {
+      "path": "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_solver.py",
+      "bytes": 21804,
+      "sha256": "c832acd49f2c3f466e471911c28af63e34ecfb2a51cf0e8c3128d2b5a89f7efc"
+    },
+    "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_spherical_patch.py": {
+      "path": "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_spherical_patch.py",
+      "bytes": 9074,
+      "sha256": "f82212122a1e75439caffa149d12c0532a86982169389c7f0eef353d26f748db"
+    },
+    "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_vector_background.py": {
+      "path": "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_vector_background.py",
+      "bytes": 3466,
+      "sha256": "aa063b221a23369c64eef28c1380b26d6a5d3f5315ebbe484915f9a304a6815f"
+    },
+    "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_verify.py": {
+      "path": "build-hyperboloidal/akv/controller-source-01/python/hyperboloidal_verify.py",
+      "bytes": 15837,
+      "sha256": "c8ccca793eb3792476a178cf582866da233edc277eb09de594808dc3e0deb8cd"
+    },
+    "build-hyperboloidal/akv/controller-source-01/validation/hyperboloidal/control_binary_parameters.py": {
+      "path": "build-hyperboloidal/akv/controller-source-01/validation/hyperboloidal/control_binary_parameters.py",
+      "bytes": 19264,
+      "sha256": "05ac91b044fcd1b6268b18d82080d8c8edaafe6c5144f57847750053dccf08f9"
+    },
+    "build-hyperboloidal/akv/controller-source-01/validation/hyperboloidal/diagnose_bondi.py": {
+      "path": "build-hyperboloidal/akv/controller-source-01/validation/hyperboloidal/diagnose_bondi.py",
+      "bytes": 4429,
+      "sha256": "4d0c964db12f8e1e76e2d06cd509a12ef42abb8f5cad41178afddfa1fb4440ba"
+    },
+    "build-hyperboloidal/akv/controller-source-01/validation/hyperboloidal/measure_binary_akv.py": {
+      "path": "build-hyperboloidal/akv/controller-source-01/validation/hyperboloidal/measure_binary_akv.py",
+      "bytes": 9303,
+      "sha256": "02e01f11b3f65ea5835b238570a734957a17c0bdb262a1aea237405a6db80640"
+    },
+    "build-hyperboloidal/akv/controller-source-01/validation/hyperboloidal/measure_binary_horizons.py": {
+      "path": "build-hyperboloidal/akv/controller-source-01/validation/hyperboloidal/measure_binary_horizons.py",
+      "bytes": 7414,
+      "sha256": "ed13fdeee53cf127546b0835c1b1eed710b853caa613d9bfe1b7e975847ee6b5"
+    },
+    "build-hyperboloidal/akv/controller-source-01/validation/hyperboloidal/run_binary.py": {
+      "path": "build-hyperboloidal/akv/controller-source-01/validation/hyperboloidal/run_binary.py",
+      "bytes": 16868,
+      "sha256": "67cabde4152df6bcd5c43439a0993ae5e8b72e5ef4e7e209c9587dce16dd0b02"
+    },
+    "build-hyperboloidal/akv/coordinate-baseline-l16-n48-01/akv_source_snapshot/hyperboloidal_akv.py": {
+      "path": "build-hyperboloidal/akv/coordinate-baseline-l16-n48-01/akv_source_snapshot/hyperboloidal_akv.py",
+      "bytes": 20573,
+      "sha256": "318eff4609747589a5cf690dee18f51d07f71625bc20aca4ee4857d34181e15a"
+    },
+    "build-hyperboloidal/akv/coordinate-baseline-l16-n48-01/akv_source_snapshot/hyperboloidal_parameter_control.py": {
+      "path": "build-hyperboloidal/akv/coordinate-baseline-l16-n48-01/akv_source_snapshot/hyperboloidal_parameter_control.py",
+      "bytes": 16358,
+      "sha256": "ea05edce65c592b1fd770d7404f2747fc81e73f833dc1469fcefadd4ef1fe340"
+    },
+    "build-hyperboloidal/akv/coordinate-baseline-l16-n48-01/akv_source_snapshot/measure_binary_akv.py": {
+      "path": "build-hyperboloidal/akv/coordinate-baseline-l16-n48-01/akv_source_snapshot/measure_binary_akv.py",
+      "bytes": 9303,
+      "sha256": "02e01f11b3f65ea5835b238570a734957a17c0bdb262a1aea237405a6db80640"
+    },
+    "build-hyperboloidal/akv/coordinate-baseline-l16-n48-01/hole-0.native-trial.json": {
+      "path": "build-hyperboloidal/akv/coordinate-baseline-l16-n48-01/hole-0.native-trial.json",
+      "bytes": 293631,
+      "sha256": "9786bdb8935d4dfd2237ef1bbad602154de2df5dbaab3ff9a6957cd9a593e059"
+    },
+    "build-hyperboloidal/akv/coordinate-baseline-l16-n48-01/hole-1.native-trial.json": {
+      "path": "build-hyperboloidal/akv/coordinate-baseline-l16-n48-01/hole-1.native-trial.json",
+      "bytes": 293647,
+      "sha256": "4c357c2f1bc215182e5da35a09f85ad78e67ca7e5748bc5abc5426ce4a8e62a8"
+    },
+    "build-hyperboloidal/akv/coordinate-baseline-l16-n48-01/horizons.json": {
+      "path": "build-hyperboloidal/akv/coordinate-baseline-l16-n48-01/horizons.json",
+      "bytes": 109020,
+      "sha256": "2915090a91c50cd4ccb3953585d99121e9e5c6f5ec13e9a69c9fd1c734ed7875"
+    },
+    "build-hyperboloidal/akv/coordinate-baseline-l16-n48-01.log": {
+      "path": "build-hyperboloidal/akv/coordinate-baseline-l16-n48-01.log",
+      "bytes": 247,
+      "sha256": "3adaa4b2f761930f39b7065c8932e87995ef1b790bde4134a721d2280bfeb589"
+    },
+    "build-hyperboloidal/akv/coordinate-baseline-l16-n64-01/akv_source_snapshot/hyperboloidal_akv.py": {
+      "path": "build-hyperboloidal/akv/coordinate-baseline-l16-n64-01/akv_source_snapshot/hyperboloidal_akv.py",
+      "bytes": 20573,
+      "sha256": "318eff4609747589a5cf690dee18f51d07f71625bc20aca4ee4857d34181e15a"
+    },
+    "build-hyperboloidal/akv/coordinate-baseline-l16-n64-01/akv_source_snapshot/hyperboloidal_parameter_control.py": {
+      "path": "build-hyperboloidal/akv/coordinate-baseline-l16-n64-01/akv_source_snapshot/hyperboloidal_parameter_control.py",
+      "bytes": 16358,
+      "sha256": "ea05edce65c592b1fd770d7404f2747fc81e73f833dc1469fcefadd4ef1fe340"
+    },
+    "build-hyperboloidal/akv/coordinate-baseline-l16-n64-01/akv_source_snapshot/measure_binary_akv.py": {
+      "path": "build-hyperboloidal/akv/coordinate-baseline-l16-n64-01/akv_source_snapshot/measure_binary_akv.py",
+      "bytes": 9303,
+      "sha256": "02e01f11b3f65ea5835b238570a734957a17c0bdb262a1aea237405a6db80640"
+    },
+    "build-hyperboloidal/akv/coordinate-baseline-l16-n64-01/hole-0.native-trial.json": {
+      "path": "build-hyperboloidal/akv/coordinate-baseline-l16-n64-01/hole-0.native-trial.json",
+      "bytes": 293631,
+      "sha256": "9786bdb8935d4dfd2237ef1bbad602154de2df5dbaab3ff9a6957cd9a593e059"
+    },
+    "build-hyperboloidal/akv/coordinate-baseline-l16-n64-01/hole-1.native-trial.json": {
+      "path": "build-hyperboloidal/akv/coordinate-baseline-l16-n64-01/hole-1.native-trial.json",
+      "bytes": 293647,
+      "sha256": "4c357c2f1bc215182e5da35a09f85ad78e67ca7e5748bc5abc5426ce4a8e62a8"
+    },
+    "build-hyperboloidal/akv/coordinate-baseline-l16-n64-01/horizons.json": {
+      "path": "build-hyperboloidal/akv/coordinate-baseline-l16-n64-01/horizons.json",
+      "bytes": 109014,
+      "sha256": "2bf0a7b3a8a129028ca5698f82b15f62449e36eeac0883e41a6311030215b581"
+    },
+    "build-hyperboloidal/akv/coordinate-baseline-l16-n64-01.log": {
+      "path": "build-hyperboloidal/akv/coordinate-baseline-l16-n64-01.log",
+      "bytes": 246,
+      "sha256": "6df6b387946ebf5ab8d374634e2fffdbf979d5443075ba9fdfbf76494a3fd48c"
+    },
+    "build-hyperboloidal/akv/coordinate-baseline-l24-n64-01/akv_source_snapshot/hyperboloidal_akv.py": {
+      "path": "build-hyperboloidal/akv/coordinate-baseline-l24-n64-01/akv_source_snapshot/hyperboloidal_akv.py",
+      "bytes": 20573,
+      "sha256": "318eff4609747589a5cf690dee18f51d07f71625bc20aca4ee4857d34181e15a"
+    },
+    "build-hyperboloidal/akv/coordinate-baseline-l24-n64-01/akv_source_snapshot/hyperboloidal_parameter_control.py": {
+      "path": "build-hyperboloidal/akv/coordinate-baseline-l24-n64-01/akv_source_snapshot/hyperboloidal_parameter_control.py",
+      "bytes": 16358,
+      "sha256": "ea05edce65c592b1fd770d7404f2747fc81e73f833dc1469fcefadd4ef1fe340"
+    },
+    "build-hyperboloidal/akv/coordinate-baseline-l24-n64-01/akv_source_snapshot/measure_binary_akv.py": {
+      "path": "build-hyperboloidal/akv/coordinate-baseline-l24-n64-01/akv_source_snapshot/measure_binary_akv.py",
+      "bytes": 9303,
+      "sha256": "02e01f11b3f65ea5835b238570a734957a17c0bdb262a1aea237405a6db80640"
+    },
+    "build-hyperboloidal/akv/coordinate-baseline-l24-n64-01/hole-0.native-trial.json": {
+      "path": "build-hyperboloidal/akv/coordinate-baseline-l24-n64-01/hole-0.native-trial.json",
+      "bytes": 293631,
+      "sha256": "9786bdb8935d4dfd2237ef1bbad602154de2df5dbaab3ff9a6957cd9a593e059"
+    },
+    "build-hyperboloidal/akv/coordinate-baseline-l24-n64-01/hole-1.native-trial.json": {
+      "path": "build-hyperboloidal/akv/coordinate-baseline-l24-n64-01/hole-1.native-trial.json",
+      "bytes": 293647,
+      "sha256": "4c357c2f1bc215182e5da35a09f85ad78e67ca7e5748bc5abc5426ce4a8e62a8"
+    },
+    "build-hyperboloidal/akv/coordinate-baseline-l24-n64-01/horizons.json": {
+      "path": "build-hyperboloidal/akv/coordinate-baseline-l24-n64-01/horizons.json",
+      "bytes": 131789,
+      "sha256": "e6a0ad7eced66598d4e999b89fb907ca16ebd553a05d2ee7951132ae5b50d810"
+    },
+    "build-hyperboloidal/akv/coordinate-baseline-l24-n64-01.log": {
+      "path": "build-hyperboloidal/akv/coordinate-baseline-l24-n64-01.log",
+      "bytes": 247,
+      "sha256": "a8ec9d87edea3312dddbc067de57427112b04c3206d07c303c34ef9c645becc1"
+    },
+    "build-hyperboloidal/akv/coordinate-fine-surface36-l16-n48-01/akv_source_snapshot/hyperboloidal_akv.py": {
+      "path": "build-hyperboloidal/akv/coordinate-fine-surface36-l16-n48-01/akv_source_snapshot/hyperboloidal_akv.py",
+      "bytes": 20573,
+      "sha256": "318eff4609747589a5cf690dee18f51d07f71625bc20aca4ee4857d34181e15a"
+    },
+    "build-hyperboloidal/akv/coordinate-fine-surface36-l16-n48-01/akv_source_snapshot/hyperboloidal_parameter_control.py": {
+      "path": "build-hyperboloidal/akv/coordinate-fine-surface36-l16-n48-01/akv_source_snapshot/hyperboloidal_parameter_control.py",
+      "bytes": 16358,
+      "sha256": "ea05edce65c592b1fd770d7404f2747fc81e73f833dc1469fcefadd4ef1fe340"
+    },
+    "build-hyperboloidal/akv/coordinate-fine-surface36-l16-n48-01/akv_source_snapshot/measure_binary_akv.py": {
+      "path": "build-hyperboloidal/akv/coordinate-fine-surface36-l16-n48-01/akv_source_snapshot/measure_binary_akv.py",
+      "bytes": 9303,
+      "sha256": "02e01f11b3f65ea5835b238570a734957a17c0bdb262a1aea237405a6db80640"
+    },
+    "build-hyperboloidal/akv/coordinate-fine-surface36-l16-n48-01/hole-0.native-trial.json": {
+      "path": "build-hyperboloidal/akv/coordinate-fine-surface36-l16-n48-01/hole-0.native-trial.json",
+      "bytes": 417961,
+      "sha256": "87fff5265a71496dc83de46ae39beccb8506153d77e15721cba288ad7c5a943e"
+    },
+    "build-hyperboloidal/akv/coordinate-fine-surface36-l16-n48-01/hole-1.native-trial.json": {
+      "path": "build-hyperboloidal/akv/coordinate-fine-surface36-l16-n48-01/hole-1.native-trial.json",
+      "bytes": 417953,
+      "sha256": "8f5961d3c075995b6672a6bddef34c04021870d1c0d01131cb4b4270ec683cc0"
+    },
+    "build-hyperboloidal/akv/coordinate-fine-surface36-l16-n48-01/horizons.json": {
+      "path": "build-hyperboloidal/akv/coordinate-fine-surface36-l16-n48-01/horizons.json",
+      "bytes": 108918,
+      "sha256": "93f07377c32eb256a100d79a88367dab49f65a7a3aed53d8854e4d4a36fa79ed"
+    },
+    "build-hyperboloidal/akv/coordinate-fine-surface36-l16-n48-01.log": {
+      "path": "build-hyperboloidal/akv/coordinate-fine-surface36-l16-n48-01.log",
+      "bytes": 247,
+      "sha256": "69f933177db60f0b26dc38b0a7c2bc7aea6fabe9a7c13e4a8f56dae8bd03709f"
+    },
+    "build-hyperboloidal/akv/coordinate-middle-l16-n48-01/akv_source_snapshot/hyperboloidal_akv.py": {
+      "path": "build-hyperboloidal/akv/coordinate-middle-l16-n48-01/akv_source_snapshot/hyperboloidal_akv.py",
+      "bytes": 20573,
+      "sha256": "318eff4609747589a5cf690dee18f51d07f71625bc20aca4ee4857d34181e15a"
+    },
+    "build-hyperboloidal/akv/coordinate-middle-l16-n48-01/akv_source_snapshot/hyperboloidal_parameter_control.py": {
+      "path": "build-hyperboloidal/akv/coordinate-middle-l16-n48-01/akv_source_snapshot/hyperboloidal_parameter_control.py",
+      "bytes": 16358,
+      "sha256": "ea05edce65c592b1fd770d7404f2747fc81e73f833dc1469fcefadd4ef1fe340"
+    },
+    "build-hyperboloidal/akv/coordinate-middle-l16-n48-01/akv_source_snapshot/measure_binary_akv.py": {
+      "path": "build-hyperboloidal/akv/coordinate-middle-l16-n48-01/akv_source_snapshot/measure_binary_akv.py",
+      "bytes": 9303,
+      "sha256": "02e01f11b3f65ea5835b238570a734957a17c0bdb262a1aea237405a6db80640"
+    },
+    "build-hyperboloidal/akv/coordinate-middle-l16-n48-01/hole-0.native-trial.json": {
+      "path": "build-hyperboloidal/akv/coordinate-middle-l16-n48-01/hole-0.native-trial.json",
+      "bytes": 293286,
+      "sha256": "5728ad34a09d50a586a07cf0bfcdc7aa47e03baecb0e369d8e6c003e1ce380c7"
+    },
+    "build-hyperboloidal/akv/coordinate-middle-l16-n48-01/hole-1.native-trial.json": {
+      "path": "build-hyperboloidal/akv/coordinate-middle-l16-n48-01/hole-1.native-trial.json",
+      "bytes": 293243,
+      "sha256": "798e9a3d7c2b1dff46f33a9f7ccf544bb960a683d0567a2e67fbcbb8d346c6e3"
+    },
+    "build-hyperboloidal/akv/coordinate-middle-l16-n48-01/horizons.json": {
+      "path": "build-hyperboloidal/akv/coordinate-middle-l16-n48-01/horizons.json",
+      "bytes": 108304,
+      "sha256": "b6eb08db81cb1c28401649b7bf114b699bcafaa22f14764b75ce4e0275c029ff"
+    },
+    "build-hyperboloidal/akv/coordinate-middle-l16-n48-01.log": {
+      "path": "build-hyperboloidal/akv/coordinate-middle-l16-n48-01.log",
+      "bytes": 248,
+      "sha256": "037b05a787fc969d73b133c93ba9212beef57fc9f1aa7a37e0a6101ce44dd744"
+    },
+    "build-hyperboloidal/akv/environment.json": {
+      "path": "build-hyperboloidal/akv/environment.json",
+      "bytes": 2517,
+      "sha256": "f3bb7e3e57460e43f0f05fb597ed5d8ef65e99458689d8c5d64a9d09f23ba640"
+    },
+    "build-hyperboloidal/akv/final-acceptance-index.json": {
+      "path": "build-hyperboloidal/akv/final-acceptance-index.json",
+      "bytes": 6420,
+      "sha256": "024ad6225bf260652d970506e0b01e53e8f18492022a986694646021f4d9a85d"
+    },
+    "build-hyperboloidal/akv/final-bondi-fine-01/frozen-context-receipt.json": {
+      "path": "build-hyperboloidal/akv/final-bondi-fine-01/frozen-context-receipt.json",
+      "bytes": 6640,
+      "sha256": "5a2e81e31a95d9ff5136bb0adc8c921e663556de64e250c5ea699de47b84743a"
+    },
+    "build-hyperboloidal/akv/final-bondi-fine-01/profiles.npz": {
+      "path": "build-hyperboloidal/akv/final-bondi-fine-01/profiles.npz",
+      "bytes": 150924,
+      "sha256": "db792dd027368ee5090c18ba2d26514372ddad46cec07fc7bd58fe1af7959faa"
+    },
+    "build-hyperboloidal/akv/final-bondi-fine-01/report.json": {
+      "path": "build-hyperboloidal/akv/final-bondi-fine-01/report.json",
+      "bytes": 19272,
+      "sha256": "75d76c1c6bad796f40169c508922273be91dbd2560fa18c688c40b9648141c41"
+    },
+    "build-hyperboloidal/akv/final-bondi-middle-01/frozen-context-receipt.json": {
+      "path": "build-hyperboloidal/akv/final-bondi-middle-01/frozen-context-receipt.json",
+      "bytes": 6459,
+      "sha256": "fe9547565544f82ed7cf1a72e53f479bb23a5761c06f6c071d6a5c842b36c82c"
+    },
+    "build-hyperboloidal/akv/final-bondi-middle-01/profiles.npz": {
+      "path": "build-hyperboloidal/akv/final-bondi-middle-01/profiles.npz",
+      "bytes": 148942,
+      "sha256": "52cd5ee132fbf89509c958b1c79d75d7a7da23417fe6031f364daef0d210359d"
+    },
+    "build-hyperboloidal/akv/final-bondi-middle-01/report.json": {
+      "path": "build-hyperboloidal/akv/final-bondi-middle-01/report.json",
+      "bytes": 19230,
+      "sha256": "6d25cd501be801a785ba9be6761182acb885228126c6cfb2475ba3eb339f5c76"
+    },
+    "build-hyperboloidal/akv/final-common-mode-audit-01/compare_akv_modes.py": {
+      "path": "build-hyperboloidal/akv/final-common-mode-audit-01/compare_akv_modes.py",
+      "bytes": 12316,
+      "sha256": "e417e39bd15780b76e468a93265f88b94205784819bf81757b20aed0a287221b"
+    },
+    "build-hyperboloidal/akv/final-common-mode-audit-01/hole-0.npz": {
+      "path": "build-hyperboloidal/akv/final-common-mode-audit-01/hole-0.npz",
+      "bytes": 884260,
+      "sha256": "c56124634e35fa2e892ee2ad3c4c7d64aff49d494d0a19d497faef7730a297e1"
+    },
+    "build-hyperboloidal/akv/final-common-mode-audit-01/hole-1.npz": {
+      "path": "build-hyperboloidal/akv/final-common-mode-audit-01/hole-1.npz",
+      "bytes": 885463,
+      "sha256": "2ced61ddcd82b786414b9974d38c412a1a95cd1b2d852015a488eba3cd32f1c8"
+    },
+    "build-hyperboloidal/akv/final-common-mode-audit-01/report.json": {
+      "path": "build-hyperboloidal/akv/final-common-mode-audit-01/report.json",
+      "bytes": 22718,
+      "sha256": "b35ade6cad8fc108905d1006dd6eb5150e723b92ea303622bfaca0583f14f050"
+    },
+    "build-hyperboloidal/akv/final-common-mode-audit-01.log": {
+      "path": "build-hyperboloidal/akv/final-common-mode-audit-01.log",
+      "bytes": 753,
+      "sha256": "57f4d8103935f7f07914d4fd2c13c116b1760757ab1eb2c1ee400d83f4108bfb"
+    },
+    "build-hyperboloidal/akv/final-degree-l24-n64-01/akv_source_snapshot/hyperboloidal_akv.py": {
+      "path": "build-hyperboloidal/akv/final-degree-l24-n64-01/akv_source_snapshot/hyperboloidal_akv.py",
+      "bytes": 20573,
+      "sha256": "318eff4609747589a5cf690dee18f51d07f71625bc20aca4ee4857d34181e15a"
+    },
+    "build-hyperboloidal/akv/final-degree-l24-n64-01/akv_source_snapshot/hyperboloidal_parameter_control.py": {
+      "path": "build-hyperboloidal/akv/final-degree-l24-n64-01/akv_source_snapshot/hyperboloidal_parameter_control.py",
+      "bytes": 16358,
+      "sha256": "ea05edce65c592b1fd770d7404f2747fc81e73f833dc1469fcefadd4ef1fe340"
+    },
+    "build-hyperboloidal/akv/final-degree-l24-n64-01/akv_source_snapshot/measure_binary_akv.py": {
+      "path": "build-hyperboloidal/akv/final-degree-l24-n64-01/akv_source_snapshot/measure_binary_akv.py",
+      "bytes": 9303,
+      "sha256": "02e01f11b3f65ea5835b238570a734957a17c0bdb262a1aea237405a6db80640"
+    },
+    "build-hyperboloidal/akv/final-degree-l24-n64-01/hole-0.native-trial.json": {
+      "path": "build-hyperboloidal/akv/final-degree-l24-n64-01/hole-0.native-trial.json",
+      "bytes": 293612,
+      "sha256": "9a18fb55bd4a8a652895f94be8d064a605ed76456001c92b61b77aaf97fcf8a2"
+    },
+    "build-hyperboloidal/akv/final-degree-l24-n64-01/hole-1.native-trial.json": {
+      "path": "build-hyperboloidal/akv/final-degree-l24-n64-01/hole-1.native-trial.json",
+      "bytes": 293671,
+      "sha256": "98f6773121b39ec7fd5f863dd66b40ffa0e79eb621a2741f530548047e4c0815"
+    },
+    "build-hyperboloidal/akv/final-degree-l24-n64-01/horizons.json": {
+      "path": "build-hyperboloidal/akv/final-degree-l24-n64-01/horizons.json",
+      "bytes": 131304,
+      "sha256": "ef40799e387bbd343f63f7b3848037fd89d729a17540c9d2503c9379f69db6f9"
+    },
+    "build-hyperboloidal/akv/final-degree-l24-n64-01.log": {
+      "path": "build-hyperboloidal/akv/final-degree-l24-n64-01.log",
+      "bytes": 246,
+      "sha256": "3267c0d36c50010e8eb2bb82328a7279dd4da9f9cc5618080b387b006f467540"
+    },
+    "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/context.json": {
+      "path": "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/context.json",
+      "bytes": 25057,
+      "sha256": "71e4e249eac50548cb5e69d9966e0966977c1bc47c1f9c9993936896b1670a5b"
+    },
+    "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/finder_source_snapshot/fastflow.cpp": {
+      "path": "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/finder_source_snapshot/fastflow.cpp",
+      "bytes": 63085,
+      "sha256": "6f9d42e18219f6043e2ab617babeb8448a9a7865d8e0897c500f8b3aece746eb"
+    },
+    "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/finder_source_snapshot/fastflow.hpp": {
+      "path": "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/finder_source_snapshot/fastflow.hpp",
+      "bytes": 8051,
+      "sha256": "1d23bab2d031da747c12f4e3bb3c6d667ec0539aac504442a31aa5aacf0303d1"
+    },
+    "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/finder_source_snapshot/hyperboloidal_fastflow.py": {
+      "path": "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/finder_source_snapshot/hyperboloidal_fastflow.py",
+      "bytes": 12495,
+      "sha256": "0ff39dec06e01c8591d81c5af0eec52ef0f2032ac9e5980e2d3f4df1f3ecd725"
+    },
+    "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/finder_source_snapshot/hyperboloidal_fastflow_bridge.cpp": {
+      "path": "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/finder_source_snapshot/hyperboloidal_fastflow_bridge.cpp",
+      "bytes": 9235,
+      "sha256": "a8df0bb466c97bddd1bb940b359a23e9a7b6ed1a449722c3fbabf435674f140a"
+    },
+    "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/finder_source_snapshot/measure_binary_horizons.py": {
+      "path": "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/finder_source_snapshot/measure_binary_horizons.py",
+      "bytes": 7414,
+      "sha256": "ed13fdeee53cf127546b0835c1b1eed710b853caa613d9bfe1b7e975847ee6b5"
+    },
+    "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/hole-0.horizon_shape_0.txt": {
+      "path": "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/hole-0.horizon_shape_0.txt",
+      "bytes": 18491,
+      "sha256": "fd48592e09337607e4fe6a66d1c2443fd52f527b18bb3eab25fa7a39be30d1a5"
+    },
+    "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/hole-0.horizon_summary_0.txt": {
+      "path": "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/hole-0.horizon_summary_0.txt",
+      "bytes": 317,
+      "sha256": "1eb19503890bd357d16bb3cb78c029a725d113dc3290768cc5f556051e82aa58"
+    },
+    "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/hole-0.horizon_verbose_0.txt": {
+      "path": "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/hole-0.horizon_verbose_0.txt",
+      "bytes": 28098,
+      "sha256": "03b4659d42530578c8dd53c24b880e5f89a8aad96ea4b46e2794390be0a4a183"
+    },
+    "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/hole-0.last_trial.json": {
+      "path": "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/hole-0.last_trial.json",
+      "bytes": 417982,
+      "sha256": "dec62633617b60ac85df5b76035ccb6de2fb651580c1607a76e60d5b168358f6"
+    },
+    "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/hole-0.result.json": {
+      "path": "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/hole-0.result.json",
+      "bytes": 11819,
+      "sha256": "0571f30fa97c1970fe1732f67b76c9fe9a491ec35e71dcd366a60d1fe9138722"
+    },
+    "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/hole-1.horizon_shape_0.txt": {
+      "path": "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/hole-1.horizon_shape_0.txt",
+      "bytes": 18508,
+      "sha256": "73cae9e10d714f5bcf8fc51bb447050f56d6a3918d122e451cdfc0f449e51db1"
+    },
+    "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/hole-1.horizon_summary_0.txt": {
+      "path": "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/hole-1.horizon_summary_0.txt",
+      "bytes": 318,
+      "sha256": "84027bcf21f1ec21e0cead67b245ec37fd71ab79f97f9eea5513bc6b6fe8ab69"
+    },
+    "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/hole-1.horizon_verbose_0.txt": {
+      "path": "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/hole-1.horizon_verbose_0.txt",
+      "bytes": 28100,
+      "sha256": "dc51888358bd0f4337f66d00b0bf21082f1be0e0d92d933eff83fc0fdd273fa4"
+    },
+    "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/hole-1.last_trial.json": {
+      "path": "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/hole-1.last_trial.json",
+      "bytes": 417963,
+      "sha256": "0100ac9bbd9ca4339456e6c5b8d69f153fb7a74781f6b57d56e7b594e330600e"
+    },
+    "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/hole-1.result.json": {
+      "path": "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/hole-1.result.json",
+      "bytes": 11820,
+      "sha256": "b761c9fef8c0fef906730b1556df49947341baa19f555d72e5c57302a029f3d6"
+    },
+    "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/horizons.json": {
+      "path": "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/horizons.json",
+      "bytes": 49861,
+      "sha256": "ae94a0fbf88e87dc1eca63bc76991416e1de36c827005076dbe9ac0a54c9d45c"
+    },
+    "build-hyperboloidal/akv/final-fine-angular-l36-n48-01.log": {
+      "path": "build-hyperboloidal/akv/final-fine-angular-l36-n48-01.log",
+      "bytes": 613,
+      "sha256": "1e3cae5452a88046e410614019912af6007c99c21261c03a74ff8a9c3c5949bf"
+    },
+    "build-hyperboloidal/akv/final-independent-validation-summary-01/report.json": {
+      "path": "build-hyperboloidal/akv/final-independent-validation-summary-01/report.json",
+      "bytes": 108234,
+      "sha256": "817d3eb070f5bf95ee861deb2625302801fb7b228d595ad704c548123409fdac"
+    },
+    "build-hyperboloidal/akv/final-independent-validation-summary-01/summary.md": {
+      "path": "build-hyperboloidal/akv/final-independent-validation-summary-01/summary.md",
+      "bytes": 2267,
+      "sha256": "4a19a4b1b206b6adea8bed8a1d808a6d9531d60322de5a78a8b9cf135368cf0f"
+    },
+    "build-hyperboloidal/akv/final-measurement-qualification.json": {
+      "path": "build-hyperboloidal/akv/final-measurement-qualification.json",
+      "bytes": 17596,
+      "sha256": "615bc33532810aeb5780fca1f9aa6d94c2a2f4df3cb92ad4fef6a32229842f26"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/checkpoint-history.json": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/checkpoint-history.json",
+      "bytes": 1575,
+      "sha256": "57a5da026503c943e26c2ea84b1ba31db0e7e29fee9656bdcc70f41f37398267"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/configuration.json": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/configuration.json",
+      "bytes": 1518,
+      "sha256": "9b19ab69bb8391b3b9f9e77e00c8233cfa5b6c527bb00c26511c5103057b0173"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/report.json": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/report.json",
+      "bytes": 14077,
+      "sha256": "a1df8d91d861b2c307717864f652732e524abc0a50c109ad8199fd0bd4297a7f"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/solution.npz": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/solution.npz",
+      "bytes": 7483207,
+      "sha256": "da7eb22afe7fc3b4ea43afbd19dcd0c5c42acf5c8a5484ef9319ea3d849f3d3c"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_akv.py": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_akv.py",
+      "bytes": 20573,
+      "sha256": "318eff4609747589a5cf690dee18f51d07f71625bc20aca4ee4857d34181e15a"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_binary_core.py": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_binary_core.py",
+      "bytes": 9391,
+      "sha256": "da5288d7d30ba406f29444db860a84ba4f01ffa6cbc2c57038e541ba2b6e7f0b"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_binary_sampler.py": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_binary_sampler.py",
+      "bytes": 13443,
+      "sha256": "c5cf54f0ca1a7ef4eaac3e5eb47ed149c6aa6d50a43423aa2b42dc092f245bce"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_binary_solver.py": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_binary_solver.py",
+      "bytes": 23378,
+      "sha256": "6a46a19b33f002c2bd97f3a02b1856d64a8cdac6328c5f19d77f2d09fc1b8da5"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_bondi.py": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_bondi.py",
+      "bytes": 7400,
+      "sha256": "11ae7b59a49694092a1fc8c0ac520c2728c3e1c0a49d362e06e1d3becb4b9cbb"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_curved.py": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_curved.py",
+      "bytes": 7876,
+      "sha256": "4289af3d1bbcf7373f2079ddf1a263b4e4ba7f66409d7f5a3fd6075855901749"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_curved_verify.py": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_curved_verify.py",
+      "bytes": 7148,
+      "sha256": "a82890bc2f985c0a35bdb625b8c662c957b0306e40a40ffc285c70b396a437d4"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_evolution_export.py": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_evolution_export.py",
+      "bytes": 8019,
+      "sha256": "05263c5a9351e2ea09331d50d3a5dcf4d008cbbb20e3d47cdf383b5629bd9d10"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_fastflow.py": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_fastflow.py",
+      "bytes": 12495,
+      "sha256": "0ff39dec06e01c8591d81c5af0eec52ef0f2032ac9e5980e2d3f4df1f3ecd725"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_grid.py": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_grid.py",
+      "bytes": 18759,
+      "sha256": "a0ad2942651efc2f6083e81000a40c01cffe6656548804ea20d513b1f95df096"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_hawking.py": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_hawking.py",
+      "bytes": 4342,
+      "sha256": "6afaa2ac8d5a4711084020ceca4c47574942f09c2403aab35d299df235525519"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_hispid.py": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_hispid.py",
+      "bytes": 28426,
+      "sha256": "3a251e69cca0d8f864c4dce73fd8d9dcd717f116d45bedb12d92a507417aaa27"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_parameter_control.py": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_parameter_control.py",
+      "bytes": 16358,
+      "sha256": "ea05edce65c592b1fd770d7404f2747fc81e73f833dc1469fcefadd4ef1fe340"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_prolate.py": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_prolate.py",
+      "bytes": 33040,
+      "sha256": "9cdccc1c1846bcb9f9efddfd10b4940c8b802c6d3593aa7e4d95105686df7b72"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_puncture_log.py": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_puncture_log.py",
+      "bytes": 6004,
+      "sha256": "3e40fc8b6e6b5117f070d884230b63376122ebde8041890a35411ba60f0eaca4"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_radial.py": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_radial.py",
+      "bytes": 22390,
+      "sha256": "ff66022dfd99896693278d721b23c461d78b521c1ca03829ae5f15327097c82c"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_reference.py": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_reference.py",
+      "bytes": 13326,
+      "sha256": "cef7a22b9d55ff5ca3f02e0705a415197d7383d9d066046b13e85e2b5c1ca753"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_solver.py": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_solver.py",
+      "bytes": 21804,
+      "sha256": "c832acd49f2c3f466e471911c28af63e34ecfb2a51cf0e8c3128d2b5a89f7efc"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_spherical_patch.py": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_spherical_patch.py",
+      "bytes": 9074,
+      "sha256": "f82212122a1e75439caffa149d12c0532a86982169389c7f0eef353d26f748db"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_vector_background.py": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_vector_background.py",
+      "bytes": 3466,
+      "sha256": "aa063b221a23369c64eef28c1380b26d6a5d3f5315ebbe484915f9a304a6815f"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_verify.py": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/hyperboloidal_verify.py",
+      "bytes": 15837,
+      "sha256": "c8ccca793eb3792476a178cf582866da233edc277eb09de594808dc3e0deb8cd"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/include/HiSpID.h": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/include/HiSpID.h",
+      "bytes": 11465,
+      "sha256": "1ca44210c17ceddab1cdf3eea88f12bb1b79ca1a7f3b3b396ab5c6a4105b9a0a"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/run_binary.py": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/run_binary.py",
+      "bytes": 16868,
+      "sha256": "67cabde4152df6bcd5c43439a0993ae5e8b72e5ef4e7e209c9587dce16dd0b02"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/src/HiSpID_geometry_kernels.hpp": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/src/HiSpID_geometry_kernels.hpp",
+      "bytes": 15294,
+      "sha256": "1b1532f47910bcef8bde3e1f72ae19b999874fb8a1b604085cbd44e5c1e1f338"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/src/HiSpID_geometry_types.hpp": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/src/HiSpID_geometry_types.hpp",
+      "bytes": 1287,
+      "sha256": "35ddf5e46531a1ff526ac67c3d63cf0d87e4fd5b178dda6b236c3bf9934e4753"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/src/HiSpID_jets.hpp": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/src/HiSpID_jets.hpp",
+      "bytes": 5557,
+      "sha256": "ab752f453e6a6fa16cb861edba6cb9736f48a34719e6a81091154611ef4b6449"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/src/HiSpID_trumpet.hpp": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/src/HiSpID_trumpet.hpp",
+      "bytes": 5795,
+      "sha256": "48ed6a44cc5fe84d914361956ef87fb542cba58408f7ab4d017422ea52146789"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/src/hyperboloidal_hispid_bridge.cpp": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/source_snapshot/src/hyperboloidal_hispid_bridge.cpp",
+      "bytes": 8147,
+      "sha256": "04c9467ce448c73963843e96732fc1e8be1a66a98cf444767d55e1f76c950356"
+    },
+    "build-hyperboloidal/akv/final-middle-48x62-01.log": {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01.log",
+      "bytes": 10303,
+      "sha256": "41e246afa0e27e9560a585ac2d54ff83215ca3b1b243a4adbab16044f35629d4"
+    },
+    "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/context.json": {
+      "path": "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/context.json",
+      "bytes": 24551,
+      "sha256": "35e870621ee6daf1fadf763a214f549f34a108e82416d5509d2584bc4a8aa91f"
+    },
+    "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/finder_source_snapshot/fastflow.cpp": {
+      "path": "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/finder_source_snapshot/fastflow.cpp",
+      "bytes": 63085,
+      "sha256": "6f9d42e18219f6043e2ab617babeb8448a9a7865d8e0897c500f8b3aece746eb"
+    },
+    "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/finder_source_snapshot/fastflow.hpp": {
+      "path": "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/finder_source_snapshot/fastflow.hpp",
+      "bytes": 8051,
+      "sha256": "1d23bab2d031da747c12f4e3bb3c6d667ec0539aac504442a31aa5aacf0303d1"
+    },
+    "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/finder_source_snapshot/hyperboloidal_fastflow.py": {
+      "path": "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/finder_source_snapshot/hyperboloidal_fastflow.py",
+      "bytes": 12495,
+      "sha256": "0ff39dec06e01c8591d81c5af0eec52ef0f2032ac9e5980e2d3f4df1f3ecd725"
+    },
+    "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/finder_source_snapshot/hyperboloidal_fastflow_bridge.cpp": {
+      "path": "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/finder_source_snapshot/hyperboloidal_fastflow_bridge.cpp",
+      "bytes": 9235,
+      "sha256": "a8df0bb466c97bddd1bb940b359a23e9a7b6ed1a449722c3fbabf435674f140a"
+    },
+    "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/finder_source_snapshot/measure_binary_horizons.py": {
+      "path": "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/finder_source_snapshot/measure_binary_horizons.py",
+      "bytes": 7414,
+      "sha256": "ed13fdeee53cf127546b0835c1b1eed710b853caa613d9bfe1b7e975847ee6b5"
+    },
+    "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/hole-0.horizon_shape_0.txt": {
+      "path": "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/hole-0.horizon_shape_0.txt",
+      "bytes": 14725,
+      "sha256": "7e8115d0b14fb6aa9d730dfc6e2c4c4d0ed18a47a20a43418f2959298c26349b"
+    },
+    "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/hole-0.horizon_summary_0.txt": {
+      "path": "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/hole-0.horizon_summary_0.txt",
+      "bytes": 318,
+      "sha256": "abf2b86457f6fd388f52b47ad15b196b19e4087081192c6a3d9d3c02c832974f"
+    },
+    "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/hole-0.horizon_verbose_0.txt": {
+      "path": "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/hole-0.horizon_verbose_0.txt",
+      "bytes": 28099,
+      "sha256": "240f933f325b20788b13e8f108e511825f063ff59c27f6d03f7578d662b72edb"
+    },
+    "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/hole-0.last_trial.json": {
+      "path": "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/hole-0.last_trial.json",
+      "bytes": 293255,
+      "sha256": "6c31e36030baa811507e500189de3ddac148ce7bdef391c6e776d4e37e6d69bd"
+    },
+    "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/hole-0.result.json": {
+      "path": "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/hole-0.result.json",
+      "bytes": 11819,
+      "sha256": "399f078fd6e887fc4b7e536fd97fc8320e2e5d20008c738fc4d611de65c77857"
+    },
+    "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/hole-1.horizon_shape_0.txt": {
+      "path": "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/hole-1.horizon_shape_0.txt",
+      "bytes": 14712,
+      "sha256": "71ecefe16108b1c87e6945bc8774095acea964d063d44d635a5f68f642f9fee7"
+    },
+    "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/hole-1.horizon_summary_0.txt": {
+      "path": "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/hole-1.horizon_summary_0.txt",
+      "bytes": 316,
+      "sha256": "076c5fecfa82e071f824e11be651a9423c2ee874d7147421e0ca71d5605b6869"
+    },
+    "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/hole-1.horizon_verbose_0.txt": {
+      "path": "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/hole-1.horizon_verbose_0.txt",
+      "bytes": 28098,
+      "sha256": "ad557598a6aaae51ed33201949c780fc93f33c7b52b646f106811f59aeb0f5cf"
+    },
+    "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/hole-1.last_trial.json": {
+      "path": "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/hole-1.last_trial.json",
+      "bytes": 293268,
+      "sha256": "e0bacee654075d3308ca6e5500117a484469241a0099dabbb0f6f439b5307966"
+    },
+    "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/hole-1.result.json": {
+      "path": "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/hole-1.result.json",
+      "bytes": 11819,
+      "sha256": "8d8edf245bab7cd7d7590c16782e0127b727e84464db39e66cde7be255d700dd"
+    },
+    "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/horizons.json": {
+      "path": "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/horizons.json",
+      "bytes": 49354,
+      "sha256": "8f0dcdc1ed14ef94931cbe016e121874c97f852c3282973a53e4ce8545e05c91"
+    },
+    "build-hyperboloidal/akv/final-middle-angular-l32-n40-01.log": {
+      "path": "build-hyperboloidal/akv/final-middle-angular-l32-n40-01.log",
+      "bytes": 615,
+      "sha256": "bcd20b1e57d20617472724ce4269eae0e1106c5efaeee451e18b64f72bd99b12"
+    },
+    "build-hyperboloidal/akv/final-middle-configuration-receipt.json": {
+      "path": "build-hyperboloidal/akv/final-middle-configuration-receipt.json",
+      "bytes": 1049,
+      "sha256": "22aa2d90c01489728ae3321bbed9b37a3f48c1b8ad2ba51c5d29ca2eaea378a7"
+    },
+    "build-hyperboloidal/akv/final-middle-configuration.json": {
+      "path": "build-hyperboloidal/akv/final-middle-configuration.json",
+      "bytes": 1518,
+      "sha256": "9b19ab69bb8391b3b9f9e77e00c8233cfa5b6c527bb00c26511c5103057b0173"
+    },
+    "build-hyperboloidal/akv/final-middle-l16-n48-01/akv_source_snapshot/hyperboloidal_akv.py": {
+      "path": "build-hyperboloidal/akv/final-middle-l16-n48-01/akv_source_snapshot/hyperboloidal_akv.py",
+      "bytes": 20573,
+      "sha256": "318eff4609747589a5cf690dee18f51d07f71625bc20aca4ee4857d34181e15a"
+    },
+    "build-hyperboloidal/akv/final-middle-l16-n48-01/akv_source_snapshot/hyperboloidal_parameter_control.py": {
+      "path": "build-hyperboloidal/akv/final-middle-l16-n48-01/akv_source_snapshot/hyperboloidal_parameter_control.py",
+      "bytes": 16358,
+      "sha256": "ea05edce65c592b1fd770d7404f2747fc81e73f833dc1469fcefadd4ef1fe340"
+    },
+    "build-hyperboloidal/akv/final-middle-l16-n48-01/akv_source_snapshot/measure_binary_akv.py": {
+      "path": "build-hyperboloidal/akv/final-middle-l16-n48-01/akv_source_snapshot/measure_binary_akv.py",
+      "bytes": 9303,
+      "sha256": "02e01f11b3f65ea5835b238570a734957a17c0bdb262a1aea237405a6db80640"
+    },
+    "build-hyperboloidal/akv/final-middle-l16-n48-01/hole-0.native-trial.json": {
+      "path": "build-hyperboloidal/akv/final-middle-l16-n48-01/hole-0.native-trial.json",
+      "bytes": 293255,
+      "sha256": "6c31e36030baa811507e500189de3ddac148ce7bdef391c6e776d4e37e6d69bd"
+    },
+    "build-hyperboloidal/akv/final-middle-l16-n48-01/hole-1.native-trial.json": {
+      "path": "build-hyperboloidal/akv/final-middle-l16-n48-01/hole-1.native-trial.json",
+      "bytes": 293268,
+      "sha256": "e0bacee654075d3308ca6e5500117a484469241a0099dabbb0f6f439b5307966"
+    },
+    "build-hyperboloidal/akv/final-middle-l16-n48-01/horizons.json": {
+      "path": "build-hyperboloidal/akv/final-middle-l16-n48-01/horizons.json",
+      "bytes": 107737,
+      "sha256": "4213afc1d312980581c52e045f5c0d7d877cb548381cd66aac5acc58936d6a8f"
+    },
+    "build-hyperboloidal/akv/final-middle-l16-n48-01.log": {
+      "path": "build-hyperboloidal/akv/final-middle-l16-n48-01.log",
+      "bytes": 246,
+      "sha256": "f75862e2fd23ac6a1e23f8bdb74023959b09f67a6cde6ace663c236e80422d9c"
+    },
+    "build-hyperboloidal/akv/final-physical-binary-invariance.json": {
+      "path": "build-hyperboloidal/akv/final-physical-binary-invariance.json",
+      "bytes": 4182,
+      "sha256": "ef157d8d462cae6f55fa331682d14eae6fe48b131b679fd6953f727f5bea155e"
+    },
+    "build-hyperboloidal/akv/final-quadrature-l16-n64-01/akv_source_snapshot/hyperboloidal_akv.py": {
+      "path": "build-hyperboloidal/akv/final-quadrature-l16-n64-01/akv_source_snapshot/hyperboloidal_akv.py",
+      "bytes": 20573,
+      "sha256": "318eff4609747589a5cf690dee18f51d07f71625bc20aca4ee4857d34181e15a"
+    },
+    "build-hyperboloidal/akv/final-quadrature-l16-n64-01/akv_source_snapshot/hyperboloidal_parameter_control.py": {
+      "path": "build-hyperboloidal/akv/final-quadrature-l16-n64-01/akv_source_snapshot/hyperboloidal_parameter_control.py",
+      "bytes": 16358,
+      "sha256": "ea05edce65c592b1fd770d7404f2747fc81e73f833dc1469fcefadd4ef1fe340"
+    },
+    "build-hyperboloidal/akv/final-quadrature-l16-n64-01/akv_source_snapshot/measure_binary_akv.py": {
+      "path": "build-hyperboloidal/akv/final-quadrature-l16-n64-01/akv_source_snapshot/measure_binary_akv.py",
+      "bytes": 9303,
+      "sha256": "02e01f11b3f65ea5835b238570a734957a17c0bdb262a1aea237405a6db80640"
+    },
+    "build-hyperboloidal/akv/final-quadrature-l16-n64-01/hole-0.native-trial.json": {
+      "path": "build-hyperboloidal/akv/final-quadrature-l16-n64-01/hole-0.native-trial.json",
+      "bytes": 293612,
+      "sha256": "9a18fb55bd4a8a652895f94be8d064a605ed76456001c92b61b77aaf97fcf8a2"
+    },
+    "build-hyperboloidal/akv/final-quadrature-l16-n64-01/hole-1.native-trial.json": {
+      "path": "build-hyperboloidal/akv/final-quadrature-l16-n64-01/hole-1.native-trial.json",
+      "bytes": 293671,
+      "sha256": "98f6773121b39ec7fd5f863dd66b40ffa0e79eb621a2741f530548047e4c0815"
+    },
+    "build-hyperboloidal/akv/final-quadrature-l16-n64-01/horizons.json": {
+      "path": "build-hyperboloidal/akv/final-quadrature-l16-n64-01/horizons.json",
+      "bytes": 108575,
+      "sha256": "99b2747169d218bee6b6a0d0f9c9700a1402e8f21ad489f3e0246973382143b2"
+    },
+    "build-hyperboloidal/akv/final-quadrature-l16-n64-01.log": {
+      "path": "build-hyperboloidal/akv/final-quadrature-l16-n64-01.log",
+      "bytes": 246,
+      "sha256": "6e113a764f7a5fb311eaec4b9e9dc6b8ff58bc78ad7bc65067327fee305d9cfa"
+    },
+    "build-hyperboloidal/akv/final-qualification.log": {
+      "path": "build-hyperboloidal/akv/final-qualification.log",
+      "bytes": 355,
+      "sha256": "92c94f89dbabb8379bc358c3daf670323c24de891d7bcd5af9e0249c15ec0017"
+    },
+    "build-hyperboloidal/akv/final-surface36-l16-n48-01/akv_source_snapshot/hyperboloidal_akv.py": {
+      "path": "build-hyperboloidal/akv/final-surface36-l16-n48-01/akv_source_snapshot/hyperboloidal_akv.py",
+      "bytes": 20573,
+      "sha256": "318eff4609747589a5cf690dee18f51d07f71625bc20aca4ee4857d34181e15a"
+    },
+    "build-hyperboloidal/akv/final-surface36-l16-n48-01/akv_source_snapshot/hyperboloidal_parameter_control.py": {
+      "path": "build-hyperboloidal/akv/final-surface36-l16-n48-01/akv_source_snapshot/hyperboloidal_parameter_control.py",
+      "bytes": 16358,
+      "sha256": "ea05edce65c592b1fd770d7404f2747fc81e73f833dc1469fcefadd4ef1fe340"
+    },
+    "build-hyperboloidal/akv/final-surface36-l16-n48-01/akv_source_snapshot/measure_binary_akv.py": {
+      "path": "build-hyperboloidal/akv/final-surface36-l16-n48-01/akv_source_snapshot/measure_binary_akv.py",
+      "bytes": 9303,
+      "sha256": "02e01f11b3f65ea5835b238570a734957a17c0bdb262a1aea237405a6db80640"
+    },
+    "build-hyperboloidal/akv/final-surface36-l16-n48-01/hole-0.native-trial.json": {
+      "path": "build-hyperboloidal/akv/final-surface36-l16-n48-01/hole-0.native-trial.json",
+      "bytes": 417982,
+      "sha256": "dec62633617b60ac85df5b76035ccb6de2fb651580c1607a76e60d5b168358f6"
+    },
+    "build-hyperboloidal/akv/final-surface36-l16-n48-01/hole-1.native-trial.json": {
+      "path": "build-hyperboloidal/akv/final-surface36-l16-n48-01/hole-1.native-trial.json",
+      "bytes": 417963,
+      "sha256": "0100ac9bbd9ca4339456e6c5b8d69f153fb7a74781f6b57d56e7b594e330600e"
+    },
+    "build-hyperboloidal/akv/final-surface36-l16-n48-01/horizons.json": {
+      "path": "build-hyperboloidal/akv/final-surface36-l16-n48-01/horizons.json",
+      "bytes": 108419,
+      "sha256": "93b280177b4fe4b0bedaed8f0b7f3a79ec9a23174a128cf5ec5fb1a1b6105066"
+    },
+    "build-hyperboloidal/akv/final-surface36-l16-n48-01.log": {
+      "path": "build-hyperboloidal/akv/final-surface36-l16-n48-01.log",
+      "bytes": 247,
+      "sha256": "660b33b6b25c9660ba264be2b67e6e44c4f460fb0274b11531d45e0b2024c515"
+    },
+    "build-hyperboloidal/akv/final-validation-01/constraints-fine/audit_script.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/constraints-fine/audit_script.py",
+      "bytes": 16135,
+      "sha256": "0503e4d47c002a6c112265bc8380a6f969bd8633450e21e2b4f6ee31093e2177"
+    },
+    "build-hyperboloidal/akv/final-validation-01/constraints-fine/axis-profiles.npz": {
+      "path": "build-hyperboloidal/akv/final-validation-01/constraints-fine/axis-profiles.npz",
+      "bytes": 1463502,
+      "sha256": "2c045dcf0ab9eeeafe250cfc9cd667d219885458319a29e83077b3279a99f487"
+    },
+    "build-hyperboloidal/akv/final-validation-01/constraints-fine/axis-report.json": {
+      "path": "build-hyperboloidal/akv/final-validation-01/constraints-fine/axis-report.json",
+      "bytes": 26056,
+      "sha256": "f7285dd1b0b66a147f6b04b47d67641f2578b3d00024352b5bee7bbb42fda2a4"
+    },
+    "build-hyperboloidal/akv/final-validation-01/constraints-fine/completion.json": {
+      "path": "build-hyperboloidal/akv/final-validation-01/constraints-fine/completion.json",
+      "bytes": 126,
+      "sha256": "41667e5af19b9cde50670293b597679085141dfe976b97c04486ac83ec88d0fb"
+    },
+    "build-hyperboloidal/akv/final-validation-01/constraints-fine/launch-receipt.json": {
+      "path": "build-hyperboloidal/akv/final-validation-01/constraints-fine/launch-receipt.json",
+      "bytes": 1040,
+      "sha256": "7b1d71232f3385ecc99a3fb94ee21a017737479dd47080dc5a039badf515d321"
+    },
+    "build-hyperboloidal/akv/final-validation-01/constraints-fine/run.log": {
+      "path": "build-hyperboloidal/akv/final-validation-01/constraints-fine/run.log",
+      "bytes": 1609,
+      "sha256": "8ccf4888d519856f8d83f747b068d82def420fc29cfd86e969d2acd8bbd2f38e"
+    },
+    "build-hyperboloidal/akv/final-validation-01/constraints-fine/standard-dense/profiles.npz": {
+      "path": "build-hyperboloidal/akv/final-validation-01/constraints-fine/standard-dense/profiles.npz",
+      "bytes": 122912,
+      "sha256": "f1afc9c0d25dd66a2de4225cb74e8a456f894e454aaf5ac3dc535f0e1bbbcc60"
+    },
+    "build-hyperboloidal/akv/final-validation-01/constraints-fine/standard-dense/report.json": {
+      "path": "build-hyperboloidal/akv/final-validation-01/constraints-fine/standard-dense/report.json",
+      "bytes": 18696,
+      "sha256": "40ec05c49502c738b3592d4db1f04367001f0cd0b98a0ac389f2d22e2561357e"
+    },
+    "build-hyperboloidal/akv/final-validation-01/constraints-fine/standard-fixed/profiles.npz": {
+      "path": "build-hyperboloidal/akv/final-validation-01/constraints-fine/standard-fixed/profiles.npz",
+      "bytes": 145378,
+      "sha256": "81d78a6468c65120cbb678b91c2c1ca7082fdb74f57de35fbeb6cfe25c980d8b"
+    },
+    "build-hyperboloidal/akv/final-validation-01/constraints-fine/standard-fixed/report.json": {
+      "path": "build-hyperboloidal/akv/final-validation-01/constraints-fine/standard-fixed/report.json",
+      "bytes": 64034,
+      "sha256": "2c03a683e3c56670c9b0fe888aa980361cb0ff8a46323ae2e0366dfe5eda13df"
+    },
+    "build-hyperboloidal/akv/final-validation-01/constraints-middle/audit_script.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/constraints-middle/audit_script.py",
+      "bytes": 16135,
+      "sha256": "0503e4d47c002a6c112265bc8380a6f969bd8633450e21e2b4f6ee31093e2177"
+    },
+    "build-hyperboloidal/akv/final-validation-01/constraints-middle/axis-profiles.npz": {
+      "path": "build-hyperboloidal/akv/final-validation-01/constraints-middle/axis-profiles.npz",
+      "bytes": 1444616,
+      "sha256": "72d4917635fb25ccafaf18313a1f526669615b9589c69fd1d8680e0f0d45c0f6"
+    },
+    "build-hyperboloidal/akv/final-validation-01/constraints-middle/axis-report.json": {
+      "path": "build-hyperboloidal/akv/final-validation-01/constraints-middle/axis-report.json",
+      "bytes": 25832,
+      "sha256": "9fc5f50b667b55e27e78cc4e82e9bb9802bf7946bca85366fffa84f893d22428"
+    },
+    "build-hyperboloidal/akv/final-validation-01/constraints-middle/completion.json": {
+      "path": "build-hyperboloidal/akv/final-validation-01/constraints-middle/completion.json",
+      "bytes": 132,
+      "sha256": "95ce93d7cffffd9278084c23e23429233b15106d73c88b98b06fe64f479428c3"
+    },
+    "build-hyperboloidal/akv/final-validation-01/constraints-middle/launch-receipt.json": {
+      "path": "build-hyperboloidal/akv/final-validation-01/constraints-middle/launch-receipt.json",
+      "bytes": 1029,
+      "sha256": "8f18dbb169cddc19bb44f0fb25f429e312a5197e3deeaa904888da372927c552"
+    },
+    "build-hyperboloidal/akv/final-validation-01/constraints-middle/run.log": {
+      "path": "build-hyperboloidal/akv/final-validation-01/constraints-middle/run.log",
+      "bytes": 1593,
+      "sha256": "599bb6a17620ca38ad1de2142672831c4a40e45d0e495305705472c9b6d14882"
+    },
+    "build-hyperboloidal/akv/final-validation-01/constraints-middle/standard-dense/profiles.npz": {
+      "path": "build-hyperboloidal/akv/final-validation-01/constraints-middle/standard-dense/profiles.npz",
+      "bytes": 122942,
+      "sha256": "24830b2906bb384ba0f4b5214b36e600f06c0e260e00cef144bbd0ac5d94f18d"
+    },
+    "build-hyperboloidal/akv/final-validation-01/constraints-middle/standard-dense/report.json": {
+      "path": "build-hyperboloidal/akv/final-validation-01/constraints-middle/standard-dense/report.json",
+      "bytes": 18615,
+      "sha256": "43912c1e821aeb571a6dbeeda54bcefe97d710903482284dc5502f5bb6b390c1"
+    },
+    "build-hyperboloidal/akv/final-validation-01/constraints-middle/standard-fixed/profiles.npz": {
+      "path": "build-hyperboloidal/akv/final-validation-01/constraints-middle/standard-fixed/profiles.npz",
+      "bytes": 144102,
+      "sha256": "c39ec90e6ff40ce7a5217d477ac7e0d246b6b79c9b2ba9dc44d91b5192b9785b"
+    },
+    "build-hyperboloidal/akv/final-validation-01/constraints-middle/standard-fixed/report.json": {
+      "path": "build-hyperboloidal/akv/final-validation-01/constraints-middle/standard-fixed/report.json",
+      "bytes": 63412,
+      "sha256": "fc98c0236d5aa87f64fca55bce586f5c7f3075fe2c5cf76a861f32d5a0af2af1"
+    },
+    "build-hyperboloidal/akv/final-validation-01/fine-configuration.json": {
+      "path": "build-hyperboloidal/akv/final-validation-01/fine-configuration.json",
+      "bytes": 1518,
+      "sha256": "429805d910106595090eede6ad1dd0d01e2815d142c0a301d5a4e78db15e31a2"
+    },
+    "build-hyperboloidal/akv/final-validation-01/middle-archive-identity.json": {
+      "path": "build-hyperboloidal/akv/final-validation-01/middle-archive-identity.json",
+      "bytes": 3748,
+      "sha256": "40121a4a44a38f5525c534363053b2a28f5bf58fade3ce9e182fb31a0b28e72e"
+    },
+    "build-hyperboloidal/akv/final-validation-01/middle-bondi-context.json": {
+      "path": "build-hyperboloidal/akv/final-validation-01/middle-bondi-context.json",
+      "bytes": 891,
+      "sha256": "035ebb59713c96427d8eda200b4e29c4baa7d59c54bd2681a5ac814bcab7c1d4"
+    },
+    "build-hyperboloidal/akv/final-validation-01/middle-planning-clarification.json": {
+      "path": "build-hyperboloidal/akv/final-validation-01/middle-planning-clarification.json",
+      "bytes": 1342,
+      "sha256": "95c4d5d0ececde2ea80d4576fe97ef71835b5da6db9affb3d18c98c8debea1b1"
+    },
+    "build-hyperboloidal/akv/final-validation-01/planned-middle-configuration.json": {
+      "path": "build-hyperboloidal/akv/final-validation-01/planned-middle-configuration.json",
+      "bytes": 1518,
+      "sha256": "be04c8be56bc4e92a3d8ea42b15f8d96dfa629547cce539266a499fe94eb9ec2"
+    },
+    "build-hyperboloidal/akv/final-validation-01/preparation-receipt.json": {
+      "path": "build-hyperboloidal/akv/final-validation-01/preparation-receipt.json",
+      "bytes": 6363,
+      "sha256": "d116202738cf427ac4f845be4cf2887ed0d2ce0ee68196b9915c401f8a1407b1"
+    },
+    "build-hyperboloidal/akv/final-validation-01/report.json": {
+      "path": "build-hyperboloidal/akv/final-validation-01/report.json",
+      "bytes": 18746,
+      "sha256": "3dca9506d290a2f7070b15d7decdd1ad6bd54573298a47fa86008cc818c342ab"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/build-hyperboloidal/hispid-bridge/5b12b130db9808b7.json": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/build-hyperboloidal/hispid-bridge/5b12b130db9808b7.json",
+      "bytes": 1240,
+      "sha256": "bf42eab07471350c3646b699d50ab8ee5132f271038b93b3459755cb24fb88e6"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/build-hyperboloidal/hispid-bridge/libhispid-hyperboloidal-5b12b130db9808b7.so": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/build-hyperboloidal/hispid-bridge/libhispid-hyperboloidal-5b12b130db9808b7.so",
+      "bytes": 101192,
+      "sha256": "59d8be4b429250bcbb32c455a2a84fc86123bd50d2085793637e73ed63f37a62"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/include/HiSpID.h": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/include/HiSpID.h",
+      "bytes": 11465,
+      "sha256": "1ca44210c17ceddab1cdf3eea88f12bb1b79ca1a7f3b3b396ab5c6a4105b9a0a"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_akv.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_akv.py",
+      "bytes": 20573,
+      "sha256": "318eff4609747589a5cf690dee18f51d07f71625bc20aca4ee4857d34181e15a"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_binary_core.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_binary_core.py",
+      "bytes": 9391,
+      "sha256": "da5288d7d30ba406f29444db860a84ba4f01ffa6cbc2c57038e541ba2b6e7f0b"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_binary_sampler.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_binary_sampler.py",
+      "bytes": 13443,
+      "sha256": "c5cf54f0ca1a7ef4eaac3e5eb47ed149c6aa6d50a43423aa2b42dc092f245bce"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_binary_solver.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_binary_solver.py",
+      "bytes": 23378,
+      "sha256": "6a46a19b33f002c2bd97f3a02b1856d64a8cdac6328c5f19d77f2d09fc1b8da5"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_bondi.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_bondi.py",
+      "bytes": 7400,
+      "sha256": "11ae7b59a49694092a1fc8c0ac520c2728c3e1c0a49d362e06e1d3becb4b9cbb"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_curved.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_curved.py",
+      "bytes": 7876,
+      "sha256": "4289af3d1bbcf7373f2079ddf1a263b4e4ba7f66409d7f5a3fd6075855901749"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_curved_verify.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_curved_verify.py",
+      "bytes": 7148,
+      "sha256": "a82890bc2f985c0a35bdb625b8c662c957b0306e40a40ffc285c70b396a437d4"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_evolution_export.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_evolution_export.py",
+      "bytes": 8019,
+      "sha256": "05263c5a9351e2ea09331d50d3a5dcf4d008cbbb20e3d47cdf383b5629bd9d10"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_fastflow.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_fastflow.py",
+      "bytes": 12495,
+      "sha256": "0ff39dec06e01c8591d81c5af0eec52ef0f2032ac9e5980e2d3f4df1f3ecd725"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_grid.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_grid.py",
+      "bytes": 18759,
+      "sha256": "a0ad2942651efc2f6083e81000a40c01cffe6656548804ea20d513b1f95df096"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_hawking.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_hawking.py",
+      "bytes": 4342,
+      "sha256": "6afaa2ac8d5a4711084020ceca4c47574942f09c2403aab35d299df235525519"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_hispid.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_hispid.py",
+      "bytes": 28426,
+      "sha256": "3a251e69cca0d8f864c4dce73fd8d9dcd717f116d45bedb12d92a507417aaa27"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_parameter_control.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_parameter_control.py",
+      "bytes": 16358,
+      "sha256": "ea05edce65c592b1fd770d7404f2747fc81e73f833dc1469fcefadd4ef1fe340"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_prolate.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_prolate.py",
+      "bytes": 33040,
+      "sha256": "9cdccc1c1846bcb9f9efddfd10b4940c8b802c6d3593aa7e4d95105686df7b72"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_puncture_log.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_puncture_log.py",
+      "bytes": 6004,
+      "sha256": "3e40fc8b6e6b5117f070d884230b63376122ebde8041890a35411ba60f0eaca4"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_radial.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_radial.py",
+      "bytes": 22390,
+      "sha256": "ff66022dfd99896693278d721b23c461d78b521c1ca03829ae5f15327097c82c"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_reference.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_reference.py",
+      "bytes": 13326,
+      "sha256": "cef7a22b9d55ff5ca3f02e0705a415197d7383d9d066046b13e85e2b5c1ca753"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_solver.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_solver.py",
+      "bytes": 21804,
+      "sha256": "c832acd49f2c3f466e471911c28af63e34ecfb2a51cf0e8c3128d2b5a89f7efc"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_spherical_patch.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_spherical_patch.py",
+      "bytes": 9074,
+      "sha256": "f82212122a1e75439caffa149d12c0532a86982169389c7f0eef353d26f748db"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_vector_background.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_vector_background.py",
+      "bytes": 3466,
+      "sha256": "aa063b221a23369c64eef28c1380b26d6a5d3f5315ebbe484915f9a304a6815f"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_verify.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/python/hyperboloidal_verify.py",
+      "bytes": 15837,
+      "sha256": "c8ccca793eb3792476a178cf582866da233edc277eb09de594808dc3e0deb8cd"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/src/HiSpID_geometry_kernels.hpp": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/src/HiSpID_geometry_kernels.hpp",
+      "bytes": 15294,
+      "sha256": "1b1532f47910bcef8bde3e1f72ae19b999874fb8a1b604085cbd44e5c1e1f338"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/src/HiSpID_geometry_types.hpp": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/src/HiSpID_geometry_types.hpp",
+      "bytes": 1287,
+      "sha256": "35ddf5e46531a1ff526ac67c3d63cf0d87e4fd5b178dda6b236c3bf9934e4753"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/src/HiSpID_jets.hpp": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/src/HiSpID_jets.hpp",
+      "bytes": 5557,
+      "sha256": "ab752f453e6a6fa16cb861edba6cb9736f48a34719e6a81091154611ef4b6449"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/src/HiSpID_trumpet.hpp": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/src/HiSpID_trumpet.hpp",
+      "bytes": 5795,
+      "sha256": "48ed6a44cc5fe84d914361956ef87fb542cba58408f7ab4d017422ea52146789"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/src/hyperboloidal_hispid_bridge.cpp": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/src/hyperboloidal_hispid_bridge.cpp",
+      "bytes": 8147,
+      "sha256": "04c9467ce448c73963843e96732fc1e8be1a66a98cf444767d55e1f76c950356"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/validation/hyperboloidal/audit_core_axis.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/validation/hyperboloidal/audit_core_axis.py",
+      "bytes": 16135,
+      "sha256": "0503e4d47c002a6c112265bc8380a6f969bd8633450e21e2b4f6ee31093e2177"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/validation/hyperboloidal/check_core_axis_plan.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/validation/hyperboloidal/check_core_axis_plan.py",
+      "bytes": 3523,
+      "sha256": "a172e69bdb4eefd84e83de19a3fda18032c91acbb1d33b3a0538d7117367d50e"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/validation/hyperboloidal/compare_core_axis.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/validation/hyperboloidal/compare_core_axis.py",
+      "bytes": 5324,
+      "sha256": "591a084baa05f6ef1d4b86f02c24ae56d9beae6a8bf072d2e63d26adcc4b45bf"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/validation/hyperboloidal/prepare_binary_export.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/validation/hyperboloidal/prepare_binary_export.py",
+      "bytes": 4139,
+      "sha256": "be41ab1bc50159339cdc0e4b8f18f0d0cc7c4358e03125121bb6d4acededd9ed"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/validation/hyperboloidal/scan_binary.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/validation/hyperboloidal/scan_binary.py",
+      "bytes": 14974,
+      "sha256": "ae09c33bcf789e0987c2699d691f334b28ebb32cfb4c3d52cd9c5a8e825b6caa"
+    },
+    "build-hyperboloidal/akv/final-validation-01/runtime/validation/hyperboloidal/validate_binary.py": {
+      "path": "build-hyperboloidal/akv/final-validation-01/runtime/validation/hyperboloidal/validate_binary.py",
+      "bytes": 18174,
+      "sha256": "c2016f34661a45d7a67d8ed9c010ac9e12ce6dc592e21bac6f1f10e1393ab2bc"
+    },
+    "build-hyperboloidal/akv/final-validation-01/shared-plan/geometric-check.json": {
+      "path": "build-hyperboloidal/akv/final-validation-01/shared-plan/geometric-check.json",
+      "bytes": 902,
+      "sha256": "01b695409af8f54412e01dae869b9afb45557f49abb57159355cb108ec99f4f2"
+    },
+    "build-hyperboloidal/akv/final-validation-01/shared-plan/plan.json": {
+      "path": "build-hyperboloidal/akv/final-validation-01/shared-plan/plan.json",
+      "bytes": 6882,
+      "sha256": "82b44e9cea9329c820a1dd5ce718407f2b69d287ee24d532e04a25e62b99d8e5"
+    },
+    "build-hyperboloidal/akv/final-validation-01/shared-plan/points.npz": {
+      "path": "build-hyperboloidal/akv/final-validation-01/shared-plan/points.npz",
+      "bytes": 241647,
+      "sha256": "869c3aca09f00874d27e4f1bd7362273f55db24d1cde89e183f177f673e3b133"
+    },
+    "build-hyperboloidal/akv/final-validation-preparation-01/README.md": {
+      "path": "build-hyperboloidal/akv/final-validation-preparation-01/README.md",
+      "bytes": 4020,
+      "sha256": "433fa4a1d44a677e0cac85c23f09e1afa1a60c6dd7d256302a5863af06008f05"
+    },
+    "build-hyperboloidal/akv/final-validation-preparation-01/collect.py": {
+      "path": "build-hyperboloidal/akv/final-validation-preparation-01/collect.py",
+      "bytes": 12183,
+      "sha256": "3e8bad8f5a28aa476c04b04749b62cf84c0c726e9939b3a6772d667c0ca91eb1"
+    },
+    "build-hyperboloidal/akv/final-validation-preparation-01/prepare.py": {
+      "path": "build-hyperboloidal/akv/final-validation-preparation-01/prepare.py",
+      "bytes": 7509,
+      "sha256": "ba40407273a2f0458f59fe0d48586a6f0296ebe9c653b6259a7633c292c5378e"
+    },
+    "build-hyperboloidal/akv/final-validation-preparation-01/verify_middle.py": {
+      "path": "build-hyperboloidal/akv/final-validation-preparation-01/verify_middle.py",
+      "bytes": 4274,
+      "sha256": "f2626fac40b0dcbc6a690c712126587647137e07a79004fb9117defd5bfda344"
+    },
+    "build-hyperboloidal/akv/initial-measurement-qualification.json": {
+      "path": "build-hyperboloidal/akv/initial-measurement-qualification.json",
+      "bytes": 17613,
+      "sha256": "5ddf5631ad4613d5216bea04f9508787147d502572479e9dfc2a3bd38f555338"
+    },
+    "build-hyperboloidal/akv/initial-qualification-02.log": {
+      "path": "build-hyperboloidal/akv/initial-qualification-02.log",
+      "bytes": 359,
+      "sha256": "3adf3a72b73c9a52006cebb3c779c08f30c3dfa2014166cffaa4648eadba669c"
+    },
+    "build-hyperboloidal/akv/initial-qualification-source.py": {
+      "path": "build-hyperboloidal/akv/initial-qualification-source.py",
+      "bytes": 15805,
+      "sha256": "c419c62036088836ee776372f69d8e6dc3438225ade75d593e824bb557df91fe"
+    },
+    "build-hyperboloidal/akv/initial-qualification.log": {
+      "path": "build-hyperboloidal/akv/initial-qualification.log",
+      "bytes": 720,
+      "sha256": "e1e14b487f71f013c87ee6fd9c777163d2a162ba5e9ef7ad5fdf14ef837f840a"
+    },
+    "build-hyperboloidal/akv/proposal-01-physics-invariance.json": {
+      "path": "build-hyperboloidal/akv/proposal-01-physics-invariance.json",
+      "bytes": 1120,
+      "sha256": "d868e3d7d9099e63b076558009692c6f0fbbbed5918ef995ec0f5b1bca7f1f5d"
+    },
+    "build-hyperboloidal/akv/selected-configuration-receipt.json": {
+      "path": "build-hyperboloidal/akv/selected-configuration-receipt.json",
+      "bytes": 595,
+      "sha256": "d699703eb903c64f4a31e104660e7cad544519661dfa3008209155973bc9cc4c"
+    },
+    "build-hyperboloidal/akv/settings-l16-n48.json": {
+      "path": "build-hyperboloidal/akv/settings-l16-n48.json",
+      "bytes": 210,
+      "sha256": "cc3353676ff4689b724745eb1eae29933cba1009604e8d5abd0e070c7451fb0a"
+    },
+    "build-hyperboloidal/akv/settings-l16-n64.json": {
+      "path": "build-hyperboloidal/akv/settings-l16-n64.json",
+      "bytes": 211,
+      "sha256": "14aaf95586891e6fc2c0a4663d5c600d69f016a9aafe295d6883da202ff74cf0"
+    },
+    "build-hyperboloidal/akv/settings-l24-n64.json": {
+      "path": "build-hyperboloidal/akv/settings-l24-n64.json",
+      "bytes": 211,
+      "sha256": "5deea87e4910787fb2ad320ee242783339ae41ff54a2754df1465dadbcf8184b"
+    },
+    "build-hyperboloidal/akv-module-tests-01/report.json": {
+      "path": "build-hyperboloidal/akv-module-tests-01/report.json",
+      "bytes": 6267,
+      "sha256": "dd4d6ae8b2b9b902a7151a4d7429346d391ab32dc76f3ea4e0beb1bd29dc9064"
+    },
+    "build-hyperboloidal/akv-module-tests-01/tests-02.log": {
+      "path": "build-hyperboloidal/akv-module-tests-01/tests-02.log",
+      "bytes": 7661,
+      "sha256": "9074a9e054019f8244551ce523f96892237648e40239541c3af4f116afdf68dd"
+    },
+    "build-hyperboloidal/akv-module-tests-01/tests-03.log": {
+      "path": "build-hyperboloidal/akv-module-tests-01/tests-03.log",
+      "bytes": 580,
+      "sha256": "a95ffd36e41070d6b1c4d78d4449142d3dab80cf3f5f34a53609b4bac1a14bce"
+    },
+    "build-hyperboloidal/akv-module-tests-01/tests-04.log": {
+      "path": "build-hyperboloidal/akv-module-tests-01/tests-04.log",
+      "bytes": 899,
+      "sha256": "905e21e73813594f44a80b66ac6c5e6f4d9182db14625869563ebd0a16a6f521"
+    },
+    "build-hyperboloidal/akv-module-tests-01/tests-initial.log": {
+      "path": "build-hyperboloidal/akv-module-tests-01/tests-initial.log",
+      "bytes": 2115,
+      "sha256": "6635ace05f3a1605fe1fd8b4fcdee2064d142a03d00677d74fcc69a27405dcb6"
+    },
+    "build-hyperboloidal/akv-analytic-check-01/affine-kerr-report.json": {
+      "path": "build-hyperboloidal/akv-analytic-check-01/affine-kerr-report.json",
+      "bytes": 2184,
+      "sha256": "5f890feeae16e62bfef2f34670db72fa27396e81406bd48ee7b13e6d8ecf47de"
+    },
+    "build-hyperboloidal/akv-analytic-check-01/affine-kerr-run.log": {
+      "path": "build-hyperboloidal/akv-analytic-check-01/affine-kerr-run.log",
+      "bytes": 2184,
+      "sha256": "5f890feeae16e62bfef2f34670db72fa27396e81406bd48ee7b13e6d8ecf47de"
+    },
+    "build-hyperboloidal/akv-analytic-check-01/check.py": {
+      "path": "build-hyperboloidal/akv-analytic-check-01/check.py",
+      "bytes": 5815,
+      "sha256": "33d76c55ad7924606efb3e991919da9863504f5bb88785b058bad58984262587"
+    },
+    "build-hyperboloidal/akv-analytic-check-01/check_affine_kerr.py": {
+      "path": "build-hyperboloidal/akv-analytic-check-01/check_affine_kerr.py",
+      "bytes": 3756,
+      "sha256": "f716b09ef7a7ae28fbb931f458a309c039c1f1bf4e53cc2c3563a50738b70321"
+    },
+    "build-hyperboloidal/akv-analytic-check-01/check_module.py": {
+      "path": "build-hyperboloidal/akv-analytic-check-01/check_module.py",
+      "bytes": 4284,
+      "sha256": "b5d4890bc130ca688ea53d7288c4e5268d5e3bcf16b5c6b985bf8f95baed84db"
+    },
+    "build-hyperboloidal/akv-analytic-check-01/module-report.json": {
+      "path": "build-hyperboloidal/akv-analytic-check-01/module-report.json",
+      "bytes": 1053,
+      "sha256": "da9a3742927d25f0f78e6d4866da35fcdb945530d47410c6897c65752cd226b8"
+    },
+    "build-hyperboloidal/akv-analytic-check-01/module-run-initial-script-error.log": {
+      "path": "build-hyperboloidal/akv-analytic-check-01/module-run-initial-script-error.log",
+      "bytes": 296,
+      "sha256": "e29e1de7aa63ad6f873c290f7c6c4d13577af2e95d0570ad61f729278f426fd3"
+    },
+    "build-hyperboloidal/akv-analytic-check-01/module-run.log": {
+      "path": "build-hyperboloidal/akv-analytic-check-01/module-run.log",
+      "bytes": 1053,
+      "sha256": "da9a3742927d25f0f78e6d4866da35fcdb945530d47410c6897c65752cd226b8"
+    },
+    "build-hyperboloidal/akv-analytic-check-01/report.json": {
+      "path": "build-hyperboloidal/akv-analytic-check-01/report.json",
+      "bytes": 2486,
+      "sha256": "cd5613c5eff2d73e6caa20c860a2d9af3bdb67cfe88b9478c7387f6c30f3f47b"
+    },
+    "build-hyperboloidal/akv-analytic-check-01/run.log": {
+      "path": "build-hyperboloidal/akv-analytic-check-01/run.log",
+      "bytes": 2486,
+      "sha256": "cd5613c5eff2d73e6caa20c860a2d9af3bdb67cfe88b9478c7387f6c30f3f47b"
+    },
+    "build-hyperboloidal/akv-mode-audit-unit-01/log.txt": {
+      "path": "build-hyperboloidal/akv-mode-audit-unit-01/log.txt",
+      "bytes": 345,
+      "sha256": "a854091521c11cf376ef241f008f50da829c6a0c01c8e345df57c215927f6559"
+    },
+    "build-hyperboloidal/akv-mode-audit-unit-01/report.json": {
+      "path": "build-hyperboloidal/akv-mode-audit-unit-01/report.json",
+      "bytes": 4339,
+      "sha256": "21720f2d4c6e4c6f568873d67e9f578acc64f8a971f25175f19cb13d6b477dbc"
+    },
+    "docs/HYPERBOLOIDAL_AKV.md": {
+      "path": "docs/HYPERBOLOIDAL_AKV.md",
+      "bytes": 20811,
+      "sha256": "c2cf78c372d737fa45fce50d98ea2e0ccacb0bf9c1dc076b21bab724821162ed"
+    },
+    "python/hyperboloidal_akv.py": {
+      "path": "python/hyperboloidal_akv.py",
+      "bytes": 20573,
+      "sha256": "318eff4609747589a5cf690dee18f51d07f71625bc20aca4ee4857d34181e15a"
+    },
+    "python/hyperboloidal_binary_core.py": {
+      "path": "python/hyperboloidal_binary_core.py",
+      "bytes": 9391,
+      "sha256": "da5288d7d30ba406f29444db860a84ba4f01ffa6cbc2c57038e541ba2b6e7f0b"
+    },
+    "python/hyperboloidal_binary_sampler.py": {
+      "path": "python/hyperboloidal_binary_sampler.py",
+      "bytes": 13443,
+      "sha256": "c5cf54f0ca1a7ef4eaac3e5eb47ed149c6aa6d50a43423aa2b42dc092f245bce"
+    },
+    "python/hyperboloidal_binary_solver.py": {
+      "path": "python/hyperboloidal_binary_solver.py",
+      "bytes": 23378,
+      "sha256": "6a46a19b33f002c2bd97f3a02b1856d64a8cdac6328c5f19d77f2d09fc1b8da5"
+    },
+    "python/hyperboloidal_bondi.py": {
+      "path": "python/hyperboloidal_bondi.py",
+      "bytes": 7400,
+      "sha256": "11ae7b59a49694092a1fc8c0ac520c2728c3e1c0a49d362e06e1d3becb4b9cbb"
+    },
+    "python/hyperboloidal_curved.py": {
+      "path": "python/hyperboloidal_curved.py",
+      "bytes": 7876,
+      "sha256": "4289af3d1bbcf7373f2079ddf1a263b4e4ba7f66409d7f5a3fd6075855901749"
+    },
+    "python/hyperboloidal_curved_verify.py": {
+      "path": "python/hyperboloidal_curved_verify.py",
+      "bytes": 7148,
+      "sha256": "a82890bc2f985c0a35bdb625b8c662c957b0306e40a40ffc285c70b396a437d4"
+    },
+    "python/hyperboloidal_evolution_export.py": {
+      "path": "python/hyperboloidal_evolution_export.py",
+      "bytes": 8019,
+      "sha256": "05263c5a9351e2ea09331d50d3a5dcf4d008cbbb20e3d47cdf383b5629bd9d10"
+    },
+    "python/hyperboloidal_fastflow.py": {
+      "path": "python/hyperboloidal_fastflow.py",
+      "bytes": 12495,
+      "sha256": "0ff39dec06e01c8591d81c5af0eec52ef0f2032ac9e5980e2d3f4df1f3ecd725"
+    },
+    "python/hyperboloidal_grid.py": {
+      "path": "python/hyperboloidal_grid.py",
+      "bytes": 18759,
+      "sha256": "a0ad2942651efc2f6083e81000a40c01cffe6656548804ea20d513b1f95df096"
+    },
+    "python/hyperboloidal_hawking.py": {
+      "path": "python/hyperboloidal_hawking.py",
+      "bytes": 4342,
+      "sha256": "6afaa2ac8d5a4711084020ceca4c47574942f09c2403aab35d299df235525519"
+    },
+    "python/hyperboloidal_hispid.py": {
+      "path": "python/hyperboloidal_hispid.py",
+      "bytes": 28426,
+      "sha256": "3a251e69cca0d8f864c4dce73fd8d9dcd717f116d45bedb12d92a507417aaa27"
+    },
+    "python/hyperboloidal_parameter_control.py": {
+      "path": "python/hyperboloidal_parameter_control.py",
+      "bytes": 16358,
+      "sha256": "ea05edce65c592b1fd770d7404f2747fc81e73f833dc1469fcefadd4ef1fe340"
+    },
+    "python/hyperboloidal_prolate.py": {
+      "path": "python/hyperboloidal_prolate.py",
+      "bytes": 33040,
+      "sha256": "9cdccc1c1846bcb9f9efddfd10b4940c8b802c6d3593aa7e4d95105686df7b72"
+    },
+    "python/hyperboloidal_puncture_log.py": {
+      "path": "python/hyperboloidal_puncture_log.py",
+      "bytes": 6004,
+      "sha256": "3e40fc8b6e6b5117f070d884230b63376122ebde8041890a35411ba60f0eaca4"
+    },
+    "python/hyperboloidal_radial.py": {
+      "path": "python/hyperboloidal_radial.py",
+      "bytes": 22390,
+      "sha256": "ff66022dfd99896693278d721b23c461d78b521c1ca03829ae5f15327097c82c"
+    },
+    "python/hyperboloidal_reference.py": {
+      "path": "python/hyperboloidal_reference.py",
+      "bytes": 13326,
+      "sha256": "cef7a22b9d55ff5ca3f02e0705a415197d7383d9d066046b13e85e2b5c1ca753"
+    },
+    "python/hyperboloidal_solver.py": {
+      "path": "python/hyperboloidal_solver.py",
+      "bytes": 21804,
+      "sha256": "c832acd49f2c3f466e471911c28af63e34ecfb2a51cf0e8c3128d2b5a89f7efc"
+    },
+    "python/hyperboloidal_spherical_patch.py": {
+      "path": "python/hyperboloidal_spherical_patch.py",
+      "bytes": 9074,
+      "sha256": "f82212122a1e75439caffa149d12c0532a86982169389c7f0eef353d26f748db"
+    },
+    "python/hyperboloidal_vector_background.py": {
+      "path": "python/hyperboloidal_vector_background.py",
+      "bytes": 3466,
+      "sha256": "aa063b221a23369c64eef28c1380b26d6a5d3f5315ebbe484915f9a304a6815f"
+    },
+    "python/hyperboloidal_verify.py": {
+      "path": "python/hyperboloidal_verify.py",
+      "bytes": 15837,
+      "sha256": "c8ccca793eb3792476a178cf582866da233edc277eb09de594808dc3e0deb8cd"
+    },
+    "tests/test_hyperboloidal_akv.py": {
+      "path": "tests/test_hyperboloidal_akv.py",
+      "bytes": 11293,
+      "sha256": "e07175c52ffc202bd5e0d3dfd80878b20d4ea781fe41fd49fc491670c6689466"
+    },
+    "tests/test_hyperboloidal_akv_control.py": {
+      "path": "tests/test_hyperboloidal_akv_control.py",
+      "bytes": 3316,
+      "sha256": "2bd4d18432d89cdf0c662696db45d7cd7a2af30fd999a8b47b062a7142d488c7"
+    },
+    "tests/test_hyperboloidal_parameter_control_cli.py": {
+      "path": "tests/test_hyperboloidal_parameter_control_cli.py",
+      "bytes": 7030,
+      "sha256": "4c1b781ecfed52855deed46aab41f98fdfec919190b18fb4e0f9ff2f21d4da1c"
+    },
+    "validation/hyperboloidal/compare_akv_modes.py": {
+      "path": "validation/hyperboloidal/compare_akv_modes.py",
+      "bytes": 12316,
+      "sha256": "e417e39bd15780b76e468a93265f88b94205784819bf81757b20aed0a287221b"
+    },
+    "validation/hyperboloidal/configurations/curved-binary-akv-calibrated.json": {
+      "path": "validation/hyperboloidal/configurations/curved-binary-akv-calibrated.json",
+      "bytes": 1518,
+      "sha256": "429805d910106595090eede6ad1dd0d01e2815d142c0a301d5a4e78db15e31a2"
+    },
+    "validation/hyperboloidal/control_binary_parameters.py": {
+      "path": "validation/hyperboloidal/control_binary_parameters.py",
+      "bytes": 19264,
+      "sha256": "05ac91b044fcd1b6268b18d82080d8c8edaafe6c5144f57847750053dccf08f9"
+    },
+    "validation/hyperboloidal/diagnose_bondi.py": {
+      "path": "validation/hyperboloidal/diagnose_bondi.py",
+      "bytes": 4429,
+      "sha256": "4d0c964db12f8e1e76e2d06cd509a12ef42abb8f5cad41178afddfa1fb4440ba"
+    },
+    "validation/hyperboloidal/diagnose_hawking_mass.py": {
+      "path": "validation/hyperboloidal/diagnose_hawking_mass.py",
+      "bytes": 4015,
+      "sha256": "18a476b70af4b51d0df7d28ac9c7a9dc78b505bb3248b0bd0b49756f2c43f7dd"
+    },
+    "validation/hyperboloidal/measure_binary_akv.py": {
+      "path": "validation/hyperboloidal/measure_binary_akv.py",
+      "bytes": 9303,
+      "sha256": "02e01f11b3f65ea5835b238570a734957a17c0bdb262a1aea237405a6db80640"
+    },
+    "validation/hyperboloidal/measure_binary_horizons.py": {
+      "path": "validation/hyperboloidal/measure_binary_horizons.py",
+      "bytes": 7414,
+      "sha256": "ed13fdeee53cf127546b0835c1b1eed710b853caa613d9bfe1b7e975847ee6b5"
+    },
+    "validation/hyperboloidal/package_akv.py": {
+      "path": "validation/hyperboloidal/package_akv.py",
+      "bytes": 5998,
+      "sha256": "64487092ea553f7e16342a38cf840a08ad1bfd2523d8a1ab22c3a76e47bff282"
+    },
+    "validation/hyperboloidal/qualify_akv_measurements.py": {
+      "path": "validation/hyperboloidal/qualify_akv_measurements.py",
+      "bytes": 16431,
+      "sha256": "e6f659c122dc9507f347cd7636b6106f844660f64c02e776ae55f7f38f16ebec"
+    },
+    "validation/hyperboloidal/run_binary.py": {
+      "path": "validation/hyperboloidal/run_binary.py",
+      "bytes": 16868,
+      "sha256": "67cabde4152df6bcd5c43439a0993ae5e8b72e5ef4e7e209c9587dce16dd0b02"
+    }
+  },
+  "omitted_files": [
+    {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/hole-0.horizon_ylm_0.txt",
+      "bytes": 689572174,
+      "sha256": "fb5e1977f3942580e9c8d3143ede58e0e4e6456ad68fb0c7847b9339a6be8c85",
+      "reason": "Bulky per-iteration harmonic text; final coefficients and scalar histories retained"
+    },
+    {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/hole-0.iterations.jsonl",
+      "bytes": 5310379,
+      "sha256": "61d6be60aad48d4abcc6c689e67f55ce0879ff07582f6f3be81eecd8f61dedb8",
+      "reason": "Per-iteration surface stream; final coefficients, scalar history and reports retained"
+    },
+    {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/hole-1.horizon_ylm_0.txt",
+      "bytes": 689572174,
+      "sha256": "fb5e1977f3942580e9c8d3143ede58e0e4e6456ad68fb0c7847b9339a6be8c85",
+      "reason": "Bulky per-iteration harmonic text; final coefficients and scalar histories retained"
+    },
+    {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/native-horizons/hole-1.iterations.jsonl",
+      "bytes": 5312539,
+      "sha256": "787a2e6cdc38d4218425648bacfeee0c2535ee69a17bab28f77bc7e54f634692",
+      "reason": "Per-iteration surface stream; final coefficients, scalar history and reports retained"
+    },
+    {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/checkpoint.npz",
+      "bytes": 9323288,
+      "sha256": "5f12381a4a06d5712f42ed58737dd8020a5a263c85de8a350e9b8bbc7c720f3b",
+      "reason": "Byte-identical checkpoint; final solved archive retained"
+    },
+    {
+      "path": "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/hole-0.horizon_ylm_0.txt",
+      "bytes": 1244649029,
+      "sha256": "6648dd38552019f570a9cdefa44338749b7f6c44c795f63a83ff2e0569958d67",
+      "reason": "Bulky per-iteration harmonic text; final coefficients and scalar histories retained"
+    },
+    {
+      "path": "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/hole-0.iterations.jsonl",
+      "bytes": 6523302,
+      "sha256": "5322413f24adbad92794b08689096af135f094e62b6c50469306301f0bd55bb7",
+      "reason": "Per-iteration surface stream; final coefficients, scalar history and reports retained"
+    },
+    {
+      "path": "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/hole-1.horizon_ylm_0.txt",
+      "bytes": 1244649029,
+      "sha256": "6648dd38552019f570a9cdefa44338749b7f6c44c795f63a83ff2e0569958d67",
+      "reason": "Bulky per-iteration harmonic text; final coefficients and scalar histories retained"
+    },
+    {
+      "path": "build-hyperboloidal/akv/final-fine-angular-l36-n48-01/hole-1.iterations.jsonl",
+      "bytes": 6525878,
+      "sha256": "603aaffb1d3e305b1c4a584fdcd4edc42e2ed65f329222e89b33225082819769",
+      "reason": "Per-iteration surface stream; final coefficients, scalar history and reports retained"
+    },
+    {
+      "path": "build-hyperboloidal/akv/final-middle-48x62-01/checkpoint.npz",
+      "bytes": 7483207,
+      "sha256": "da7eb22afe7fc3b4ea43afbd19dcd0c5c42acf5c8a5484ef9319ea3d849f3d3c",
+      "reason": "Byte-identical checkpoint; final solved archive retained"
+    },
+    {
+      "path": "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/hole-0.horizon_ylm_0.txt",
+      "bytes": 689572174,
+      "sha256": "fb5e1977f3942580e9c8d3143ede58e0e4e6456ad68fb0c7847b9339a6be8c85",
+      "reason": "Bulky per-iteration harmonic text; final coefficients and scalar histories retained"
+    },
+    {
+      "path": "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/hole-0.iterations.jsonl",
+      "bytes": 5200973,
+      "sha256": "1f1e52fbaf950ff7fcb95ac43f24deed8454bde3dd404dcaaa5771144293d9aa",
+      "reason": "Per-iteration surface stream; final coefficients, scalar history and reports retained"
+    },
+    {
+      "path": "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/hole-1.horizon_ylm_0.txt",
+      "bytes": 689572174,
+      "sha256": "fb5e1977f3942580e9c8d3143ede58e0e4e6456ad68fb0c7847b9339a6be8c85",
+      "reason": "Bulky per-iteration harmonic text; final coefficients and scalar histories retained"
+    },
+    {
+      "path": "build-hyperboloidal/akv/final-middle-angular-l32-n40-01/hole-1.iterations.jsonl",
+      "bytes": 5198286,
+      "sha256": "a32e89cb6d2152afdbc61723d5206aba46c164db8c9389633f95b88a827514a6",
+      "reason": "Per-iteration surface stream; final coefficients, scalar history and reports retained"
+    }
+  ],
+  "qualification": "No evolution or production-readiness claim; failures and final arrays retained."
+}

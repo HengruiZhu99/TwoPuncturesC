@@ -1,0 +1,406 @@
+{
+  "status": "completed-bounded-AKV-calibrated-initial-data-diagnostics",
+  "evolution_steps": 0,
+  "rhs_calls": 0,
+  "gates": {
+    "controller_converged": true,
+    "controller_source_unchanged": true,
+    "fine_and_middle_audits_complete": true,
+    "observer_source_unchanged": true,
+    "actual_middle_matches_recorded_final_configuration": true,
+    "angular_plan_assumption_corrected_explicitly": true,
+    "same_final_free_data_and_implementation": true,
+    "baseline_32353_positions_and_families_identical": true,
+    "bondi_frozen_contexts_verified": true
+  },
+  "selected_archive_sha256": "5f12381a4a06d5712f42ed58737dd8020a5a263c85de8a350e9b8bbc7c720f3b",
+  "middle_archive_sha256": "da7eb22afe7fc3b4ea43afbd19dcd0c5c42acf5c8a5484ef9319ea3d849f3d3c",
+  "units": {
+    "mass_unit_code": 0.3333333333333333,
+    "mass_length_momentum_factor": 3.0,
+    "area_angular_momentum_factor": 9.0,
+    "normalization": "fixed reference mass; never the trial measured horizon-mass sum",
+    "inverse_length_factor": 0.3333333333333333,
+    "physical_constraint_scalar_factor": 0.1111111111111111
+  },
+  "controller": {
+    "accepted_steps": 1,
+    "target": {
+      "component_mass": 0.16666666666666666,
+      "reported_component_mass": 0.5,
+      "aligned_spin": 0.7
+    },
+    "tolerance": 1e-05,
+    "residual": [
+      3.871440832359241e-07,
+      3.8714395045325034e-07,
+      -2.8736067037016255e-07,
+      -2.8736048540700665e-07
+    ],
+    "measurements": {
+      "masses": [
+        0.1666667311906805,
+        0.1666667311906584
+      ],
+      "signed_spins": [
+        0.019444451517803565,
+        0.01944445151780354
+      ],
+      "areas": [
+        1.196698581523668,
+        1.1966985815232238
+      ],
+      "dimensionless_spins": [
+        0.6999997126393296,
+        0.6999997126395145
+      ],
+      "pole_axes": [
+        [
+          -3.617280465567502e-13,
+          7.638640883045063e-14,
+          1.0
+        ],
+        [
+          3.0746883958666926e-13,
+          2.204083535485142e-13,
+          1.0
+        ]
+      ],
+      "axis_tilt_radians": [
+        0.0,
+        0.0
+      ],
+      "total_horizon_mass": 0.3333334623813389,
+      "spin_convention": "cook-whiting-akv signed scalar",
+      "units": {
+        "mass_unit_code": 0.3333333333333333,
+        "mass_length_momentum_factor": 3.0,
+        "area_angular_momentum_factor": 9.0,
+        "normalization": "fixed reference mass; never the trial measured horizon-mass sum"
+      },
+      "reported_masses": [
+        0.5000001935720416,
+        0.5000001935719752
+      ],
+      "reported_signed_spins": [
+        0.1750000636602321,
+        0.17500006366023188
+      ],
+      "reported_areas": [
+        10.770287233713011,
+        10.770287233709015
+      ],
+      "reported_total_horizon_mass": 1.0000003871440166
+    }
+  },
+  "rows": [
+    {
+      "level": "middle",
+      "archive": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/final-middle-48x62-01/solution.npz",
+      "archive_sha256": "da7eb22afe7fc3b4ea43afbd19dcd0c5c42acf5c8a5484ef9319ea3d849f3d3c",
+      "plan_sha256": "869c3aca09f00874d27e4f1bd7362273f55db24d1cde89e183f177f673e3b133",
+      "selector_points": 32353,
+      "sampled_H_code": 0.0002700985358260107,
+      "sampled_M_norm_code": 0.006187386483713096,
+      "sampled_H_reported": 3.00109484251123e-05,
+      "sampled_M_norm_reported": 0.0006874873870792329,
+      "scri": {
+        "outer_robin_linf": 3.3123503939691545e-13,
+        "phi_minus_one_linf": 0.0,
+        "phi_gradient_linf": 0.0,
+        "phi_hessian_linf": 0.0,
+        "null_normal_linf": 2.220446049250313e-16,
+        "leading_umbilic_shear_linf": 2.220446049250313e-16,
+        "Ahat_trace_linf": 2.2737367544323206e-13,
+        "Ahat_linf": 4.087478802549015,
+        "W_linf": 198.73443748065375,
+        "outer_w_min": -0.10626043733639863,
+        "outer_w_max": 0.2966423654547893,
+        "note": "Actual solved angular data. Production tensor-pole/clock/D compatibility is a separate audit; no Bondi-mass formula is assumed here."
+      },
+      "dense_route_explanation": {
+        "patch_records": 2608,
+        "distinct_positions": 1240,
+        "every_position_has_auto_selector": true,
+        "mandatory_auto_extrema_independently_observed": true,
+        "raw_independent_H_maximum": {
+          "xyz": [
+            -0.12561856035546187,
+            0.4832888938793854,
+            0.01799871976519617
+          ],
+          "radius": 0.49967202399786675,
+          "patch": "core",
+          "H": 0.001634131336911454,
+          "actual_export_route": "shell",
+          "auto_selector_H": 1.8546058907472694e-06,
+          "auto_independently_observed": false
+        },
+        "qualification": "The actual-export maxima include selected auto routes only; explicit patch controls remain saved. Auto values not independently selected retain their selector status."
+      },
+      "bondi_reported": {
+        "energy": 0.9940227406327665,
+        "momentum": [
+          -6.213914083322912e-11,
+          2.0413087979102497e-08,
+          1.0933005314459797e-13
+        ],
+        "angular_momentum": [
+          2.0811098469597091e-13,
+          2.607428204609324e-13,
+          1.4558089801569356
+        ]
+      },
+      "bondi_code": {
+        "energy": 0.3313409135442555,
+        "momentum": [
+          -2.0713046944409708e-11,
+          6.804362659700832e-09,
+          3.644335104819932e-14
+        ],
+        "angular_momentum": [
+          2.3123442743996766e-14,
+          2.897142449565915e-14,
+          0.1617565533507706
+        ]
+      },
+      "bondi_quadrature_changes_code": {
+        "energy": -1.2156942119645464e-14,
+        "momentum": [
+          -7.567535522324579e-16,
+          2.1221887715309361e-16,
+          4.1080467797413127e-16
+        ],
+        "angular_momentum": [
+          -6.28198847994634e-17,
+          6.05340136967713e-17,
+          -1.304512053934559e-15
+        ],
+        "rest_mass": -1.2156942119645464e-14
+      },
+      "hawking_spheres_code": [
+        {
+          "radius": 0.97,
+          "mass": 0.33133984357872054,
+          "energy_difference": -1.0699655349499793e-06,
+          "angular_quadrature_change": -6.504796701278792e-13
+        },
+        {
+          "radius": 0.98,
+          "mass": 0.33134060167879037,
+          "energy_difference": -3.1186546511907665e-07,
+          "angular_quadrature_change": -2.8076985181257896e-12
+        },
+        {
+          "radius": 0.99,
+          "mass": 0.3313408751640399,
+          "energy_difference": -3.838021556124005e-08,
+          "angular_quadrature_change": -9.963418978742311e-12
+        },
+        {
+          "radius": 0.995,
+          "mass": 0.3313409075925534,
+          "energy_difference": -5.951702075623899e-09,
+          "angular_quadrature_change": -2.8925584150130135e-11
+        }
+      ]
+    },
+    {
+      "level": "fine",
+      "archive": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/solution.npz",
+      "archive_sha256": "5f12381a4a06d5712f42ed58737dd8020a5a263c85de8a350e9b8bbc7c720f3b",
+      "plan_sha256": "869c3aca09f00874d27e4f1bd7362273f55db24d1cde89e183f177f673e3b133",
+      "selector_points": 32353,
+      "sampled_H_code": 0.00012386627648830473,
+      "sampled_M_norm_code": 0.0006467404234445032,
+      "sampled_H_reported": 1.3762919609811635e-05,
+      "sampled_M_norm_reported": 7.186004704938924e-05,
+      "scri": {
+        "outer_robin_linf": 3.842759443983823e-13,
+        "phi_minus_one_linf": 0.0,
+        "phi_gradient_linf": 0.0,
+        "phi_hessian_linf": 0.0,
+        "null_normal_linf": 2.220446049250313e-16,
+        "leading_umbilic_shear_linf": 2.220446049250313e-16,
+        "Ahat_trace_linf": 2.2737367544323206e-13,
+        "Ahat_linf": 4.086796490150903,
+        "W_linf": 198.73443748065375,
+        "outer_w_min": -0.10632884603824297,
+        "outer_w_max": 0.29659811183382095,
+        "note": "Actual solved angular data. Production tensor-pole/clock/D compatibility is a separate audit; no Bondi-mass formula is assumed here."
+      },
+      "dense_route_explanation": {
+        "patch_records": 2608,
+        "distinct_positions": 1240,
+        "every_position_has_auto_selector": true,
+        "mandatory_auto_extrema_independently_observed": true,
+        "raw_independent_H_maximum": {
+          "xyz": [
+            -0.12561856035546187,
+            0.4832888938793854,
+            0.01799871976519617
+          ],
+          "radius": 0.49967202399786675,
+          "patch": "core",
+          "H": 0.0019299813562009018,
+          "actual_export_route": "shell",
+          "auto_selector_H": 1.8545313576440922e-06,
+          "auto_independently_observed": false
+        },
+        "qualification": "The actual-export maxima include selected auto routes only; explicit patch controls remain saved. Auto values not independently selected retain their selector status."
+      },
+      "bondi_reported": {
+        "energy": 0.9939964049257278,
+        "momentum": [
+          1.9397634750451736e-11,
+          -1.2202169054721945e-08,
+          3.433975074129534e-13
+        ],
+        "angular_momentum": [
+          -3.868938452510414e-12,
+          -2.737879631898715e-12,
+          1.4558054035752401
+        ]
+      },
+      "bondi_code": {
+        "energy": 0.3313321349752426,
+        "momentum": [
+          6.4658782501505785e-12,
+          -4.067389684907315e-09,
+          1.144658358043178e-13
+        ],
+        "angular_momentum": [
+          -4.298820502789348e-13,
+          -3.0420884798874605e-13,
+          0.16175615595280446
+        ]
+      },
+      "bondi_quadrature_changes_code": {
+        "energy": -1.1657341758564144e-15,
+        "momentum": [
+          9.470915605547505e-17,
+          5.238071523709039e-16,
+          4.3867465777930413e-16
+        ],
+        "angular_momentum": [
+          -6.404695946624299e-17,
+          1.9834335285217253e-16,
+          4.385380947269368e-15
+        ],
+        "rest_mass": -1.1102230246251565e-15
+      },
+      "hawking_spheres_code": [
+        {
+          "radius": 0.97,
+          "mass": 0.33133106497779935,
+          "energy_difference": -1.0699974432593073e-06,
+          "angular_quadrature_change": -1.4027667916138853e-13
+        },
+        {
+          "radius": 0.98,
+          "mass": 0.33133182310112685,
+          "energy_difference": -3.118741157548399e-07,
+          "angular_quadrature_change": -1.1564638136007943e-12
+        },
+        {
+          "radius": 0.99,
+          "mass": 0.33133209660777874,
+          "energy_difference": -3.836746387264611e-08,
+          "angular_quadrature_change": 3.413952454067726e-11
+        },
+        {
+          "radius": 0.995,
+          "mass": 0.3313321290661661,
+          "energy_difference": -5.909076505883348e-09,
+          "angular_quadrature_change": 2.7354563059134307e-11
+        }
+      ]
+    }
+  ],
+  "middle_planning_clarification": {
+    "status": "verified-explicit-planning-correction-no-data-change",
+    "initial_strict_check": {
+      "status": "rejected",
+      "exception": "ValueError: Middle configuration differs from the predeclared plan",
+      "reason": "Preparation inherited fine mmax=6,nphi=33; root intended middle mmax=5,nphi=29.",
+      "failure_recorded_after_check": true
+    },
+    "original_planned_configuration_sha256": "be04c8be56bc4e92a3d8ea42b15f8d96dfa629547cce539266a499fe94eb9ec2",
+    "actual_middle_differs_from_fine_only_in": {
+      "radial_points": {
+        "fine": 56,
+        "middle": 48
+      },
+      "polar_points": {
+        "fine": 72,
+        "middle": 62
+      },
+      "mmax": {
+        "fine": 6,
+        "middle": 5
+      },
+      "azimuth_points": {
+        "fine": 33,
+        "middle": 29
+      }
+    },
+    "root_configuration_receipt": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/final-middle-configuration-receipt.json",
+    "root_configuration_receipt_sha256": "22aa2d90c01489728ae3321bbed9b37a3f48c1b8ad2ba51c5d29ca2eaea378a7",
+    "point_archive_sha256": "869c3aca09f00874d27e4f1bd7362273f55db24d1cde89e183f177f673e3b133",
+    "baseline_point_archive_sha256": "869c3aca09f00874d27e4f1bd7362273f55db24d1cde89e183f177f673e3b133",
+    "original_plan_and_evidence_unchanged": true,
+    "runtime_or_solve_changed": false
+  },
+  "fine_minus_middle": {
+    "energy_code": -8.778569012879434e-06,
+    "angular_momentum_code": [
+      -4.530054930229316e-13,
+      -3.331802724844052e-13,
+      -3.9739796614535194e-07
+    ],
+    "momentum_code": [
+      2.7178925194560286e-11,
+      -1.0871752344608147e-08,
+      7.802248475611847e-14
+    ]
+  },
+  "measured_reduction_factors": {
+    "H": 2.180565554107966,
+    "M": 9.567032242641371
+  },
+  "qualifications": [
+    "The same final calibrated free data, momenta, coordinates, slicing, shell and C6 export are used; only core resolution changes.",
+    "The fresh seed-bound plan has exactly the same 32,353 Cartesian positions and labels as the coordinate-spin baseline plan.",
+    "Elliptic selectors locate extrema. Independent Cartesian ADM FD4 checks use four spacings at selected extrema and the fixed probes.",
+    "Actual-export maxima exclude intentionally forced separate-patch controls; every distinct dense location still has an auto-route selector.",
+    "Finite sampled maxima are not global bounds, volume L2 norms, or horizon-exterior norms. The smallest FD spacing is not presumed exact.",
+    "Two calibrated resolutions give sensitivity, not an asymptotic convergence order or rigorous error bound.",
+    "Direct scri checks do not prove full no-log regularity, continuum existence, or future evolution stability.",
+    "Bondi E/P/J are conditional fixed-cut/frame monitors. Quadrature sensitivity is distinct from elliptic accuracy; no CoM/rest-frame transformation is claimed.",
+    "Native MOTS and AKV angular/grid qualification is separately recorded by the horizon task; this receipt does not replace it.",
+    "No evolution, initial RHS, eccentricity measurement, or post-relaxation target claim is made."
+  ],
+  "detailed_report": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/final-independent-validation-summary-01/report.json",
+  "detailed_report_sha256": "817d3eb070f5bf95ee861deb2625302801fb7b228d595ad704c548123409fdac",
+  "input_sha256": {
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/report.json": "c3ee0dd47a6c6ceede7cafbb5d097422a7d806c13eac5fe6128df07b56947c20",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/final-validation-01/preparation-receipt.json": "d116202738cf427ac4f845be4cf2887ed0d2ce0ee68196b9915c401f8a1407b1",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/final-validation-01/middle-archive-identity.json": "40121a4a44a38f5525c534363053b2a28f5bf58fade3ce9e182fb31a0b28e72e",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/final-validation-01/middle-planning-clarification.json": "95c4d5d0ececde2ea80d4576fe97ef71835b5da6db9affb3d18c98c8debea1b1",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/final-validation-01/constraints-middle/completion.json": "95ce93d7cffffd9278084c23e23429233b15106d73c88b98b06fe64f479428c3",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/final-validation-01/constraints-middle/axis-report.json": "9fc5f50b667b55e27e78cc4e82e9bb9802bf7946bca85366fffa84f893d22428",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/final-validation-01/constraints-middle/standard-fixed/report.json": "fc98c0236d5aa87f64fca55bce586f5c7f3075fe2c5cf76a861f32d5a0af2af1",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/final-validation-01/constraints-middle/standard-dense/report.json": "43912c1e821aeb571a6dbeeda54bcefe97d710903482284dc5502f5bb6b390c1",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/final-validation-01/constraints-middle/standard-dense/profiles.npz": "24830b2906bb384ba0f4b5214b36e600f06c0e260e00cef144bbd0ac5d94f18d",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/final-bondi-middle-01/report.json": "6d25cd501be801a785ba9be6761182acb885228126c6cfb2475ba3eb339f5c76",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/final-bondi-middle-01/frozen-context-receipt.json": "fe9547565544f82ed7cf1a72e53f479bb23a5761c06f6c071d6a5c842b36c82c",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/final-validation-01/constraints-fine/completion.json": "41667e5af19b9cde50670293b597679085141dfe976b97c04486ac83ec88d0fb",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/final-validation-01/constraints-fine/axis-report.json": "f7285dd1b0b66a147f6b04b47d67641f2578b3d00024352b5bee7bbb42fda2a4",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/final-validation-01/constraints-fine/standard-fixed/report.json": "2c03a683e3c56670c9b0fe888aa980361cb0ff8a46323ae2e0366dfe5eda13df",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/final-validation-01/constraints-fine/standard-dense/report.json": "40ec05c49502c738b3592d4db1f04367001f0cd0b98a0ac389f2d22e2561357e",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/final-validation-01/constraints-fine/standard-dense/profiles.npz": "f1afc9c0d25dd66a2de4225cb74e8a456f894e454aaf5ac3dc535f0e1bbbcc60",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/final-bondi-fine-01/report.json": "75d76c1c6bad796f40169c508922273be91dbd2560fa18c688c40b9648141c41",
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/final-bondi-fine-01/frozen-context-receipt.json": "5a2e81e31a95d9ff5136bb0adc8c921e663556de64e250c5ea699de47b84743a"
+  },
+  "collector_sha256": "3e8bad8f5a28aa476c04b04749b62cf84c0c726e9939b3a6772d667c0ca91eb1"
+}

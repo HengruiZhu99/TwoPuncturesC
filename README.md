@@ -68,8 +68,15 @@ layer. The [axis correction](docs/HYPERBOLOIDAL_AXIS_FIX.md) has independent
 constraint-refinement checks. [Horizon parameter control and Bondi
 diagnostics](docs/HYPERBOLOIDAL_PARAMETER_CONTROL.md) calibrate the selected
 equal-mass, aligned-spin initial data without changing the bulk CTT equations.
+The [Cook–Whiting AKV diagnostic](docs/HYPERBOLOIDAL_AKV.md) supplies a
+normalized, divergence-free horizon spin and its consistent Christodoulou mass
+for the current controller. The coordinate-rotation calibration remains a
+separate preserved baseline. Reporting uses a fixed reference mass so the
+target component masses are one half; this changes units, not the physical
+binary or the hyperboloidal layer.
 These bounded tests do not establish production binary evolution or orbital
-eccentricity, and the built-in horizon spins use coordinate rotations.
+eccentricity. AKVs are measured on saved built-in FastFlow surfaces without
+assuming axisymmetry; degenerate or unqualified modes are not admitted to control.
 
 Build this backend separately with `make -f Makefile.hyperboloidal`. The
 linked documents describe tests, saved coefficient archives, and external

@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "round": {
+    "degeneracy_rejected": true,
+    "eigenvalue_linf": 1.509903313490213e-13,
+    "A_diagonal_error": 1.2505552149377763e-12,
+    "B_diagonal_error": 9.947598300641403e-14
+  },
+  "pole_regular_gradient_FD4_error": 2.2458497561661517e-10,
+  "kerr": {
+    "gauge_gradient_spin_shift": 3.666817870068345e-19,
+    "gradient_contribution_l1": 0.007637766002903148,
+    "normalized_spin_error": 2.7755575615628914e-17,
+    "mass_error": 2.7755575615628914e-17,
+    "axis_error": 5.662409532536366e-15
+  },
+  "module_sha256_before": "318eff4609747589a5cf690dee18f51d07f71625bc20aca4ee4857d34181e15a",
+  "module_sha256_after": "318eff4609747589a5cf690dee18f51d07f71625bc20aca4ee4857d34181e15a",
+  "source_unchanged": true,
+  "fixture_sha256": "e07175c52ffc202bd5e0d3dfd80878b20d4ea781fe41fd49fc491670c6689466",
+  "script_sha256": "b5d4890bc130ca688ea53d7288c4e5268d5e3bcf16b5c6b985bf8f95baed84db",
+  "qualification": "Independent analytic spectra and FD/boost-gradient controls; no binary AKV angular convergence claim."
+}

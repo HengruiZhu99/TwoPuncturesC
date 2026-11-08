@@ -1,0 +1,191 @@
+{
+  "status": "eight-tests-pass",
+  "scope": "analytic geometry and bounded native Kerr fixtures; no binary AKV acceptance yet",
+  "source_sha256": {
+    "python/hyperboloidal_akv.py": "318eff4609747589a5cf690dee18f51d07f71625bc20aca4ee4857d34181e15a",
+    "tests/test_hyperboloidal_akv.py": "e07175c52ffc202bd5e0d3dfd80878b20d4ea781fe41fd49fc491670c6689466",
+    "build-hyperboloidal/akv-module-tests-01/tests-04.log": "905e21e73813594f44a80b66ac6c5e6f4d9182db14625869563ebd0a16a6f521"
+  },
+  "kerr": {
+    "qualified": true,
+    "reasons": [],
+    "method": "Cook-Whiting curvature-weighted, divergence-free, full-m",
+    "settings": {
+      "lmax": 4,
+      "ntheta": 24,
+      "nphi": 48,
+      "orientation": [
+        0.28571428571428575,
+        -0.4285714285714286,
+        0.8571428571428572
+      ],
+      "gap_tolerance": 1e-06,
+      "gauss_bonnet_tolerance": 1e-05,
+      "eigen_tolerance": 1e-09,
+      "critical_seeds": 98
+    },
+    "normalization": "A/[2*pi*(max(z)-min(z))]; potential-averaged orbit period 2*pi",
+    "scope": "One represented surface and quadrature. Requires independent angular/grid comparisons; embedded axis is not an invariant spin three-vector.",
+    "area": 1.1966974582921208,
+    "curvature_min": 9.053553834603346,
+    "curvature_max": 28.5904627301324,
+    "gauss_bonnet": 25.13274122871836,
+    "gauss_bonnet_relative_error": 6.661338147750939e-16,
+    "eigenvalues": [
+      1.6237828696315063e-15,
+      0.03226814583893629,
+      0.032268145838939215,
+      1.5633137575898344,
+      1.563313757589837,
+      2.1935971910003373
+    ],
+    "cook_whiting_theta": -1.6237828696315063e-15,
+    "eigen_residual": 2.1944546036743632e-17,
+    "eigen_gap": 0.03226814583893466,
+    "eigen_B_dual_residual": 1.69570515805777e-15,
+    "relative_eigen_gap": 19872204863361.715,
+    "B_positive_definite": true,
+    "B_eigenvalue_min": 34.757717366111216,
+    "B_eigenvalue_max": 452.38323176786514,
+    "B_condition_number": 13.01533201972978,
+    "critical_point_search": {
+      "seeds": 98,
+      "converged_starts": 94,
+      "found": 2,
+      "qualification": "finite multistart search, not an exhaustive topology proof",
+      "points": [
+        {
+          "direction": [
+            0.2857142857142841,
+            -0.4285714285714339,
+            0.857142857142855
+          ],
+          "value": -0.066474012885685,
+          "kind": "minimum",
+          "normalized_gradient": 5.1536293187356e-17
+        },
+        {
+          "direction": [
+            -0.28571428571428437,
+            0.4285714285714338,
+            -0.857142857142855
+          ],
+          "value": 0.06647401288568501,
+          "kind": "maximum",
+          "normalized_gradient": 1.2154781204696388e-16
+        }
+      ]
+    },
+    "normalization_factor": -1.4325922838465601,
+    "coefficients": [
+      0.0,
+      -0.0835299120156253,
+      0.16705982403124814,
+      0.05568660801041587,
+      8.993745851911217e-19,
+      2.7597174972704446e-18,
+      1.1723608931272804e-18,
+      -1.2698585726236479e-17,
+      3.316519555574302e-19,
+      2.9010208845935103e-18,
+      3.519449397877413e-18,
+      -7.27063478873026e-18,
+      -5.9348292756444954e-18,
+      6.04614767268151e-18,
+      -2.7085244977183735e-19,
+      -2.5652807551690152e-18,
+      2.225028812980375e-19,
+      5.392687485956462e-19,
+      -1.1839788285052203e-18,
+      4.970309890833725e-20,
+      8.839056464167908e-19,
+      -2.2615311196521162e-20,
+      9.259762712709854e-19,
+      6.358253743794574e-19,
+      5.018184004651722e-19
+    ],
+    "normalized_potential_range": 0.19046031587269827,
+    "pole_axis": [
+      0.2857142857142858,
+      -0.4285714285714336,
+      0.8571428571428545
+    ],
+    "poles": {
+      "minimum": [
+        0.20027277688327585,
+        0.01624866353896532,
+        -0.013275286348174315
+      ],
+      "maximum": [
+        0.20440176479580283,
+        0.010055181670174792,
+        -0.0008883226105934408
+      ]
+    },
+    "signed_spin": 0.01944444444444447,
+    "christodoulou_mass": 0.16666666666666669,
+    "dimensionless_spin": 0.7000000000000007,
+    "embedding_spin_vector": [
+      0.0055555555555555644,
+      -0.00833333333333344,
+      0.01666666666666664
+    ],
+    "maximum_tangency_error": 4.8092626631121424e-17,
+    "divergence": "identically zero: sqrt(q)*xi^A=(partial_phi z,-partial_theta z)"
+  },
+  "round_sphere": {
+    "qualified": false,
+    "reasons": [
+      "lowest AKV mode is unresolved or degenerate"
+    ],
+    "method": "Cook-Whiting curvature-weighted, divergence-free, full-m",
+    "settings": {
+      "lmax": 3,
+      "ntheta": 12,
+      "nphi": 24,
+      "orientation": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "gap_tolerance": 1e-06,
+      "gauss_bonnet_tolerance": 1e-05,
+      "eigen_tolerance": 1e-09,
+      "critical_seeds": 98
+    },
+    "normalization": "A/[2*pi*(max(z)-min(z))]; potential-averaged orbit period 2*pi",
+    "scope": "One represented surface and quadrature. Requires independent angular/grid comparisons; embedded axis is not an invariant spin three-vector.",
+    "area": 36.31681107549801,
+    "curvature_min": 0.6920415224913489,
+    "curvature_max": 0.6920415224913499,
+    "gauss_bonnet": 25.132741228718345,
+    "gauss_bonnet_relative_error": 0.0,
+    "eigenvalues": [
+      -9.754929509966692e-16,
+      -3.32856217333511e-16,
+      3.0978051632964727e-16,
+      1.9999999999999987,
+      1.9999999999999996,
+      2.0
+    ],
+    "cook_whiting_theta": 9.754929509966692e-16,
+    "eigen_residual": 6.147447267794611e-17,
+    "eigen_gap": 6.426367336631582e-16,
+    "eigen_B_dual_residual": 1.2605683553827563e-15,
+    "relative_eigen_gap": 0.6426367336631581,
+    "B_positive_definite": true,
+    "B_eigenvalue_min": 1.3840830449826953,
+    "B_eigenvalue_max": 8.304498269896202,
+    "B_condition_number": 6.000000000000022
+  },
+  "analytic_kerr_errors": {
+    "spin": 2.7755575615628914e-17,
+    "mass": 2.7755575615628914e-17,
+    "pole_axis_linf": 4.9960036108132044e-15
+  },
+  "failed_development_logs": [
+    "tests-initial.log: test collection syntax typo",
+    "tests-02.log: rotated metric roundoff symmetry fixture corrected; NumPy stale floating-status warnings removed via explicit BLAS/einsum"
+  ],
+  "last_passing_log": "tests-04.log"
+}

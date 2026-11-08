@@ -193,3 +193,79 @@ def horizon_control_residual(report, target_mass=1/6, target_spin=.7,
         total_horizon_mass=float(np.sum(masses)),
         transverse_spin_linf=float(np.max(abs(spins[:, :2]))),
         spin_convention='built-in coordinate rotations about fixed puncture centers; not AKV')
+
+
+def fixed_reporting_units(mass_unit=1/3):
+    """Fixed units, never a renormalization by the current measured masses.
+
+    The original code's reference mass is 1/3. Expressing that fixed scale as
+    one changes numerical reporting units, not the physical binary or layer.
+    """
+    if not np.isfinite(mass_unit) or mass_unit <= 0:
+        raise ValueError('positive finite fixed mass unit required')
+    return dict(mass_unit_code=float(mass_unit),
+        mass_length_momentum_factor=float(1/mass_unit),
+        area_angular_momentum_factor=float(1/mass_unit**2),
+        normalization='fixed reference mass; never the trial measured horizon-mass sum')
+
+
+def akv_horizon_control_residual(report, target_mass=1/6, target_spin=.7,
+                                expansion_tolerance=1e-8, axis_tolerance=1e-3,
+                                orientation=(0.,0.,1.), mass_unit=1/3):
+    """Control the signed scalar AKV charge and its own Christodoulou mass.
+
+    The embedded pole axis is monitored separately. It is not used to project
+    the scalar spin into a Cartesian component or to form the mass.
+    """
+    units=fixed_reporting_units(mass_unit)
+    if (not np.isfinite(target_mass) or target_mass<=0 or
+            not np.isfinite(target_spin) or abs(target_spin)>=1 or
+            not np.isfinite(axis_tolerance) or not 0<axis_tolerance<np.pi/2):
+        raise ValueError('finite physical AKV targets and axis tolerance required')
+    reference=np.asarray(orientation,dtype=float)
+    if reference.shape!=(3,) or not np.all(np.isfinite(reference)) or np.linalg.norm(reference)==0:
+        raise ValueError('finite nonzero reference orientation required')
+    reference=reference/np.linalg.norm(reference)
+    if report.get('spin_definition')!='cook-whiting-akv':
+        raise ValueError('Cook-Whiting AKV measurements required; coordinate spins cannot enter this control')
+    if report.get('source_changes') or report.get('akv_source_changes'):
+        raise ValueError('measurement source changed during AKV observation')
+    if report.get('units')!=units:
+        raise ValueError('AKV report must use the same fixed reporting units')
+    holes=report.get('horizons',[])
+    if len(holes)!=2 or sorted(h.get('hole_index') for h in holes)!=[0,1]:
+        raise ValueError('exactly two independently measured AKV horizons required')
+    masses=[];spins=[];areas=[];axes=[];tilts=[]
+    for hole in sorted(holes,key=lambda h:h['hole_index']):
+        rms=hole.get('expansion_rms')
+        if (not hole.get('found') or not hole.get('complete_surface') or hole.get('status')!='found'
+                or rms is None or not np.isfinite(rms) or not 0<=rms<=expansion_tolerance):
+            raise ValueError('complete converged FastFlow surface required for AKV control')
+        akv=hole.get('akv',{})
+        if akv.get('qualified') is not True:
+            raise ValueError('unqualified or degenerate AKV cannot control parameters')
+        area=akv.get('area');spin=akv.get('signed_spin');mass=akv.get('christodoulou_mass')
+        if (any(v is None or not np.isfinite(v) for v in (area,spin,mass)) or area<=0 or mass<=0):
+            raise ValueError('finite AKV area, signed spin and mass required')
+        expected_mass=np.sqrt(area/(16*np.pi)+4*np.pi*spin**2/area)
+        for actual,expected in ((mass,expected_mass),(hole.get('mass'),mass),
+                                (hole.get('signed_spin'),spin),(hole.get('area'),area)):
+            if actual is None or not np.isfinite(actual) or not np.isclose(actual,expected,rtol=1e-12,atol=0):
+                raise ValueError('AKV spin and area must consistently determine the Christodoulou mass')
+        axis=np.asarray(akv.get('pole_axis'),dtype=float)
+        if axis.shape!=(3,) or not np.all(np.isfinite(axis)) or not np.isclose(np.linalg.norm(axis),1,atol=1e-10,rtol=0):
+            raise ValueError('qualified unit AKV pole axis required')
+        tilt=float(np.arccos(np.clip(axis@reference,-1,1)))
+        if tilt>axis_tolerance:
+            raise ValueError('AKV pole-axis tilt exceeds aligned-control monitor')
+        masses.append(mass);spins.append(spin);areas.append(area);axes.append(axis.tolist());tilts.append(tilt)
+    masses=np.asarray(masses);spins=np.asarray(spins);areas=np.asarray(areas)
+    chi=spins/masses**2
+    return np.r_[masses/target_mass-1,chi-target_spin],dict(
+        masses=masses.tolist(),signed_spins=spins.tolist(),areas=areas.tolist(),
+        dimensionless_spins=chi.tolist(),pole_axes=axes,axis_tilt_radians=tilts,
+        total_horizon_mass=float(np.sum(masses)),spin_convention='cook-whiting-akv signed scalar',
+        units=units,reported_masses=(masses/mass_unit).tolist(),
+        reported_signed_spins=(spins/mass_unit**2).tolist(),
+        reported_areas=(areas/mass_unit**2).tolist(),
+        reported_total_horizon_mass=float(np.sum(masses)/mass_unit))

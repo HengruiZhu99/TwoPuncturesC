@@ -1,0 +1,168 @@
+{
+  "status": "completed-bounded-initial-data-validation",
+  "scope": "Normalized Cook-Whiting AKV diagnostic and external initial-data mass/spin control; no bulk equations, orbital momenta, slicing or layer changes.",
+  "baseline_commit": "22deb2d6e10f99e0cbc13badeebd9dd02cd6f6ca",
+  "selected_archive_sha256": "5f12381a4a06d5712f42ed58737dd8020a5a263c85de8a350e9b8bbc7c720f3b",
+  "middle_archive_sha256": "da7eb22afe7fc3b4ea43afbd19dcd0c5c42acf5c8a5484ef9319ea3d849f3d3c",
+  "units": {
+    "mass_unit_code": 0.3333333333333333,
+    "mass_length_momentum_factor": 3.0,
+    "area_angular_momentum_factor": 9.0,
+    "normalization": "fixed reference mass; never the trial measured horizon-mass sum"
+  },
+  "target": {
+    "component_mass": 0.16666666666666666,
+    "reported_component_mass": 0.5,
+    "aligned_spin": 0.7
+  },
+  "measurements": {
+    "masses": [
+      0.1666667311906805,
+      0.1666667311906584
+    ],
+    "signed_spins": [
+      0.019444451517803565,
+      0.01944445151780354
+    ],
+    "areas": [
+      1.196698581523668,
+      1.1966985815232238
+    ],
+    "dimensionless_spins": [
+      0.6999997126393296,
+      0.6999997126395145
+    ],
+    "pole_axes": [
+      [
+        -3.617280465567502e-13,
+        7.638640883045063e-14,
+        1.0
+      ],
+      [
+        3.0746883958666926e-13,
+        2.204083535485142e-13,
+        1.0
+      ]
+    ],
+    "axis_tilt_radians": [
+      0.0,
+      0.0
+    ],
+    "total_horizon_mass": 0.3333334623813389,
+    "spin_convention": "cook-whiting-akv signed scalar",
+    "units": {
+      "mass_unit_code": 0.3333333333333333,
+      "mass_length_momentum_factor": 3.0,
+      "area_angular_momentum_factor": 9.0,
+      "normalization": "fixed reference mass; never the trial measured horizon-mass sum"
+    },
+    "reported_masses": [
+      0.5000001935720416,
+      0.5000001935719752
+    ],
+    "reported_signed_spins": [
+      0.1750000636602321,
+      0.17500006366023188
+    ],
+    "reported_areas": [
+      10.770287233713011,
+      10.770287233709015
+    ],
+    "reported_total_horizon_mass": 1.0000003871440166
+  },
+  "control_residual_linf": 3.871440832359241e-07,
+  "control_tolerance": 1e-05,
+  "operational_sensitivity_floor": 2.471249618274385e-06,
+  "receipts": {
+    "controller": {
+      "path": "build-hyperboloidal/akv/calibration-01/report.json",
+      "sha256": "c3ee0dd47a6c6ceede7cafbb5d097422a7d806c13eac5fe6128df07b56947c20",
+      "bytes": 50007
+    },
+    "horizon_qualification": {
+      "path": "build-hyperboloidal/akv/final-measurement-qualification.json",
+      "sha256": "615bc33532810aeb5780fca1f9aa6d94c2a2f4df3cb92ad4fef6a32229842f26",
+      "bytes": 17596
+    },
+    "physical_diagnostics": {
+      "path": "build-hyperboloidal/akv/final-validation-01/report.json",
+      "sha256": "3dca9506d290a2f7070b15d7decdd1ad6bd54573298a47fa86008cc818c342ab",
+      "bytes": 18746
+    },
+    "fine_horizons": {
+      "path": "build-hyperboloidal/akv/calibration-01/evaluation-01/horizons/horizons.json",
+      "sha256": "7ba97bf2e926a0dee62e487aed873076d2b9c2a0923c004c234e4a3a0297bb82",
+      "bytes": 108568
+    },
+    "middle_horizons": {
+      "path": "build-hyperboloidal/akv/final-middle-l16-n48-01/horizons.json",
+      "sha256": "4213afc1d312980581c52e045f5c0d7d877cb548381cd66aac5acc58936d6a8f",
+      "bytes": 107737
+    },
+    "eigenmode_audit": {
+      "path": "build-hyperboloidal/akv/final-common-mode-audit-01/report.json",
+      "sha256": "b35ade6cad8fc108905d1006dd6eb5150e723b92ea303622bfaca0583f14f050",
+      "bytes": 22718
+    },
+    "physical_input_invariance": {
+      "path": "build-hyperboloidal/akv/final-physical-binary-invariance.json",
+      "sha256": "ef157d8d462cae6f55fa331682d14eae6fe48b131b679fd6953f727f5bea155e",
+      "bytes": 4182
+    },
+    "configuration": {
+      "path": "build-hyperboloidal/akv/selected-configuration-receipt.json",
+      "sha256": "d699703eb903c64f4a31e104660e7cad544519661dfa3008209155973bc9cc4c",
+      "bytes": 595
+    },
+    "rotated_Kerr": {
+      "path": "build-hyperboloidal/akv-analytic-check-01/module-report.json",
+      "sha256": "da9a3742927d25f0f78e6d4866da35fcdb945530d47410c6897c65752cd226b8",
+      "bytes": 1053
+    },
+    "affine_Kerr": {
+      "path": "build-hyperboloidal/akv-analytic-check-01/affine-kerr-report.json",
+      "sha256": "5f890feeae16e62bfef2f34670db72fa27396e81406bd48ee7b13e6d8ecf47de",
+      "bytes": 2184
+    },
+    "AKV_unit_tests": {
+      "path": "build-hyperboloidal/akv-module-tests-01/tests-04.log",
+      "sha256": "905e21e73813594f44a80b66ac6c5e6f4d9182db14625869563ebd0a16a6f521",
+      "bytes": 899
+    },
+    "control_unit_tests": {
+      "path": "build-hyperboloidal/akv/control-tests-02.log",
+      "sha256": "3e995bc55d221b5a51d7ac99dd716e3402bdece035a847ed73ec1a399adbb0a3",
+      "bytes": 114
+    },
+    "initial_qualification": {
+      "path": "build-hyperboloidal/akv/initial-measurement-qualification.json",
+      "sha256": "5ddf5631ad4613d5216bea04f9508787147d502572479e9dfc2a3bd38f555338",
+      "bytes": 17613
+    },
+    "initial_qualifier_source": {
+      "path": "build-hyperboloidal/akv/initial-qualification-source.py",
+      "sha256": "c419c62036088836ee776372f69d8e6dc3438225ade75d593e824bb557df91fe",
+      "bytes": 15805
+    },
+    "frozen_controller_source": {
+      "path": "build-hyperboloidal/akv/controller-source-01/manifest.json",
+      "sha256": "f96c1c07c1e08736db09a38c0488ac821b55334207fa5f170bafaed3a9cba06f",
+      "bytes": 3084
+    },
+    "preserved_coordinate_manifest": {
+      "path": "validation/hyperboloidal/evidence/parameter-control/manifest.json",
+      "sha256": "b07d704be8932147a9d1f323eb469ad515bca32b303463bfc456c0b047b53f4f",
+      "bytes": 204243
+    }
+  },
+  "evolution_steps": 0,
+  "rhs_calls": 0,
+  "limitations": [
+    "Finite angular and core-resolution sensitivities are not rigorous global error bounds or an asymptotic convergence order.",
+    "Enlarged AKV weak residual remains nonzero; degenerate or nonpositive-curvature cases are unqualified.",
+    "Potential-averaged period is normalized to 2pi; individual approximate-vector orbits need not all have that period.",
+    "Constraint maxima are sampled actual C6-export values, not volume L2 norms.",
+    "Bondi diagnostics apply to the fixed admitted flat CMC collar/cut; no generic angular-momentum-frame or eccentricity control.",
+    "No evolution, initial-RHS, or production-readiness qualification."
+  ]
+}

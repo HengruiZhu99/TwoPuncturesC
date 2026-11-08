@@ -15,7 +15,8 @@ import time
 import numpy as np
 
 from hyperboloidal_parameter_control import (aligned_parameters,
-    aligned_configuration, SafeguardedBroyden, horizon_control_residual)
+    aligned_configuration, SafeguardedBroyden, horizon_control_residual,
+    akv_horizon_control_residual, fixed_reporting_units)
 
 
 def digest(path):
@@ -74,6 +75,27 @@ def finder_identity(report, expected=None):
     return identity
 
 
+def akv_identity(report, settings, units, expected=None):
+    """The AKV functional, normalization, orientation and observer stay fixed."""
+    if (report.get('spin_definition')!='cook-whiting-akv' or
+            report.get('akv_settings')!=settings or report.get('units')!=units):
+        raise ValueError('AKV definition/settings/fixed units differ from the qualified baseline')
+    sources=report.get('akv_source_sha256',{})
+    identity={}
+    for suffix in ('validation/hyperboloidal/measure_binary_akv.py',
+                   'python/hyperboloidal_akv.py','python/hyperboloidal_parameter_control.py'):
+        matches=[v for p,v in sources.items() if str(p).endswith('/'+suffix)]
+        if len(matches)!=1 or not isinstance(matches[0],str) or len(matches[0])!=64:
+            raise ValueError('complete AKV observer source identity required')
+        identity[suffix]=matches[0]
+    if expected is not None and identity!=expected:
+        raise ValueError('AKV observer identity changed from qualified baseline')
+    for hole in report.get('horizons',[]):
+        if hole.get('akv',{}).get('settings')!=settings:
+            raise ValueError('per-hole AKV settings differ from the qualified baseline')
+    return identity
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--initial-archive',type=Path,required=True)
@@ -83,10 +105,20 @@ def main():
                    help='hash-bound angular/grid comparison and operational tolerance floor')
     p.add_argument('--library',type=Path,required=True)
     p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--target-mass',type=float,default=1/6)
+    p.add_argument('--spin-definition',choices=('cook-whiting-akv','coordinate-rotation'),
+                   default='cook-whiting-akv')
+    p.add_argument('--akv-settings',type=Path)
+    p.add_argument('--akv-seconds',type=float,default=300.)
+    p.add_argument('--mass-unit',type=float,default=1/3,
+                   help='fixed reference mass in unchanged internal code units')
+    p.add_argument('--target-mass',type=float,default=.5,
+                   help='component mass in fixed reporting units; default .5 means 1/6 internally')
     p.add_argument('--target-spin',type=float,default=.7)
     p.add_argument('--control-tolerance',type=float,default=1e-5)
     p.add_argument('--transverse-tolerance',type=float,default=1e-5)
+    p.add_argument('--axis-tolerance',type=float,default=1e-3,
+                   help='AKV pole-axis tilt from supplied orientation, in radians')
+    p.add_argument('--orientation',type=float,nargs=3,default=[0.,0.,1.])
     p.add_argument('--solve-tolerance',type=float,default=1e-8)
     p.add_argument('--solve-seconds',type=float,default=900)
     p.add_argument('--max-evaluations',type=int,default=8)
@@ -94,6 +126,9 @@ def main():
     args=p.parse_args()
     if args.max_evaluations<1 or args.control_tolerance<=0 or args.solve_seconds<=0:
         p.error('positive budgets/tolerances required')
+    units=fixed_reporting_units(args.mass_unit)
+    code_target_mass=args.target_mass*args.mass_unit
+    use_akv=args.spin_definition=='cook-whiting-akv'
     root=Path(__file__).resolve().parents[2]
     initial_archive=args.initial_archive.resolve()
     initial_horizons=json.loads(args.initial_horizons.read_text())
@@ -113,35 +148,53 @@ def main():
             qualification.get('initial_archive_sha256')!=digest(initial_archive) or
             qualification.get('initial_horizons_sha256')!=digest(args.initial_horizons) or
             qualification.get('finder_settings')!=settings or
-            qualification.get('mass_normalization')!=args.target_mass or
-            qualification.get('spin_normalization')!='S/M_H^2'):
+            qualification.get('mass_normalization')!=code_target_mass or
+            qualification.get('spin_normalization')!=('S_AKV/M_AKV^2' if use_akv else 'S/M_H^2')):
         raise ValueError('measurement qualification is not bound to this archive/report/settings')
     if any(initial_horizons.get('options',{}).get(k)!=v for k,v in settings.items()):
         raise ValueError('initial and subsequent finder settings must match')
+    spin_key='spin_linf' if use_akv else 'spin_vector_linf'
     sensitivity=np.array([qualification.get(k,np.nan) for k in
-        ('angular_mass_relative_linf','angular_spin_vector_linf',
-         'grid_mass_relative_linf','grid_spin_vector_linf')],dtype=float)
+        ('angular_mass_relative_linf','angular_'+spin_key,
+         'grid_mass_relative_linf','grid_'+spin_key)],dtype=float)
     if np.any(~np.isfinite(sensitivity)) or np.any(sensitivity<0):
         raise ValueError('finite angular and grid charge sensitivities required')
     tolerance_floor=max(10*float(np.max(sensitivity)),1e-8)
     if args.control_tolerance<tolerance_floor:
         raise ValueError(f'control tolerance is below operational sensitivity floor {tolerance_floor:.8g}; differences are not rigorous error bounds')
     expansion_tolerance=settings.get('expansion_tolerance',1e-8)
-    gate=dict(target_mass=args.target_mass,target_spin=args.target_spin,
-              expansion_tolerance=expansion_tolerance,transverse_tolerance=args.transverse_tolerance)
-    residual,measurements=horizon_control_residual(initial_horizons,**gate)
+    gate=dict(target_mass=code_target_mass,target_spin=args.target_spin,
+              expansion_tolerance=expansion_tolerance)
+    akv_settings=None;observer_identity=None
+    if use_akv:
+        if args.akv_settings is None or not np.isfinite(args.akv_seconds) or args.akv_seconds<=0:
+            raise ValueError('explicit AKV settings and positive measurement budget required')
+        akv_settings=json.loads(args.akv_settings.read_text())
+        if (qualification.get('akv_settings')!=akv_settings or
+                qualification.get('units')!=units or
+                qualification.get('spin_definition')!='cook-whiting-akv' or
+                akv_settings.get('orientation')!=args.orientation):
+            raise ValueError('AKV qualification must bind fixed units, orientation and settings')
+        observer_identity=akv_identity(initial_horizons,akv_settings,units)
+        gate.update(axis_tolerance=args.axis_tolerance,orientation=args.orientation,mass_unit=args.mass_unit)
+        measurement_residual=akv_horizon_control_residual
+    else:
+        gate['transverse_tolerance']=args.transverse_tolerance
+        measurement_residual=horizon_control_residual
+    residual,measurements=measurement_residual(initial_horizons,**gate)
     native_identity=finder_identity(initial_horizons)
-    x=aligned_parameters(config,args.target_mass)
+    x=aligned_parameters(config,code_target_mass)
     # Near isolated Kerr, normalized physical mass responds to normalized seed
     # mass and dimensionless spin to seed chi. Measured mass ratios improve
     # the initial scale; Broyden learns ALL cross couplings subsequently.
-    jacobian=np.diag(np.r_[np.asarray(measurements['masses'])/(args.target_mass*x[:2]),[1.,1.]])
+    jacobian=np.diag(np.r_[np.asarray(measurements['masses'])/(code_target_mass*x[:2]),[1.,1.]])
     controller=SafeguardedBroyden(x,residual,jacobian,[.25,.25,-.995,-.995],
                                  [2.,2.,.995,.995],trust_radius=args.trust_radius)
     args.output.mkdir(parents=True,exist_ok=False)
     started=time.monotonic()
     source_files=[Path(__file__),root/'validation/hyperboloidal/run_binary.py',
                   root/'validation/hyperboloidal/measure_binary_horizons.py']
+    if use_akv:source_files.append(root/'validation/hyperboloidal/measure_binary_akv.py')
     source_files+=sorted((root/'python').glob('hyperboloidal*.py'))
     hashes={str(f.relative_to(root)):digest(f) for f in source_files}
     report=dict(status='running',initial_archive=str(initial_archive),
@@ -151,12 +204,17 @@ def main():
         measurement_qualification_sha256=digest(args.measurement_qualification),
         finder_identity=native_identity,
         operational_tolerance_floor=tolerance_floor,
-        configuration=config,target=dict(component_mass=args.target_mass,aligned_spin=args.target_spin),
+        configuration=config,target=dict(component_mass=code_target_mass,
+            reported_component_mass=args.target_mass,aligned_spin=args.target_spin),
+        units=units,spin_definition=args.spin_definition,akv_settings=akv_settings,
+        akv_observer_identity=observer_identity,
         control_tolerance=args.control_tolerance,transverse_tolerance=args.transverse_tolerance,
         source_sha256=hashes,evolution_steps=0,attempts=[],
         accepted=[dict(iteration=0,archive=str(initial_archive),archive_sha256=digest(initial_archive),
                        measurements=measurements,controller=controller.record())],
-        qualification='Controls built-in coordinate-rotation horizon charges at fixed numerical resolution; no AKV, eccentricity or evolution qualification.')
+        qualification=('Controls signed scalar Cook-Whiting AKV charges and their own Christodoulou masses; '
+                       'fixed reporting units, separate pole-axis monitor, no eccentricity or evolution qualification.'
+                       if use_akv else 'Legacy coordinate-rotation horizon charges; no AKV or evolution qualification.'))
     accepted_archive=initial_archive;damping=1.
     write(args.output/'report.json',report)
     for evaluation in range(1,args.max_evaluations+1):
@@ -168,7 +226,7 @@ def main():
             report['status']='control_jacobian_failed'
             report['failure']=str(error)
             break
-        trial=aligned_configuration(config,proposal['parameters'],args.target_mass)
+        trial=aligned_configuration(config,proposal['parameters'],code_target_mass)
         folder=args.output/f'evaluation-{evaluation:02d}';folder.mkdir()
         write(folder/'configuration.json',trial)
         attempt=dict(evaluation=evaluation,parameters=proposal['parameters'].tolist(),
@@ -188,17 +246,27 @@ def main():
             attempt['rejection']='elliptic solve did not complete with frozen sources'
             damping*=.5;write(args.output/'report.json',report);continue
         archive=(folder/'solve/solution.npz').resolve()
+        native_folder=folder/('native-horizons' if use_akv else 'horizons')
         command=[sys.executable,str(root/'validation/hyperboloidal/measure_binary_horizons.py'),
-            '--solution',str(archive),'--output',str(folder/'horizons')]
+            '--solution',str(archive),'--output',str(native_folder)]
         for key,value in settings.items():command.extend(('--'+key.replace('_','-'),str(value)))
         attempt['finder']=execute(command,folder/'horizons.log',2*settings.get('seconds',180)+120)
+        if use_akv:
+            command=[sys.executable,str(root/'validation/hyperboloidal/measure_binary_akv.py'),
+                '--solution',str(archive),'--native-horizons',str(native_folder/'horizons.json'),
+                '--settings',str(args.akv_settings.resolve()),'--output',str(folder/'horizons'),
+                '--mass-unit',str(args.mass_unit),'--walltime',str(args.akv_seconds)]
+            attempt['akv']=execute(command,folder/'akv.log',args.akv_seconds+30)
         path=folder/'horizons/horizons.json'
         measured=json.loads(path.read_text()) if path.exists() else {}
         try:
             if attempt['finder']['returncode']!=0 or measured.get('archive_sha256')!=digest(archive):
                 raise ValueError('finder did not complete on the recorded candidate')
             finder_identity(measured,expected=native_identity)
-            f,obs=horizon_control_residual(measured,**gate)
+            if use_akv:
+                if attempt['akv']['returncode']!=0:raise ValueError('AKV measurement did not complete')
+                akv_identity(measured,akv_settings,units,expected=observer_identity)
+            f,obs=measurement_residual(measured,**gate)
             attempt['residual']=f.tolist();attempt['measurements']=obs
             accepted=controller.accept(proposal['parameters'],f)
         except ValueError as error:
@@ -214,6 +282,13 @@ def main():
             attempt['bondi']=execute(command,folder/'bondi.log',180)
             if attempt['bondi']['returncode']==0:
                 entry['bondi']=json.loads((folder/'bondi/report.json').read_text())['charges'][-1]
+                charge=entry['bondi']
+                entry['bondi_reported']=dict(units=units,
+                    energy=charge['energy']/args.mass_unit,
+                    rest_mass=charge['rest_mass']/args.mass_unit if charge['rest_mass'] is not None else None,
+                    momentum=(np.asarray(charge['momentum'])/args.mass_unit).tolist(),
+                    angular_momentum=(np.asarray(charge['angular_momentum'])/args.mass_unit**2).tolist(),
+                    scope='same fixed initial cut; normalized reporting only, not additional control targets')
             report['accepted'].append(entry)
         else:
             attempt.setdefault('rejection','normalized residual did not decrease')

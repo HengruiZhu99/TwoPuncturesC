@@ -1,0 +1,31 @@
+{
+  "source_archive": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/solution.npz",
+  "source_archive_sha256": "5f12381a4a06d5712f42ed58737dd8020a5a263c85de8a350e9b8bbc7c720f3b",
+  "configuration_sha256": "9b19ab69bb8391b3b9f9e77e00c8233cfa5b6c527bb00c26511c5103057b0173",
+  "changed_section": "core resolution only",
+  "fine_core": {
+    "radial_points": 56,
+    "polar_points": 72,
+    "mmax": 6,
+    "azimuth_points": 33,
+    "transverse_radius": 0.5,
+    "radial_stretch": 0.2,
+    "polar_stretch": 2.0,
+    "focus_order": 1,
+    "constrained_low_modes": true,
+    "low_mode_fields": "vector"
+  },
+  "middle_core": {
+    "radial_points": 48,
+    "polar_points": 62,
+    "mmax": 5,
+    "azimuth_points": 29,
+    "transverse_radius": 0.5,
+    "radial_stretch": 0.2,
+    "polar_stretch": 2.0,
+    "focus_order": 1,
+    "constrained_low_modes": true,
+    "low_mode_fields": "vector"
+  },
+  "method": "same-physics continuation, not parameter warm start"
+}

@@ -13,6 +13,30 @@ import numpy as np
 
 
 class ControlReceiptTests(unittest.TestCase):
+    def test_akv_functional_identity_binds_settings_units_and_sources(self):
+        root=Path(__file__).resolve().parents[1]
+        spec=importlib.util.spec_from_file_location('akv_control_driver',
+            root/'validation/hyperboloidal/control_binary_parameters.py')
+        driver=importlib.util.module_from_spec(spec);spec.loader.exec_module(driver)
+        settings=dict(lmax=16,ntheta=48,nphi=96,orientation=[0.,0.,1.])
+        units=driver.fixed_reporting_units()
+        report=dict(spin_definition='cook-whiting-akv',akv_settings=settings,units=units,
+            akv_source_sha256={'/repo/validation/hyperboloidal/measure_binary_akv.py':'a'*64,
+                '/repo/python/hyperboloidal_akv.py':'b'*64,
+                '/repo/python/hyperboloidal_parameter_control.py':'c'*64},
+            horizons=[dict(akv=dict(settings=copy.deepcopy(settings))) for _ in range(2)])
+        expected=driver.akv_identity(report,settings,units)
+        for path in report['akv_source_sha256']:
+            changed=copy.deepcopy(report);changed['akv_source_sha256'][path]='d'*64
+            with self.subTest(path=path),self.assertRaisesRegex(ValueError,'identity changed'):
+                driver.akv_identity(changed,settings,units,expected)
+        changed=copy.deepcopy(report);changed['horizons'][1]['akv']['settings']['lmax']=24
+        with self.assertRaisesRegex(ValueError,'per-hole AKV settings'):
+            driver.akv_identity(changed,settings,units,expected)
+        changed=copy.deepcopy(report);changed['units']=driver.fixed_reporting_units(1.)
+        with self.assertRaisesRegex(ValueError,'fixed units differ'):
+            driver.akv_identity(changed,settings,units,expected)
+
     def test_native_identity_drift_cannot_enter_control_secants(self):
         root=Path(__file__).resolve().parents[1]
         spec=importlib.util.spec_from_file_location('control_driver',
@@ -75,6 +99,7 @@ class ControlReceiptTests(unittest.TestCase):
                     sf.write_text(json.dumps(finder));qf.write_text(json.dumps(qualification))
                     env=dict(os.environ,PYTHONPATH=str(root/'python'))
                     result=subprocess.run([sys.executable,str(root/'validation/hyperboloidal/control_binary_parameters.py'),
+                        '--spin-definition','coordinate-rotation',
                         '--initial-archive',str(archive),'--initial-horizons',str(horizons),
                         '--finder-settings',str(sf),'--measurement-qualification',str(qf),
                         '--library',str(d/'must-not-be-opened'),'--output',str(out)],

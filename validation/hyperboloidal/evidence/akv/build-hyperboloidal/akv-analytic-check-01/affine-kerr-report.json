@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "transformation": "x=diag(1.1,1,1)y; covariant tensors and all metric derivative indices pulled back",
+  "exact_spin": 0.01944444444444444,
+  "exact_mass": 0.16666666666666666,
+  "shape_degree": 20,
+  "rows": [
+    {
+      "lmax": 8,
+      "ntheta": 32,
+      "qualified": true,
+      "spin": 0.019444429308541806,
+      "spin_error": -1.5135902635410314e-08,
+      "mass_error": -1.8543019952854678e-08,
+      "coordinate_rotation_spin": 0.019520083255252993,
+      "coordinate_rotation_error": 7.563881080855164e-05,
+      "shape_relative_error": 3.240741008880832e-13,
+      "gauss_bonnet_relative_error": 1.1102230246251565e-16,
+      "eigenvalues": [
+        2.1293860086899345e-09,
+        0.032268135907724545,
+        0.03226813919994128,
+        1.5633084992949002,
+        1.5633085000672766,
+        2.193554309809036
+      ],
+      "axis": [
+        0.2616088871535675,
+        -0.43163892089617595,
+        0.8632778417924653
+      ]
+    },
+    {
+      "lmax": 12,
+      "ntheta": 32,
+      "qualified": true,
+      "spin": 0.019444444394150488,
+      "spin_error": -5.029395303002282e-11,
+      "mass_error": -6.161524068737378e-11,
+      "coordinate_rotation_spin": 0.019520083255252993,
+      "coordinate_rotation_error": 7.563881080855164e-05,
+      "shape_relative_error": 3.240741008880832e-13,
+      "gauss_bonnet_relative_error": 1.1102230246251565e-16,
+      "eigenvalues": [
+        4.681966531492157e-14,
+        0.03226813328309654,
+        0.032268133283167924,
+        1.5633084864231392,
+        1.5633084864231632,
+        2.1935543042024155
+      ],
+      "axis": [
+        0.26159999664181527,
+        -0.43163999855383883,
+        0.8632799971072215
+      ]
+    }
+  ],
+  "module_sha256_before": "318eff4609747589a5cf690dee18f51d07f71625bc20aca4ee4857d34181e15a",
+  "module_sha256_after": "318eff4609747589a5cf690dee18f51d07f71625bc20aca4ee4857d34181e15a",
+  "fixture_sha256": "e07175c52ffc202bd5e0d3dfd80878b20d4ea781fe41fd49fc491670c6689466",
+  "script_sha256": "f716b09ef7a7ae28fbb931f458a309c039c1f1bf4e53cc2c3563a50738b70321",
+  "qualification": "Exact-Kerr coordinate control only. No binary measurement or evolution."
+}

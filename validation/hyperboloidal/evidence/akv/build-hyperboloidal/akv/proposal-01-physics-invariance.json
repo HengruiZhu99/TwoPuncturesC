@@ -1,0 +1,55 @@
+{
+  "initial_archive_sha256": "5b96bb9c030673b9438c2c75aefd3fd80006c0f8034b59481f666d5613efa27b",
+  "proposal_configuration_sha256": "429805d910106595090eede6ad1dd0d01e2815d142c0a301d5a4e78db15e31a2",
+  "differences": [
+    {
+      "path": "/seed_parameters/dimensionless_spins",
+      "before": [
+        [
+          0.0,
+          0.0,
+          0.7147464059676826
+        ],
+        [
+          0.0,
+          0.0,
+          0.7147464059813445
+        ]
+      ],
+      "after": [
+        [
+          0.0,
+          0.0,
+          0.7147340030098703
+        ],
+        [
+          0.0,
+          0.0,
+          0.7147340030237055
+        ]
+      ]
+    },
+    {
+      "path": "/seed_parameters/masses",
+      "before": [
+        0.1649380717799399,
+        0.16493807177836434
+      ],
+      "after": [
+        0.1649381581219885,
+        0.16493815812039514
+      ]
+    }
+  ],
+  "unchanged": [
+    "orbital momenta",
+    "puncture positions",
+    "fixed reporting mass M0=1/3",
+    "slicing K",
+    "hyperboloidal layer",
+    "bulk equations",
+    "approximation spaces",
+    "C6 export"
+  ],
+  "evolution_steps": 0
+}

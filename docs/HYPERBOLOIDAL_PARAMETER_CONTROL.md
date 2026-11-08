@@ -1,5 +1,20 @@
 # Horizon measurements and initial-data parameter control
 
+This document records the preserved **coordinate-rotation** calibration. The
+current controller defaults to the [Cook–Whiting AKV
+measurement](HYPERBOLOIDAL_AKV.md), which consistently replaces both the spin
+and Christodoulou mass entering the residuals. Legacy runs require the explicit
+`--spin-definition coordinate-rotation` option. Both conventions use the same
+bulk equations and independent two-hole searches; their numerical spin values
+must not be mixed.
+
+Current reported masses use the fixed reference unit `M0=1/3`: the target
+`--target-mass .5 --mass-unit 0.3333333333333333` still means each component has
+code-unit mass `1/6`. Lengths and momenta divide by M0, angular momenta and areas
+by M0 squared. This preserves the physical binary, separation d/M0=12 and
+orbital P/M0. No trial is renormalized by its measured mass sum. Numerical
+values below remain in their original code units unless stated otherwise.
+
 The controller surrounds the existing curved CTT solve with measurement of
 two component horizons. It changes the two Kerr seed masses and aligned
 dimensionless spin parameters independently. Physical puncture positions,
