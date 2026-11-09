@@ -74,7 +74,7 @@ class BinaryCTTSampler:
             raise ValueError('sampling configuration must be a mapping')
         if 'blend_radii' not in kwargs and 'blend_radii' in sampling:
             kwargs['blend_radii'] = sampling['blend_radii']
-        problem = build_binary_problem(config)
+        problem = build_binary_problem(config, sampling_only=True)
         if c.shape != problem.core_shape or s.shape != problem.shell_shape:
             raise ValueError('archive coefficient shapes do not match declared grids')
         out = cls(problem, problem.pack(c, s), **kwargs)
@@ -236,9 +236,44 @@ class BinaryCTTSampler:
 
     sample = conformal
 
-    def physical(self, points, patch=None):
+    def physical(self, points, patch=None, first_derivatives=True):
         """Physical covariant gamma/K; undefined at Omega=0 and rejected there."""
-        data = self.conformal(points, patch=patch)
+        x = np.asarray(points, dtype=float)
+        core_limit = self.blend_radii[0] if self.blend_radii is not None else self.switch_radius
+        use_core = (x.shape[-1:] == (3,) and x.size > 0 and np.all(np.isfinite(x))
+                    and (patch == 'core' or (patch is None and np.all(np.linalg.norm(x,axis=-1) < core_limit))))
+        if first_derivatives and use_core:
+            # FastFlow needs only phi/W values and first derivatives. Keep the
+            # full conformal path for curvature diagnostics and shell/blend points.
+            shape = x.shape[:-1]; x = x.reshape(-1,3)
+            result = []
+            for start in range(0,len(x),self.chunk_size):
+                part = x[start:start+self.chunk_size]
+                free = self._free(part, 'core')
+                raw = self.core.sample(self.core_coefficients, part,
+                                      partials=self._core_partials, derivative_order=1)
+                value, grad = raw['values'].copy(), raw['gradient'].copy()
+                value[:,0] += free['phi0']; value[:,1:] += free['W0']
+                grad[:,0] += free['dphi0']; grad[:,1:] += free['dW0']
+                if np.any(value[:,0] <= 0) or np.any(~np.isfinite(value)):
+                    raise ValueError('sampled conformal factor is nonpositive/nonfinite')
+                h, dh, inv = free['h'], free['dh'], free['hinv']
+                W, dW = value[:,1:], grad[:,1:]
+                dlogdet = np.einsum('...ij,...jik->...k',inv,dh)
+                div = np.trace(dW,axis1=-2,axis2=-1)+.5*np.sum(dlogdet*W,axis=-1)
+                L = np.einsum('...k,...ijk->...ij',W,dh)
+                L += np.einsum('...ik,...kj->...ij',h,dW)+np.einsum('...jk,...ki->...ij',h,dW)
+                L -= (2/3)*h*div[:,None,None]
+                A = free['M_up']+np.einsum('...ia,...jb,...ab->...ij',inv,inv,L)
+                result.append(self._physical_fields(dict(h=h,dh=dh,Ahat=A,
+                    phi=value[:,0],grad_phi=grad[:,0],omega=free['omega'],
+                    domega=free['domega'],K=free['K'])))
+            return {k:np.concatenate([v[k] for v in result]).reshape(shape+result[0][k].shape[1:])
+                    for k in result[0]}
+        return self._physical_fields(self.conformal(points, patch=patch))
+
+    @staticmethod
+    def _physical_fields(data):
         if np.any(data['omega'] <= 0):
             raise ValueError('physical metric is undefined at scri or beyond it')
         psi = data['phi']/np.sqrt(data['omega'])

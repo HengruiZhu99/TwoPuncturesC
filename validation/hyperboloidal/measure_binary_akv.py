@@ -84,6 +84,9 @@ def main():
     sys.path.insert(0,str(snapshot))
     import hyperboloidal_hispid as hispid
     hispid.build_bridge=lambda **kwargs:(native,metadata['bridge_source_sha256'])
+    if 'cpu_backend' in metadata:
+        import hyperboloidal_cpu as cpu
+        cpu.bind(metadata['cpu_backend'])
     from hyperboloidal_binary_sampler import BinaryCTTSampler
     sampler=BinaryCTTSampler.from_archive(archive)
     # Explicit diagnostic names keep current observer imports separate from

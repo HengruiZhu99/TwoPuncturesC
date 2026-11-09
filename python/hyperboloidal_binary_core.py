@@ -69,7 +69,7 @@ class ComponentwiseProlateGrid:
     @staticmethod
     def _merge_jets(scalar, vector):
         return {key: np.concatenate((scalar[key], vector[key]), axis=1)
-                for key in ('values','gradient','hessian')}
+                for key in scalar}
 
     def coefficient_partials(self, coefficients):
         """Preserve the six-array cache protocol; s/z derivatives are shared."""
@@ -139,19 +139,21 @@ class ComponentwiseProlateGrid:
     def plan(self, points):
         return ComponentwiseProlateSamplingPlan(self, points)
 
-    def sample(self, coefficients, points, chunk_size=1024, partials=None):
+    def sample(self, coefficients, points, chunk_size=1024, partials=None, derivative_order=2):
         c, _ = self._checked(coefficients)
         x = np.asarray(points, dtype=float)
         if x.ndim != 2 or x.shape[1] != 3 or not np.all(np.isfinite(x)):
             raise ValueError('finite sample points of shape (n,3) required')
         if not isinstance(chunk_size, (int, np.integer)) or chunk_size <= 0:
             raise ValueError('positive integer chunk_size required')
+        if derivative_order not in (1,2): raise ValueError('derivative order must be 1 or 2')
         partials = self.coefficient_partials(c) if partials is None else self._checked_partials(partials)
         result = dict(values=np.empty((len(x),4)),gradient=np.empty((len(x),4,3)),
                       hessian=np.empty((len(x),4,3,3)))
+        if derivative_order == 1: del result['hessian']
         for start in range(0, len(x), chunk_size):
             rows = slice(start, start+chunk_size)
-            part = self.plan(x[rows]).from_partials(partials)
+            part = self.plan(x[rows]).from_partials(partials, derivative_order=derivative_order)
             for key in result: result[key][rows] = part[key]
         return result
 
@@ -160,8 +162,9 @@ class ComponentwiseProlateSamplingPlan:
     """Reusable component-aware physical interpolation with no field filter."""
     def __init__(self, grid, points):
         self.grid = grid
-        self.scalar = grid.scalar.plan(points)
         self.vector = grid.vector.plan(points)
+        from hyperboloidal_prolate import ProlateSamplingPlan
+        self.scalar = ProlateSamplingPlan(grid.scalar, points, shared=self.vector)
         self.xyz = self.vector.xyz
 
     def values(self, coefficients, partials=None):
@@ -174,13 +177,18 @@ class ComponentwiseProlateSamplingPlan:
         return np.concatenate((self.scalar.values(c[..., :1], partials=scalar),
                                self.vector.values(c[..., 1:], partials=vector)), axis=1)
 
-    def from_partials(self, partials, trailing=(4,)):
+    def from_partials(self, partials, trailing=(4,), derivative_order=2):
         if tuple(trailing) != (4,):
             raise ValueError('component-wise plans require four state fields')
         p = self.grid._checked_partials(partials)
-        scalar, vector = tuple(a[..., :1] for a in p), tuple(a[..., 1:] for a in p)
-        return self.grid._merge_jets(self.scalar.from_partials(scalar, (1,)),
-                                    self.vector.from_partials(vector, (3,)))
+        if derivative_order not in (1,2): raise ValueError('derivative order must be 1 or 2')
+        selected = p if derivative_order == 2 else p[:3]
+        evaluated = [self.vector._interpolate(a, anchored=(k == 0)) for k,a in enumerate(selected)]
+        if derivative_order == 1: evaluated += [evaluated[0]]*3
+        scalar, vector = [a[..., :1] for a in evaluated], [a[..., 1:] for a in evaluated]
+        return self.grid._merge_jets(
+            self.grid.scalar._assemble(scalar,self.scalar.coordinate,self.scalar.basis,(1,),derivative_order),
+            self.grid.vector._assemble(vector,self.vector.coordinate,self.vector.basis,(3,),derivative_order))
 
     def field_jets(self, coefficients, partials=None):
         c, _ = self.grid._checked(coefficients)

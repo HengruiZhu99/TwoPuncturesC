@@ -1,0 +1,94 @@
+{
+  "git_head": "5089188f8c7198bba7b818dd50bb5ece1ae77023",
+  "hardware": [
+    "Apple M5 Pro",
+    "51539607552",
+    "18"
+  ],
+  "python": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+  "numpy": "2.0.2",
+  "scipy": "1.13.1",
+  "platform": "macOS-26.7.1-arm64-arm-64bit",
+  "numpy_configuration": {
+    "Compilers": {
+      "c": {
+        "name": "clang",
+        "linker": "ld64",
+        "version": "15.0.0",
+        "commands": "cc"
+      },
+      "cython": {
+        "name": "cython",
+        "linker": "cython",
+        "version": "3.0.11",
+        "commands": "cython"
+      },
+      "c++": {
+        "name": "clang",
+        "linker": "ld64",
+        "version": "15.0.0",
+        "commands": "c++"
+      }
+    },
+    "Machine Information": {
+      "host": {
+        "cpu": "aarch64",
+        "family": "aarch64",
+        "endian": "little",
+        "system": "darwin"
+      },
+      "build": {
+        "cpu": "aarch64",
+        "family": "aarch64",
+        "endian": "little",
+        "system": "darwin"
+      }
+    },
+    "Build Dependencies": {
+      "blas": {
+        "name": "accelerate",
+        "found": true,
+        "version": "unknown",
+        "detection method": "system",
+        "include directory": "unknown",
+        "lib directory": "unknown",
+        "openblas configuration": "unknown",
+        "pc file directory": "unknown"
+      },
+      "lapack": {
+        "name": "accelerate",
+        "found": true,
+        "version": "unknown",
+        "detection method": "system",
+        "include directory": "unknown",
+        "lib directory": "unknown",
+        "openblas configuration": "unknown",
+        "pc file directory": "unknown"
+      }
+    },
+    "Python Information": {
+      "path": "/private/var/folders/4d/0gnh84wj53j7wyk695q0tc_80000gn/T/build-env-kq4kuj35/bin/python",
+      "version": "3.9"
+    },
+    "SIMD Extensions": {
+      "baseline": [
+        "NEON",
+        "NEON_FP16",
+        "NEON_VFPV4",
+        "ASIMD"
+      ],
+      "found": [
+        "ASIMDHP"
+      ],
+      "not found": [
+        "ASIMDFHM"
+      ]
+    }
+  },
+  "inputs": {
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/configuration.json": "429805d910106595090eede6ad1dd0d01e2815d142c0a301d5a4e78db15e31a2",
+    "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/solution.npz": "5f12381a4a06d5712f42ed58737dd8020a5a263c85de8a350e9b8bbc7c720f3b",
+    "build-hyperboloidal/parameter-control/calibration-01/evaluation-02/solve/solution.npz": "5b96bb9c030673b9438c2c75aefd3fd80006c0f8034b59481f666d5613efa27b",
+    "build-hyperboloidal/libHyperboloidalKrylov.dylib": "201be1ef6675cae4b4e8228226dd8fc508bb30e1fc4daf1f0f5cf0ed0d826b8f"
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "cases": {
+    "cflow-002-nodump": {
+      "label": "C flow, alpha=0.02",
+      "iterations": [
+        191.0,
+        191.0
+      ],
+      "expansion_rms": [
+        9.781115730687624e-09,
+        9.781249787945441e-09
+      ],
+      "full_process_seconds": 49.81,
+      "finder_seconds": [
+        46.419092208,
+        46.527564458
+      ],
+      "differences": [
+        {
+          "hole": 0,
+          "radial_linf": 0.0,
+          "relative_radial_linf": 0.0,
+          "coordinate_mass_relative": 0.0,
+          "coordinate_spin_linf": 0.0,
+          "dimensionless_coordinate_spin": 0.0
+        },
+        {
+          "hole": 1,
+          "radial_linf": 0.0,
+          "relative_radial_linf": 0.0,
+          "coordinate_mass_relative": 0.0,
+          "coordinate_spin_linf": 0.0,
+          "dimensionless_coordinate_spin": 0.0
+        }
+      ],
+      "report_sha256": "ce922db551204802dba2ad102b7292e5488d33e2a91fa637e79b11bf6e054393"
+    },
+    "alpha-004": {
+      "label": "C flow, alpha=0.04",
+      "iterations": [
+        92.0,
+        92.0
+      ],
+      "expansion_rms": [
+        9.588348172060272e-09,
+        9.588484858600175e-09
+      ],
+      "full_process_seconds": 80.71,
+      "finder_seconds": [
+        76.922323792,
+        76.496595292
+      ],
+      "differences": [
+        {
+          "hole": 0,
+          "radial_linf": 7.696314759418198e-13,
+          "relative_radial_linf": 1.1141396123539296e-10,
+          "coordinate_mass_relative": 1.8318679906315083e-14,
+          "coordinate_spin_linf": 2.7755575615628914e-17,
+          "dimensionless_coordinate_spin": 2.6645352591003757e-14
+        },
+        {
+          "hole": 1,
+          "radial_linf": 7.696299571841533e-13,
+          "relative_radial_linf": 1.1141374138062544e-10,
+          "coordinate_mass_relative": 1.887379141862766e-14,
+          "coordinate_spin_linf": 2.0816681711721685e-17,
+          "dimensionless_coordinate_spin": 2.5646151868841116e-14
+        }
+      ],
+      "report_sha256": "e860082873966bbb4ea1aa40f1c3e0384e0dfa303caf835be2a02e72e79b9289"
+    },
+    "nflow-1-nodump": {
+      "label": "N flow, alpha=1",
+      "iterations": [
+        35.0,
+        35.0
+      ],
+      "expansion_rms": [
+        8.27389155058818e-09,
+        8.27405114112624e-09
+      ],
+      "full_process_seconds": 76.98,
+      "finder_seconds": [
+        27.355465334,
+        27.3088835
+      ],
+      "differences": [
+        {
+          "hole": 0,
+          "radial_linf": 6.642559362141713e-12,
+          "relative_radial_linf": 9.615950937710857e-10,
+          "coordinate_mass_relative": 1.7674750552032492e-13,
+          "coordinate_spin_linf": 3.469446951953614e-17,
+          "dimensionless_coordinate_spin": 2.4857893521357255e-13
+        },
+        {
+          "hole": 1,
+          "radial_linf": 6.6425578894386435e-12,
+          "relative_radial_linf": 9.615948806195823e-10,
+          "coordinate_mass_relative": 1.794120407794253e-13,
+          "coordinate_spin_linf": 2.42861286636753e-17,
+          "dimensionless_coordinate_spin": 2.502442697505103e-13
+        }
+      ],
+      "report_sha256": "38a04771efb8dac5e1babf2eb42f150e3451f941c3b2c80e72606a463f0ef125"
+    },
+    "nflow-15-rerun": {
+      "label": "N flow, alpha=1.5",
+      "iterations": [
+        34.0,
+        34.0
+      ],
+      "expansion_rms": [
+        8.816020330706125e-09,
+        8.816169980283466e-09
+      ],
+      "full_process_seconds": 13.48,
+      "finder_seconds": [
+        9.937090417,
+        10.00022225
+      ],
+      "differences": [
+        {
+          "hole": 0,
+          "radial_linf": 1.9708966928279428e-11,
+          "relative_radial_linf": 2.8531240547949747e-09,
+          "coordinate_mass_relative": 4.629630012686903e-13,
+          "coordinate_spin_linf": 4.163336342344337e-17,
+          "dimensionless_coordinate_spin": 6.497025140106416e-13
+        },
+        {
+          "hole": 1,
+          "radial_linf": 1.9708964128331083e-11,
+          "relative_radial_linf": 2.853123649588514e-09,
+          "coordinate_mass_relative": 4.639622019908529e-13,
+          "coordinate_spin_linf": 3.122502256758253e-17,
+          "dimensionless_coordinate_spin": 6.507017147328042e-13
+        }
+      ],
+      "report_sha256": "ccafc1d13d1c0994a16be169ce664e24a73d4350d86522331e8d9b2b865c6341"
+    },
+    "nflow-1-warm": {
+      "label": "N flow, alpha=1 (warm repeat)",
+      "iterations": [
+        35.0,
+        35.0
+      ],
+      "expansion_rms": [
+        8.27389155058818e-09,
+        8.27405114112624e-09
+      ],
+      "full_process_seconds": 14.19,
+      "finder_seconds": [
+        10.712898042,
+        10.639318083
+      ],
+      "differences": [
+        {
+          "hole": 0,
+          "radial_linf": 6.642559362141713e-12,
+          "relative_radial_linf": 9.615950937710857e-10,
+          "coordinate_mass_relative": 1.7674750552032492e-13,
+          "coordinate_spin_linf": 3.469446951953614e-17,
+          "dimensionless_coordinate_spin": 2.4857893521357255e-13
+        },
+        {
+          "hole": 1,
+          "radial_linf": 6.6425578894386435e-12,
+          "relative_radial_linf": 9.615948806195823e-10,
+          "coordinate_mass_relative": 1.794120407794253e-13,
+          "coordinate_spin_linf": 2.42861286636753e-17,
+          "dimensionless_coordinate_spin": 2.502442697505103e-13
+        }
+      ],
+      "report_sha256": "4206fccfa84506ae8ed9ff377559d9613577a4c965a127ada725822547b90e56"
+    },
+    "nflow-1-radius11": {
+      "label": "N flow, 10% larger seed",
+      "iterations": [
+        38.0,
+        38.0
+      ],
+      "expansion_rms": [
+        8.37641083722703e-09,
+        8.376567742691121e-09
+      ],
+      "full_process_seconds": 14.26,
+      "finder_seconds": [
+        10.919722708,
+        11.011287042
+      ],
+      "differences": [
+        {
+          "hole": 0,
+          "radial_linf": 6.12769462735279e-12,
+          "relative_radial_linf": 8.870618640418221e-10,
+          "coordinate_mass_relative": 1.6586731987899839e-13,
+          "coordinate_spin_linf": 3.469446951953614e-18,
+          "dimensionless_coordinate_spin": 2.3214763444912023e-13
+        },
+        {
+          "hole": 1,
+          "radial_linf": 6.1276922112402405e-12,
+          "relative_radial_linf": 8.870615143165973e-10,
+          "coordinate_mass_relative": 1.674216321134736e-13,
+          "coordinate_spin_linf": 1.3877787807814457e-17,
+          "dimensionless_coordinate_spin": 2.348121697082206e-13
+        }
+      ],
+      "report_sha256": "6d08d8021d8d0ebe36baf4416aed9596efdb8a57bf3798debbf2abac425ad353"
+    }
+  },
+  "old_C_flow_trial_byte_identical": [
+    true,
+    true
+  ],
+  "archive_sha256": "f6fc8b82019939323b7ed2da8ea58ab7eac999bb9e53ab9538de0d6a5b87cb08",
+  "note": "Timings with disk-full pressure or cold compilation are not comparable; use warm C/N repeats. All comparisons use the same frozen numerical state. This is not a resolution study.",
+  "akv_comparison": [
+    {
+      "hole": 0,
+      "mass_relative": 2.0961010704922955e-13,
+      "signed_spin_relative": 2.313704783318826e-13,
+      "chi_absolute": 1.3156142841808105e-13,
+      "reported": {
+        "mass": 0.5000001935719511,
+        "area": 10.770287233708547,
+        "signed_spin": 0.17500006366019208,
+        "dimensionless_spin": 0.6999997126394227
+      }
+    },
+    {
+      "hole": 1,
+      "mass_relative": 2.0883295093199195e-13,
+      "signed_spin_relative": 2.274846977456946e-13,
+      "chi_absolute": 1.3311574065255627e-13,
+      "reported": {
+        "mass": 0.5000001935718942,
+        "area": 10.770287233705115,
+        "signed_spin": 0.17500006366019172,
+        "dimensionless_spin": 0.6999997126395808
+      }
+    }
+  ],
+  "sequential_parallel_trial_byte_identical": [
+    true,
+    true
+  ]
+}

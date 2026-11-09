@@ -3,6 +3,7 @@
 #include "HiSpID_geometry_kernels.hpp"
 #include <cstddef>
 #include <cmath>
+#include "hyperboloidal_cpu_threads.hpp"
 
 namespace {
 using hispid::Jet;
@@ -165,6 +166,7 @@ extern "C" int hyperboloidal_hispid_sample(std::size_t count,const double*xyz,
       if(!(separation2>0)||!std::isfinite(separation2))return -1;
     }
   }
+  #pragma omp parallel for schedule(static) num_threads(hyperboloidal_cpu_threads()) if(count >= 512)
   for(std::size_t n=0;n<count;++n){
     int s=point(xyz+3*n,k,holes,nholes,orbital_momenta,windows[0],windows[1],windows[2],windows[3],isolated!=0,scalar_sum!=0,companion_rational4!=0,out+width*n);
     status[n]=s;

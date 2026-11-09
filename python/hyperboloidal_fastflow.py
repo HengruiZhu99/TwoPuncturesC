@@ -63,7 +63,10 @@ def build_fastflow(root=NATIVE_ROOT,kokkos_source=KOKKOS_SOURCE,kokkos_build=KOK
     provenance=dict(command=command,dependencies=hashes,
                     native_git_head=subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip(),
                     library_sha256=hashlib.sha256(library.read_bytes()).hexdigest())
-    (directory/f'{identity}.json').write_text(json.dumps(provenance,indent=2)+'\n')
+    receipt=directory/f'{identity}.json'
+    temporary=receipt.with_suffix(f'.{os.getpid()}.tmp.json')
+    temporary.write_text(json.dumps(provenance,indent=2)+'\n')
+    temporary.replace(receipt)
     return library,provenance
 
 
@@ -93,19 +96,26 @@ class BuiltinFastFlow:
         self._callback_type=ctypes.CFUNCTYPE(ctypes.c_int,dp,dp,ctypes.c_void_p)
         self._batch_type=ctypes.CFUNCTYPE(ctypes.c_int,ctypes.c_int,dp,dp,ctypes.c_void_p)
         self._version2=hasattr(self._lib,'hyperboloidal_fastflow_find_v2')
-        self._find=(self._lib.hyperboloidal_fastflow_find_v2 if self._version2
+        self._version3=hasattr(self._lib,'hyperboloidal_fastflow_find_v3')
+        self._find=(self._lib.hyperboloidal_fastflow_find_v3 if self._version3 else
+                    self._lib.hyperboloidal_fastflow_find_v2 if self._version2
                     else self._lib.hyperboloidal_fastflow_find)
         self._find.argtypes=[dp,ctypes.c_double,ctypes.c_int,ctypes.c_int,ctypes.c_int,
             ctypes.c_double,ctypes.c_double,ctypes.c_double,ctypes.c_double,ctypes.c_longlong,
             ctypes.c_char_p,self._callback_type,ctypes.c_void_p]
         if self._version2:self._find.argtypes += [self._batch_type,ctypes.c_int]
+        if self._version3:self._find.argtypes += [ctypes.c_char_p]
         self._find.argtypes += [dp,ctypes.c_char_p,ctypes.c_int]
         self._find.restype=ctypes.c_int
 
     def find(self,center,radius,output_prefix,lmax=6,ntheta=12,iterations=300,
-             flow_alpha=.02,expansion_tolerance=1e-8,mass_tolerance=1e-10,
-             seconds=120.,maximum_samples=200000,batch=False,diagnostics=True):
+             flow_alpha=1.,expansion_tolerance=1e-8,mass_tolerance=1e-10,
+             seconds=120.,maximum_samples=200000,batch=False,diagnostics=True,
+             flow='shear'):
         if batch and not self._version2:raise ValueError('batch dispatch requires bridge ABI2')
+        if flow not in ('standard','shear','expansion'):raise ValueError('unknown flow weighting')
+        if flow!='standard' and not self._version3:raise ValueError('flow selection requires bridge ABI3')
+        if not np.isfinite(flow_alpha) or flow_alpha<=0:raise ValueError('flow alpha must be positive and finite')
         prefix=Path(output_prefix).resolve()
         if '\n' in str(prefix) or '\r' in str(prefix):raise ValueError('invalid output prefix')
         prefix.parent.mkdir(parents=True,exist_ok=True)
@@ -138,6 +148,7 @@ class BuiltinFastFlow:
              expansion_tolerance,mass_tolerance,seconds,maximum_samples,os.fsencode(prefix),
              native_callback,None]
         if self._version2:arguments += [native_batch,int(diagnostics)]
+        if self._version3:arguments += [flow.encode('ascii')]
         status=self._find(*arguments,out.ctypes.data_as(dp),error,len(error))
         result={name:(float(value) if np.isfinite(value) else None) for name,value in zip(_NAMES,out)}
         if result['geometry_samples'] is None:result['geometry_samples']=sample_count
@@ -147,6 +158,7 @@ class BuiltinFastFlow:
                       error=error.value.decode() if status else None,callback_errors=errors,
                       batch_geometry=bool(batch),geometry_callback_calls=callback_count,
                       diagnostics=bool(diagnostics and self._version2),
+                      flow=flow,flow_alpha=float(flow_alpha),flow_beta=float(.5*flow_alpha),
                       qualification='built-in FastFlow, arbitrary physical Cartesian first jets; coordinate-rotation spin, no symmetry assumption',
                       provenance=self.provenance)
         for name in ('found','complete_surface'):
@@ -184,7 +196,8 @@ def main():
     parser.add_argument('--iterations',type=int,default=300)
     parser.add_argument('--seconds',type=float,default=120.)
     parser.add_argument('--radius',type=float,help='compact initial radius; default is each Liu seed horizon radius')
-    parser.add_argument('--flow-alpha',type=float,default=.02)
+    parser.add_argument('--flow-alpha',type=float,default=1.)
+    parser.add_argument('--flow',choices=('standard','shear','expansion'),default='shear')
     parser.add_argument('--expansion-tolerance',type=float,default=1e-8)
     args=parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=False)
@@ -196,7 +209,7 @@ def main():
         center=np.array(hole.center)*sampler.free_data.k
         radius=args.radius or hole.liu_coefficient*sampler.free_data.k
         result=finder.find(center,radius,args.output/f'hole-{i}',lmax=args.lmax,ntheta=args.ntheta,
-             iterations=args.iterations,seconds=args.seconds,flow_alpha=args.flow_alpha,
+             iterations=args.iterations,seconds=args.seconds,flow_alpha=args.flow_alpha,flow=args.flow,
              expansion_tolerance=args.expansion_tolerance)
         results.append(result)
         print(json.dumps({key:result[key] for key in ('status','mass','expansion_rms','geometry_samples','seconds')}),flush=True)

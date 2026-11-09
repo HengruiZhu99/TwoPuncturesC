@@ -1,0 +1,27 @@
+{
+  "defaults": {
+    "solution": "build-hyperboloidal/cpu-optimization-01/solve/solution.npz",
+    "output": "build-hyperboloidal/fastflow-default-01",
+    "source_snapshot": null,
+    "holes": "0,1",
+    "lmax": 32,
+    "ntheta": 40,
+    "iterations": 240,
+    "seconds": 180.0,
+    "maximum_samples": 900000,
+    "flow_alpha": 1.0,
+    "flow": "shear",
+    "expansion_tolerance": 1e-08,
+    "mass_tolerance": 1e-10,
+    "no_batch": false,
+    "radius_factor": 1.0,
+    "workers": 2,
+    "threads_per_worker": null
+  },
+  "iterations": [
+    35.0,
+    35.0
+  ],
+  "worker_overlap_seconds": 13.35327935218811,
+  "accepted_trials_byte_identical_to_explicit_N1": true
+}

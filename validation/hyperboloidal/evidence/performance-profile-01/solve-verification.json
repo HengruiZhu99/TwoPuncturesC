@@ -1,0 +1,44 @@
+{
+  "history_equal": true,
+  "native_linf_equal": true,
+  "source_changes": {},
+  "implementation_hashes_equal": true,
+  "native_krylov_hash_equal": true,
+  "native_bridge_hash_equal": true,
+  "status": "converged",
+  "arrays": {
+    "solution": {
+      "shape": [
+        401328
+      ],
+      "equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "initial": {
+      "shape": [
+        401328
+      ],
+      "equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "core_coefficients": {
+      "shape": [
+        56,
+        72,
+        13,
+        4
+      ],
+      "equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "shell_coefficients": {
+      "shape": [
+        396,
+        121,
+        4
+      ],
+      "equal": true,
+      "max_absolute_difference": 0.0
+    }
+  }
+}

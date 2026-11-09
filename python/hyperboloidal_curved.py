@@ -7,6 +7,7 @@ grid, reference solution, puncture boundary condition, or angular symmetry.
 from __future__ import annotations
 
 import numpy as np
+import hyperboloidal_cpu as cpu
 
 
 class MetricGeometry:
@@ -70,6 +71,8 @@ class MetricGeometry:
 
     def longitudinal(self, W, first, second):
         """Return (L_h W)^ij and D_j(L_h W)^ij, with every connection term."""
+        if cpu.enabled():
+            return cpu.longitudinal(self, W, first, second)
         inv, di, G, dG = self.inverse, self.dinverse, self.Gamma, self.dGamma
         covd = first+np.einsum('...ijk,...k->...ij', G, W)
         dcovd = second+np.einsum('...ijkm,...k->...ijm', dG, W)
@@ -85,6 +88,8 @@ class MetricGeometry:
         return L, self.divergence(L, dL)
 
     def tensor_product(self, A, B):
+        if cpu.enabled():
+            return cpu.tensor_product(self.h, A, B)
         return np.einsum('...ia,...jb,...ij,...ab->...', self.h, self.h, A, B)
 
 
@@ -132,16 +137,19 @@ class CurvedCTTOperator:
         residual = np.concatenate((H[..., None], M), axis=-1)
         return (residual, f) if return_fields else residual
 
-    def jvp(self, value, gradient, hessian, delta, dgradient, dhessian, fields=None):
+    def jvp(self, value, gradient, hessian, delta, dgradient, dhessian, fields=None,
+            return_intermediates=False):
         f = self.fields(value, gradient, hessian) if fields is None else fields
         p, dp = f['phi'], delta[..., 0]
         dA, ddiv = self.geometry.longitudinal(delta[..., 1:], dgradient[..., 1:, :], dhessian[..., 1:, :, :])
         H = self.o**2*self.geometry.laplacian(dgradient[..., 0, :], dhessian[..., 0, :, :])
         H -= self.o*self.geometry.dot(self.go, dgradient[..., 0, :])
         H += (self.C-5*self.K**2*p**4/12-7*self.o**6*f['A2']/(8*p**8))*dp
-        H += self.o**6*self.geometry.tensor_product(f['A'], dA)/(4*p**7)
+        cross = self.geometry.tensor_product(f['A'], dA)
+        H += self.o**6*cross/(4*p**7)
         M = ddiv-4*(p**5*dp/self.safe_o**3)[..., None]*self.raised_grad_K
-        return np.concatenate((H[..., None], M), axis=-1)
+        result = np.concatenate((H[..., None], M), axis=-1)
+        return (result, cross) if return_intermediates else result
 
     def physical_constraints(self, residual, phi):
         H = -8*residual[..., 0]/phi**5

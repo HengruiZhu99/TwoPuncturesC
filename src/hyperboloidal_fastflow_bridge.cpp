@@ -23,19 +23,23 @@ extern "C" {
 // callback: Cartesian x -> gamma[9],Kcov[9],dgamma[27] (derivative LAST).
 typedef int (*horizon_callback)(const double*,double*,void*);
 typedef int (*horizon_batch_callback)(int,const double*,double*,void*);
-int hyperboloidal_fastflow_find_v2(const double*center,double radius,int lmax,
+int hyperboloidal_fastflow_find_v3(const double*center,double radius,int lmax,
     int ntheta,int iterations,double flow_alpha,double expansion_tolerance,
     double mass_tolerance,double seconds,long long maximum_samples,
     const char*prefix,horizon_callback callback,void*user,
-    horizon_batch_callback batch_callback,int diagnostics,double*out,
+    horizon_batch_callback batch_callback,int diagnostics,const char*flow,double*out,
     char*error,int error_size){
   std::lock_guard<std::mutex> guard(lock);
   const double unavailable=std::numeric_limits<double>::quiet_NaN();
   std::fill(out,out+16,unavailable);
   out[0]=out[1]=0;
   try{
-    if(!(radius>0&&seconds>0&&maximum_samples>0)||!callback)
+    if(!(radius>0&&seconds>0&&maximum_samples>0&&flow_alpha>0)
+        ||!std::isfinite(flow_alpha)||!callback)
       throw std::invalid_argument("invalid finder radius, budget, or callback");
+    if(!flow||(std::strcmp(flow,"standard")&&std::strcmp(flow,"shear")
+              &&std::strcmp(flow,"expansion")))
+      throw std::invalid_argument("unknown native FastFlow weighting");
     #if MPI_PARALLEL_ENABLED
       int initialized=0;MPI_Initialized(&initialized);
       if(!initialized){int supplied=0;MPI_Init_thread(nullptr,nullptr,MPI_THREAD_FUNNELED,&supplied);own_mpi=true;}
@@ -50,10 +54,10 @@ int hyperboloidal_fastflow_find_v2(const double*center,double radius,int lmax,
     std::ostringstream input;
     input<<std::setprecision(17)<<"<job>\nbasename="<<prefix
       <<"\n<fastflow>\nnum_horizons=1\nntheta="<<ntheta<<"\nlmax="<<lmax
-      <<"\nflow=standard\nflow_iterations_0="<<iterations
+      <<"\nflow="<<flow<<"\nflow_iterations_0="<<iterations
       <<"\nflow_alpha_beta_const_0="<<flow_alpha<<"\ninitial_radius_0="<<radius
       <<"\nmass_tol_0="<<mass_tolerance<<"\nexpansion_rms_tol_0="<<expansion_tolerance
-      <<"\nhmean_tol_0=1e8\nstart_time_0=0\nstop_time_0=1\noutput_ylm=true\nverbose=true\n"
+      <<"\nhmean_tol_0=1e8\nstart_time_0=0\nstop_time_0=1\noutput_ylm=false\nverbose=true\n"
       <<"center_x_0="<<center[0]<<"\ncenter_y_0="<<center[1]<<"\ncenter_z_0="<<center[2]<<'\n';
     std::istringstream stream(input.str());pin.LoadFromStream(stream);
     const auto start=std::chrono::steady_clock::now();long long count=0;
@@ -147,6 +151,17 @@ int hyperboloidal_fastflow_find_v2(const double*center,double radius,int lmax,
     if(interrupted)throw std::runtime_error(failure);
     return 0;
   }catch(const std::exception&e){if(error_size>0){std::strncpy(error,e.what(),error_size-1);error[error_size-1]=0;}return 1;}
+}
+// Preserve ABI2's C-flow weighting and callback/budget semantics.
+int hyperboloidal_fastflow_find_v2(const double*center,double radius,int lmax,
+    int ntheta,int iterations,double flow_alpha,double expansion_tolerance,
+    double mass_tolerance,double seconds,long long maximum_samples,
+    const char*prefix,horizon_callback callback,void*user,
+    horizon_batch_callback batch_callback,int diagnostics,double*out,
+    char*error,int error_size){
+  return hyperboloidal_fastflow_find_v3(center,radius,lmax,ntheta,iterations,
+    flow_alpha,expansion_tolerance,mass_tolerance,seconds,maximum_samples,
+    prefix,callback,user,batch_callback,diagnostics,"standard",out,error,error_size);
 }
 // Retain the original pointwise C ABI, including its exact budget semantics.
 int hyperboloidal_fastflow_find(const double*center,double radius,int lmax,

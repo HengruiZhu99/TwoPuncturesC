@@ -16,7 +16,7 @@ from hyperboloidal_curved import CurvedCTTOperator
 from hyperboloidal_solver import SolveFailure
 
 
-def build_binary_problem(configuration):
+def build_binary_problem(configuration, sampling_only=False):
     """Reconstruct a problem from the complete, versioned run configuration."""
     from hyperboloidal_prolate import ProlatePunctureGrid
     from hyperboloidal_grid import SphericalChebyshevGrid
@@ -30,7 +30,7 @@ def build_binary_problem(configuration):
     if configuration.get('core_log_profile') is not None:
         settings = dict(configuration.get('free_data', {}))
         settings['log_profile'] = configuration['core_log_profile']
-        core_free = HiSpIDHyperboloidalFreeData(holes=holes, orbital_source='by-curved',
+        core_free = HiSpIDHyperboloidalFreeData(holes=holes, reference=free.reference, orbital_source='by-curved',
             orbital_momenta=momenta, **settings)
         core_free.orbit = orbit
     b = abs(holes[0].center[0])*free.k
@@ -50,7 +50,8 @@ def build_binary_problem(configuration):
     shell_config.setdefault('radial_bounds', [.4, .45, .60, free.reference.r0,
         free.reference.r_omega, .83, .9, .94, .97, 1.])
     exterior = SphericalChebyshevGrid(**shell_config)
-    return BinaryHyperboloidalCTT(core, exterior, free, core_free_data=core_free)
+    cls = BinaryCTTRepresentation if sampling_only else BinaryHyperboloidalCTT
+    return cls(core, exterior, free, core_free_data=core_free)
 
 
 def operator_data(free):
@@ -81,8 +82,12 @@ def outer_chart_jets(jets, free, mask, homogeneous=False):
     return v, d, h
 
 
-class BinaryHyperboloidalCTT:
-    """Four coupled fields with exact outer chart and analytic puncture split."""
+class BinaryCTTRepresentation:
+    """Grids and analytic free data, without collocation operators/factors.
+
+    Sampling a frozen solution needs this representation, not an elliptic
+    problem. Keep construction shared so its geometry cannot silently diverge.
+    """
 
     def __init__(self, core, exterior, free_data, core_free_data=None):
         from hyperboloidal_spherical_patch import SphericalPatch
@@ -97,6 +102,22 @@ class BinaryHyperboloidalCTT:
         self.shell_shape = (exterior.nr, exterior.nh, 4)
         self.core_size = int(np.prod(self.core_shape))
         self.size = self.core_size+int(np.prod(self.shell_shape))
+
+    def unpack(self, vector):
+        v = np.asarray(vector, dtype=float)
+        if v.size != self.size or not np.all(np.isfinite(v)):
+            raise ValueError('invalid composite coefficient vector')
+        return v[:self.core_size].reshape(self.core_shape), v[self.core_size:].reshape(self.shell_shape)
+
+    def pack(self, core, shell):
+        return np.concatenate((core.ravel(), shell.ravel()))
+
+
+class BinaryHyperboloidalCTT(BinaryCTTRepresentation):
+    """Four coupled fields with exact outer chart and analytic puncture split."""
+
+    def __init__(self, core, exterior, free_data, core_free_data=None):
+        super().__init__(core, exterior, free_data, core_free_data)
         self.cf = self.core_free_data.sample(core.xyz)
         self.sf = free_data.sample(exterior.xyz.reshape(-1, 3))
         for free in (self.cf, self.sf):
@@ -199,7 +220,7 @@ class BinaryHyperboloidalCTT:
             rows = self.core.apply_focus_rows(rows, coefficients)
         return rows
 
-    def _outer_equation(self, values, raw_jets, fields, direction=None, dfields=None):
+    def _outer_equation(self, values, raw_jets, fields, direction=None, cross=None):
         t = self.outer_mask
         o, go = self.sf['omega'][t], self.sf['domega'][t]
         w = raw_jets['values'][t, 0]
@@ -214,8 +235,7 @@ class BinaryHyperboloidalCTT:
             potential = -15-15*o**2*w-22.5*o**5*w*w-15*o**8*w**3-3.75*o**11*w**4
             potential -= 7*o**5*a2/(8*p**8)
             H = o*np.trace(dhw, axis1=-2, axis2=-1)+5*np.sum(go*dgw, axis=-1)+potential*dw
-            cross = self.sop.geometry.tensor_product(fields['A'], dfields)[t]
-            H += o**2*cross/(4*p**7)
+            H += o**2*cross[t]/(4*p**7)
         values[t, 0] = H
 
     def residual(self, vector, return_fields=False, scaled=True):
@@ -245,9 +265,9 @@ class BinaryHyperboloidalCTT:
         cv, cd, ch = add_fixed_fields(cj, self.cf, homogeneous=True)
         sv, sd, sh = outer_chart_jets(sj, self.sf, self.outer_mask, homogeneous=True)
         cr = self.cop.jvp(fields['cv'], fields['cd'], fields['ch'], cv, cd, ch, fields=fields['cf'])
-        sr = self.sop.jvp(fields['sv'], fields['sd'], fields['sh'], sv, sd, sh, fields=fields['sf'])
-        dA, _ = self.sop.geometry.longitudinal(sv[:, 1:], sd[:, 1:], sh[:, 1:])
-        self._outer_equation(sr, fields['sjets'], fields['sf'], direction=sj, dfields=dA)
+        sr, cross = self.sop.jvp(fields['sv'], fields['sd'], fields['sh'], sv, sd, sh,
+                                fields=fields['sf'], return_intermediates=True)
+        self._outer_equation(sr, fields['sjets'], fields['sf'], direction=sj, cross=cross)
         rc = self._core_project(self._core_boundary(cr, dc, ds, homogeneous=True), dc)*self.cweights
         rs = self.exterior.project(sr.reshape(self.exterior.nr, self.exterior.na, 4))
         rs = self._shell_boundary(rs, dc, ds, homogeneous=True)*self.sweights

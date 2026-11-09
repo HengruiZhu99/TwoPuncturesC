@@ -1,0 +1,78 @@
+         8110349 function calls (8090202 primitive calls) in 217.542 seconds
+
+   Ordered by: internal time
+   List reduced from 2643 to 70 due to restriction <70>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      772   94.068    0.122   94.155    0.122 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_hispid.py:344(_native)
+        2   49.524   24.762  196.203   98.102 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_fastflow.py:105(find)
+    18341   20.902    0.001   22.195    0.001 /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/lib/python3.9/site-packages/numpy/_core/numeric.py:978(tensordot)
+     3056   13.916    0.005   13.993    0.005 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_prolate.py:384(_assemble)
+     3060   13.786    0.005   14.588    0.005 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_prolate.py:300(_basis_jets)
+     3058    5.501    0.002   20.748    0.007 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_prolate.py:570(__init__)
+    24115    3.648    0.000    3.648    0.000 {built-in method numpy._core._multiarray_umath.c_einsum}
+      770    2.919    0.004    3.039    0.004 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_puncture_log.py:13(puncture_log_jets)
+        2    1.671    0.836    2.337    1.168 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_curved.py:15(__init__)
+   141220    1.262    0.000    1.262    0.000 {method 'reshape' of 'numpy.ndarray' objects}
+    18336    0.903    0.000   23.884    0.001 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_prolate.py:583(_interpolate)
+     3060    0.856    0.000    0.977    0.000 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_prolate.py:258(_coordinate_jets)
+     6123    0.733    0.000    0.911    0.000 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_prolate.py:58(_interpolation)
+    10941    0.563    0.000    1.341    0.000 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_reference.py:178(_geometry)
+     3060    0.526    0.000    0.624    0.000 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_prolate.py:348(_focus_product_jets)
+      770    0.514    0.001   98.477    0.128 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_hispid.py:374(sample)
+   132221    0.478    0.000    0.478    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+      382    0.309    0.001  145.947    0.382 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_binary_sampler.py:205(conformal)
+   128890    0.289    0.000    0.541    0.000 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_reference.py:92(rhs)
+     9332    0.220    0.000    1.668    0.000 /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/lib/python3.9/site-packages/scipy/integrate/_ivp/rk.py:14(rk_step)
+    18341    0.207    0.000    0.556    0.000 /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/lib/python3.9/site-packages/numpy/_core/einsumfunc.py:742(einsum_path)
+       91    0.195    0.002    0.196    0.002 {built-in method _imp.create_dynamic}
+     2310    0.193    0.000    0.252    0.000 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_hispid.py:141(_radial_jets)
+    10941    0.178    0.000    0.205    0.000 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_reference.py:166(_switch)
+      382    0.175    0.000  146.600    0.384 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_binary_sampler.py:239(physical)
+   168342    0.169    0.000    0.169    0.000 {built-in method numpy.zeros}
+    24116    0.153    0.000   26.600    0.001 /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/lib/python3.9/site-packages/numpy/_core/einsumfunc.py:1057(einsum)
+    10743    0.141    0.000    0.144    0.000 /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/lib/python3.9/site-packages/scipy/integrate/_ivp/rk.py:584(_call_impl)
+   134038    0.137    0.000    0.137    0.000 /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/lib/python3.9/site-packages/numpy/_core/_methods.py:99(_clip)
+    10953    0.125    0.000    0.131    0.000 /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/lib/python3.9/site-packages/numpy/polynomial/polynomial.py:672(polyval)
+     9326    0.111    0.000    0.490    0.000 /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/lib/python3.9/site-packages/scipy/integrate/_ivp/rk.py:530(_dense_output_impl)
+    46805    0.111    0.000    0.339    0.000 /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/lib/python3.9/site-packages/numpy/linalg/_linalg.py:2566(norm)
+   110846    0.109    0.000    0.139    0.000 /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/lib/python3.9/site-packages/numpy/_core/numeric.py:65(zeros_like)
+      764    0.105    0.000  145.603    0.191 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_binary_sampler.py:121(_conformal_chunk)
+        3    0.102    0.034    0.102    0.034 /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/lib/python3.9/site-packages/numpy/linalg/_linalg.py:493(inv)
+      764    0.092    0.000    0.107    0.000 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_binary_solver.py:63(add_fixed_fields)
+    10170    0.085    0.000    0.295    0.000 /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/lib/python3.9/site-packages/scipy/integrate/_ivp/common.py:203(__call__)
+        2    0.073    0.037    0.087    0.043 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_verify.py:15(real_harmonic_values_and_tangents)
+    18341    0.068    0.000    0.106    0.000 /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/lib/python3.9/site-packages/numpy/_core/einsumfunc.py:552(_parse_einsum_input)
+    87086    0.060    0.000    0.225    0.000 /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/lib/python3.9/site-packages/numpy/_core/fromnumeric.py:89(_wrapreduction_any_all)
+    18341    0.055    0.000    0.072    0.000 /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/lib/python3.9/site-packages/numpy/_core/einsumfunc.py:442(_can_dot)
+      382    0.052    0.000  146.669    0.384 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_fastflow.py:117(batch_callback)
+      770    0.050    0.000    0.122    0.000 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_vector_background.py:24(jets)
+     1528    0.049    0.000    0.050    0.000 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_binary_core.py:71(<dictcomp>)
+        8    0.049    0.006    0.049    0.006 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_curved.py:22(<genexpr>)
+   128890    0.048    0.000    0.172    0.000 {method 'clip' of 'numpy.generic' objects}
+   285332    0.047    0.000    0.047    0.000 {built-in method numpy.asarray}
+     9326    0.046    0.000    1.786    0.000 /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/lib/python3.9/site-packages/scipy/integrate/_ivp/rk.py:111(_step_impl)
+   278096    0.043    0.000    0.043    0.000 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_prolate.py:391(<genexpr>)
+        2    0.043    0.021    0.043    0.022 /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/lib/python3.9/site-packages/numpy/linalg/_linalg.py:738(cholesky)
+     3080    0.042    0.000    0.042    0.000 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_hispid.py:427(<genexpr>)
+   134038    0.041    0.000    0.271    0.000 /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/lib/python3.9/site-packages/numpy/_core/fromnumeric.py:2178(clip)
+     3063    0.041    0.000    0.041    0.000 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_prolate.py:238(_radial_map)
+   155538    0.040    0.000    0.252    0.000 /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/lib/python3.9/site-packages/numpy/_core/fromnumeric.py:51(_wrapfunc)
+        4    0.038    0.009    0.038    0.009 {built-in method _ctypes.dlopen}
+        2    0.037    0.019    0.043    0.022 /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/lib/python3.9/site-packages/numpy/_core/numeric.py:2315(isclose)
+   140022    0.037    0.000    1.775    0.000 /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/lib/python3.9/site-packages/scipy/integrate/_ivp/base.py:22(fun_wrapped)
+      764    0.034    0.000   58.860    0.077 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_binary_core.py:142(sample)
+     9332    0.033    0.000    0.071    0.000 /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/lib/python3.9/site-packages/scipy/integrate/_ivp/rk.py:520(_estimate_error_norm)
+      764    0.032    0.000    0.034    0.000 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_binary_sampler.py:84(_key)
+   140022    0.032    0.000    1.807    0.000 /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/lib/python3.9/site-packages/scipy/integrate/_ivp/base.py:152(fun)
+    79699    0.032    0.000    0.230    0.000 /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/lib/python3.9/site-packages/numpy/_core/fromnumeric.py:2400(any)
+616628/615367    0.030    0.000    0.030    0.000 {built-in method builtins.len}
+   256779    0.030    0.000    0.030    0.000 {method 'count' of 'str' objects}
+     7392    0.029    0.000    0.029    0.000 {method 'copy' of 'numpy.ndarray' objects}
+    36158    0.029    0.000    0.029    0.000 {built-in method numpy.array}
+      773    0.028    0.000    0.044    0.000 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_reference.py:147(omega_jets)
+   355376    0.027    0.000    0.027    0.000 {method 'append' of 'list' objects}
+    16866    0.027    0.000    0.035    0.000 /Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/lib/python3.9/site-packages/numpy/lib/_twodim_base_impl.py:159(eye)
+        1    0.027    0.027    0.105    0.105 /Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_spherical_patch.py:32(__init__)
+
+

@@ -93,6 +93,10 @@ class ControlReceiptTests(unittest.TestCase):
             cases.append((settings,wrong,'not bound'))
             noisy=copy.deepcopy(qualifier);noisy['grid_mass_relative_linf']=1e-3
             cases.append((settings,noisy,'below operational sensitivity floor'))
+            changed_flow=dict(settings,flow='shear')
+            changed_qualification=copy.deepcopy(qualifier)
+            changed_qualification['finder_settings']=changed_flow
+            cases.append((changed_flow,changed_qualification,'initial and subsequent finder settings'))
             for i,(finder,qualification,message) in enumerate(cases):
                 with self.subTest(case=i):
                     sf=d/f'settings-{i}.json';qf=d/f'qualification-{i}.json';out=d/f'output-{i}'

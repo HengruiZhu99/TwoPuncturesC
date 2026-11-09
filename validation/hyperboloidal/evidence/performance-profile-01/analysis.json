@@ -1,0 +1,591 @@
+{
+  "profiles": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/performance-profile-01",
+  "baseline": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01",
+  "timings": {
+    "solve": {
+      "summary": {
+        "pid": 91453,
+        "command": [
+          "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/run_binary.py",
+          "--configuration",
+          "build-hyperboloidal/akv/calibration-01/evaluation-01/configuration.json",
+          "--output",
+          "build-hyperboloidal/performance-profile-01/solve",
+          "--library",
+          "build-hyperboloidal/libHyperboloidalKrylov.dylib",
+          "--initial-archive",
+          "build-hyperboloidal/parameter-control/calibration-01/evaluation-02/solve/solution.npz",
+          "--parameter-warm-start",
+          "--stopping",
+          "native",
+          "--tolerance",
+          "1e-8",
+          "--walltime",
+          "900"
+        ],
+        "cwd": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet",
+        "python": "/Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/bin/python",
+        "version": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+        "platform": "macOS-26.7.1-arm64-arm-64bit",
+        "runner_sha256": "db89392a3f44f7cd8ac411eda161794f3d981168e4a0ce817336bce51aff84f0",
+        "script_sha256": "67cabde4152df6bcd5c43439a0993ae5e8b72e5ef4e7e209c9587dce16dd0b02",
+        "environment": {
+          "OPENBLAS_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": null,
+          "VECLIB_MAXIMUM_THREADS": null
+        },
+        "exit_code": 0,
+        "wall_seconds": 290.949019083,
+        "cpu_seconds": 289.660817,
+        "peak_rss_native_units": 3955408896,
+        "rss_units": "bytes",
+        "profile_total_seconds": 290.94882901500114,
+        "limitation": "ctypes/native work appears in its enclosing Python frame; inclusive rows overlap; wall times include profiler overhead"
+      },
+      "selected_functions": [
+        {
+          "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_curved.py",
+          "line": 71,
+          "function": "longitudinal",
+          "primitive_calls": 274,
+          "calls": 274,
+          "exclusive_seconds": 6.861777152,
+          "inclusive_seconds": 82.04923179000001,
+          "callers": [
+            {
+              "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_binary_solver.py",
+              "line": 240,
+              "function": "jvp",
+              "stats": [
+                86,
+                86,
+                2.1693828120000003,
+                26.068415711
+              ]
+            },
+            {
+              "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_curved.py",
+              "line": 116,
+              "function": "fields",
+              "stats": [
+                16,
+                16,
+                0.409911075,
+                4.791890711000001
+              ]
+            },
+            {
+              "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_curved.py",
+              "line": 135,
+              "function": "jvp",
+              "stats": [
+                172,
+                172,
+                4.282483265000001,
+                51.18892536800001
+              ]
+            }
+          ]
+        },
+        {
+          "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_binary_solver.py",
+          "line": 303,
+          "function": "apply",
+          "primitive_calls": 80,
+          "calls": 80,
+          "exclusive_seconds": 0.062798301,
+          "inclusive_seconds": 4.3312200480000005,
+          "callers": [
+            {
+              "file": "/Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/lib/python3.9/site-packages/scipy/sparse/linalg/_interface.py",
+              "line": 592,
+              "function": "_matvec",
+              "stats": [
+                80,
+                80,
+                0.062798301,
+                4.3312200480000005
+              ]
+            }
+          ]
+        },
+        {
+          "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_binary_solver.py",
+          "line": 240,
+          "function": "jvp",
+          "primitive_calls": 86,
+          "calls": 86,
+          "exclusive_seconds": 0.030144521,
+          "inclusive_seconds": 242.24590816100002,
+          "callers": [
+            {
+              "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_binary_solver.py",
+              "line": 377,
+              "function": "action",
+              "stats": [
+                86,
+                86,
+                0.030144521,
+                242.24590816100002
+              ]
+            }
+          ]
+        },
+        {
+          "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_binary_core.py",
+          "line": 81,
+          "function": "field_jets",
+          "primitive_calls": 94,
+          "calls": 94,
+          "exclusive_seconds": 0.003773733,
+          "inclusive_seconds": 142.353183333,
+          "callers": [
+            {
+              "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_binary_solver.py",
+              "line": 221,
+              "function": "residual",
+              "stats": [
+                8,
+                8,
+                0.000128047,
+                12.085487084
+              ]
+            },
+            {
+              "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_binary_solver.py",
+              "line": 240,
+              "function": "jvp",
+              "stats": [
+                86,
+                86,
+                0.0036456860000000004,
+                130.267696249
+              ]
+            }
+          ]
+        },
+        {
+          "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_curved.py",
+          "line": 87,
+          "function": "tensor_product",
+          "primitive_calls": 274,
+          "calls": 274,
+          "exclusive_seconds": 0.001053514,
+          "inclusive_seconds": 24.600816372,
+          "callers": [
+            {
+              "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_binary_solver.py",
+              "line": 202,
+              "function": "_outer_equation",
+              "stats": [
+                86,
+                86,
+                0.00032299,
+                7.841622578000001
+              ]
+            },
+            {
+              "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_curved.py",
+              "line": 116,
+              "function": "fields",
+              "stats": [
+                16,
+                16,
+                7.6499e-05,
+                1.4241142070000001
+              ]
+            },
+            {
+              "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_curved.py",
+              "line": 135,
+              "function": "jvp",
+              "stats": [
+                172,
+                172,
+                0.000654025,
+                15.335079587000001
+              ]
+            }
+          ]
+        },
+        {
+          "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_binary_solver.py",
+          "line": 19,
+          "function": "build_binary_problem",
+          "primitive_calls": 1,
+          "calls": 1,
+          "exclusive_seconds": 5.8208e-05,
+          "inclusive_seconds": 21.490939959000002,
+          "callers": [
+            {
+              "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/run_binary.py",
+              "line": 127,
+              "function": "run",
+              "stats": [
+                1,
+                1,
+                5.8208e-05,
+                21.490939959000002
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "horizon": {
+      "summary": {
+        "pid": 91841,
+        "command": [
+          "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/measure_binary_horizons.py",
+          "--solution",
+          "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/solution.npz",
+          "--output",
+          "build-hyperboloidal/performance-profile-01/horizons",
+          "--lmax",
+          "32",
+          "--ntheta",
+          "40",
+          "--iterations",
+          "240",
+          "--seconds",
+          "180",
+          "--maximum-samples",
+          "900000",
+          "--flow-alpha",
+          ".02",
+          "--expansion-tolerance",
+          "1e-8",
+          "--mass-tolerance",
+          "1e-10",
+          "--radius-factor",
+          "1"
+        ],
+        "cwd": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet",
+        "python": "/Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/bin/python",
+        "version": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+        "platform": "macOS-26.7.1-arm64-arm-64bit",
+        "runner_sha256": "db89392a3f44f7cd8ac411eda161794f3d981168e4a0ce817336bce51aff84f0",
+        "script_sha256": "ed13fdeee53cf127546b0835c1b1eed710b853caa613d9bfe1b7e975847ee6b5",
+        "environment": {
+          "OPENBLAS_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": null,
+          "VECLIB_MAXIMUM_THREADS": null
+        },
+        "exit_code": 0,
+        "wall_seconds": 217.545109167,
+        "cpu_seconds": 216.72467899999998,
+        "peak_rss_native_units": 2805760000,
+        "rss_units": "bytes",
+        "profile_total_seconds": 217.54240132800027,
+        "limitation": "ctypes/native work appears in its enclosing Python frame; inclusive rows overlap; wall times include profiler overhead"
+      },
+      "selected_functions": [
+        {
+          "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_hispid.py",
+          "line": 344,
+          "function": "_native",
+          "primitive_calls": 772,
+          "calls": 772,
+          "exclusive_seconds": 94.06791514400001,
+          "inclusive_seconds": 94.155419627,
+          "callers": [
+            {
+              "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_hispid.py",
+              "line": 370,
+              "function": "isolated",
+              "stats": [
+                2,
+                2,
+                1.0346665780000002,
+                1.0351042910000001
+              ]
+            },
+            {
+              "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_hispid.py",
+              "line": 374,
+              "function": "sample",
+              "stats": [
+                770,
+                770,
+                93.03324856600001,
+                93.120315336
+              ]
+            }
+          ]
+        },
+        {
+          "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_fastflow.py",
+          "line": 105,
+          "function": "find",
+          "primitive_calls": 2,
+          "calls": 2,
+          "exclusive_seconds": 49.524401751000006,
+          "inclusive_seconds": 196.20321312500002,
+          "callers": [
+            {
+              "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/measure_binary_horizons.py",
+              "line": 38,
+              "function": "main",
+              "stats": [
+                2,
+                2,
+                49.524401751000006,
+                196.20321312500002
+              ]
+            }
+          ]
+        },
+        {
+          "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_fastflow.py",
+          "line": 117,
+          "function": "batch_callback",
+          "primitive_calls": 382,
+          "calls": 382,
+          "exclusive_seconds": 0.051595177000000006,
+          "inclusive_seconds": 146.669474294,
+          "callers": [
+            {
+              "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_fastflow.py",
+              "line": 105,
+              "function": "find",
+              "stats": [
+                382,
+                382,
+                0.051595177000000006,
+                146.669474294
+              ]
+            }
+          ]
+        },
+        {
+          "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_binary_sampler.py",
+          "line": 88,
+          "function": "_free",
+          "primitive_calls": 764,
+          "calls": 764,
+          "exclusive_seconds": 0.011663122000000001,
+          "inclusive_seconds": 85.30090630100001,
+          "callers": [
+            {
+              "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_binary_sampler.py",
+              "line": 121,
+              "function": "_conformal_chunk",
+              "stats": [
+                764,
+                764,
+                0.011663122000000001,
+                85.30090630100001
+              ]
+            }
+          ]
+        },
+        {
+          "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_binary_sampler.py",
+          "line": 101,
+          "function": "_raw",
+          "primitive_calls": 764,
+          "calls": 764,
+          "exclusive_seconds": 0.0022995380000000003,
+          "inclusive_seconds": 58.862217167000004,
+          "callers": [
+            {
+              "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_binary_sampler.py",
+              "line": 121,
+              "function": "_conformal_chunk",
+              "stats": [
+                764,
+                764,
+                0.0022995380000000003,
+                58.862217167000004
+              ]
+            }
+          ]
+        },
+        {
+          "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_binary_sampler.py",
+          "line": 55,
+          "function": "from_archive",
+          "primitive_calls": 1,
+          "calls": 1,
+          "exclusive_seconds": 3.3377e-05,
+          "inclusive_seconds": 20.889570042000003,
+          "callers": [
+            {
+              "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/measure_binary_horizons.py",
+              "line": 38,
+              "function": "main",
+              "stats": [
+                1,
+                1,
+                3.3377e-05,
+                20.889570042000003
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "akv": {
+      "summary": {
+        "pid": 92211,
+        "command": [
+          "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/measure_binary_akv.py",
+          "--solution",
+          "build-hyperboloidal/akv/calibration-01/evaluation-01/solve/solution.npz",
+          "--native-horizons",
+          "build-hyperboloidal/performance-profile-01/horizons/horizons.json",
+          "--settings",
+          "build-hyperboloidal/performance-profile-01/akv-settings.json",
+          "--output",
+          "build-hyperboloidal/performance-profile-01/akv",
+          "--mass-unit",
+          "0.3333333333333333",
+          "--walltime",
+          "300"
+        ],
+        "cwd": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet",
+        "python": "/Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/bin/python",
+        "version": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+        "platform": "macOS-26.7.1-arm64-arm-64bit",
+        "runner_sha256": "db89392a3f44f7cd8ac411eda161794f3d981168e4a0ce817336bce51aff84f0",
+        "script_sha256": "02e01f11b3f65ea5835b238570a734957a17c0bdb262a1aea237405a6db80640",
+        "environment": {
+          "OPENBLAS_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": null,
+          "VECLIB_MAXIMUM_THREADS": null
+        },
+        "exit_code": 0,
+        "wall_seconds": 27.961326958,
+        "cpu_seconds": 27.909994,
+        "peak_rss_native_units": 3319758848,
+        "rss_units": "bytes",
+        "profile_total_seconds": 27.9499746549998,
+        "limitation": "ctypes/native work appears in its enclosing Python frame; inclusive rows overlap; wall times include profiler overhead"
+      },
+      "selected_functions": [
+        {
+          "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/python/hyperboloidal_akv.py",
+          "line": 213,
+          "function": "measure_akv",
+          "primitive_calls": 2,
+          "calls": 2,
+          "exclusive_seconds": 0.16864704,
+          "inclusive_seconds": 6.703000708,
+          "callers": [
+            {
+              "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/measure_binary_akv.py",
+              "line": 36,
+              "function": "main",
+              "stats": [
+                2,
+                2,
+                0.16864704,
+                6.703000708
+              ]
+            }
+          ]
+        },
+        {
+          "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/akv/calibration-01/evaluation-01/solve/source_snapshot/hyperboloidal_binary_sampler.py",
+          "line": 55,
+          "function": "from_archive",
+          "primitive_calls": 1,
+          "calls": 1,
+          "exclusive_seconds": 4.0084000000000005e-05,
+          "inclusive_seconds": 20.873230875,
+          "callers": [
+            {
+              "file": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/measure_binary_akv.py",
+              "line": 36,
+              "function": "main",
+              "stats": [
+                1,
+                1,
+                4.0084000000000005e-05,
+                20.873230875
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "verification": {
+    "solve": {
+      "status": "converged",
+      "source_changes": {},
+      "exact_matches": {
+        "history": true,
+        "native_weighted_linf": true,
+        "implementation_sha256": true,
+        "native_krylov_sha256": true,
+        "native_bridge_sha256": true,
+        "physical_residuals": true
+      },
+      "arrays": {
+        "solution": {
+          "equal": true,
+          "max_absolute_difference": 0.0
+        },
+        "initial": {
+          "equal": true,
+          "max_absolute_difference": 0.0
+        },
+        "core_coefficients": {
+          "equal": true,
+          "max_absolute_difference": 0.0
+        },
+        "shell_coefficients": {
+          "equal": true,
+          "max_absolute_difference": 0.0
+        }
+      }
+    },
+    "fastflow": {
+      "valid": true,
+      "source_changes": {},
+      "archive_equal": true,
+      "holes": [
+        {
+          "index": 0,
+          "differing_fields": [],
+          "library_equal": true
+        },
+        {
+          "index": 1,
+          "differing_fields": [],
+          "library_equal": true
+        }
+      ],
+      "surfaces": [
+        {
+          "index": 0,
+          "bytes_equal": true,
+          "sha256": "9a18fb55bd4a8a652895f94be8d064a605ed76456001c92b61b77aaf97fcf8a2"
+        },
+        {
+          "index": 1,
+          "bytes_equal": true,
+          "sha256": "98f6773121b39ec7fd5f863dd66b40ffa0e79eb621a2741f530548047e4c0815"
+        }
+      ]
+    },
+    "akv": {
+      "valid": true,
+      "source_changes": {},
+      "settings_equal": true,
+      "seconds": 6.737638665999999,
+      "holes": [
+        {
+          "index": 0,
+          "differing_fields": []
+        },
+        {
+          "index": 1,
+          "differing_fields": []
+        }
+      ]
+    }
+  },
+  "timing_caveat": "Selected inclusive functions overlap; use caller attribution before combining. ctypes self time includes native execution. Timings include profiling."
+}

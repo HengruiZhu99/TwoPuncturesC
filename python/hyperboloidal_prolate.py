@@ -35,6 +35,7 @@ from __future__ import annotations
 import numpy as np
 from scipy import sparse
 from scipy.sparse.linalg import splu
+import hyperboloidal_cpu as cpu
 
 
 def _roots(n, lower, upper):
@@ -382,7 +383,9 @@ class ProlatePunctureGrid:
     coefficient_partials = _partials
 
     @staticmethod
-    def _assemble(partials, coordinate, basis, trailing):
+    def _assemble(partials, coordinate, basis, trailing, derivative_order=2):
+        if cpu.enabled():
+            return cpu.assemble(partials, coordinate, basis, trailing, order=derivative_order)
         _, _, gt, ge, ht, he = coordinate
         bv, bg, bh = basis
         n, nm, nc = partials[0].shape
@@ -390,20 +393,25 @@ class ProlatePunctureGrid:
         for m in range(nm):
             p, pt, pe, ptt, pte, pee = (a[:, m] for a in partials)
             pg = pt[:, :, None]*gt[:, None, :]+pe[:, :, None]*ge[:, None, :]
-            ph = (pt[:, :, None, None]*ht[:, None]+pe[:, :, None, None]*he[:, None]
-                  +ptt[:, :, None, None]*(gt[:, :, None]*gt[:, None, :])[:, None]
-                  +pee[:, :, None, None]*(ge[:, :, None]*ge[:, None, :])[:, None]
-                  +pte[:, :, None, None]*(gt[:, :, None]*ge[:, None, :]+ge[:, :, None]*gt[:, None, :])[:, None])
             value += bv[:, m, None]*p
             grad += bv[:, m, None, None]*pg+p[:, :, None]*bg[:, m, None]
-            hess += (bv[:, m, None, None, None]*ph+p[:, :, None, None]*bh[:, m, None]
-                     +bg[:, m, None, :, None]*pg[:, :, None, :]+pg[:, :, :, None]*bg[:, m, None, None, :])
-        return {"values": value.reshape((n,)+trailing), "gradient": grad.reshape((n,)+trailing+(3,)),
-                "hessian": hess.reshape((n,)+trailing+(3, 3))}
+            if derivative_order == 2:
+                ph = (pt[:, :, None, None]*ht[:, None]+pe[:, :, None, None]*he[:, None]
+                      +ptt[:, :, None, None]*(gt[:, :, None]*gt[:, None, :])[:, None]
+                      +pee[:, :, None, None]*(ge[:, :, None]*ge[:, None, :])[:, None]
+                      +pte[:, :, None, None]*(gt[:, :, None]*ge[:, None, :]+ge[:, :, None]*gt[:, None, :])[:, None])
+                hess += (bv[:, m, None, None, None]*ph+p[:, :, None, None]*bh[:, m, None]
+                         +bg[:, m, None, :, None]*pg[:, :, None, :]+pg[:, :, :, None]*bg[:, m, None, None, :])
+        out = {"values": value.reshape((n,)+trailing), "gradient": grad.reshape((n,)+trailing+(3,))}
+        if derivative_order == 2: out['hessian'] = hess.reshape((n,)+trailing+(3,3))
+        return out
 
     def field_jets(self, coefficients):
         """Physical Cartesian jets on all collocation points; no projection."""
         c, trailing = self._checked(coefficients)
+        if cpu.enabled():
+            return cpu.assemble(self._partials(c), self._coordinates, self._basis,
+                                trailing, repeat=self.nphi)
         partials = [np.repeat(a[:, :, None], self.nphi, axis=2).reshape(self.npoints, self.nm, -1) for a in self._partials(c)]
         return self._assemble(partials, self._coordinates, self._basis, trailing)
 
@@ -451,7 +459,7 @@ class ProlatePunctureGrid:
         """Cache an interface-sized arbitrary point set for repeated sampling."""
         return ProlateSamplingPlan(self, xyz)
 
-    def sample(self, coefficients, xyz, chunk_size=1024, partials=None):
+    def sample(self, coefficients, xyz, chunk_size=1024, partials=None, derivative_order=2):
         """Cartesian jets with bounded memory and optional fixed-state cache.
 
         ``partials=coefficient_partials(coefficients)`` can be reused across
@@ -464,13 +472,15 @@ class ProlatePunctureGrid:
             raise ValueError("sample points must be finite with shape (n,3)")
         if not isinstance(chunk_size, (int, np.integer)) or chunk_size <= 0:
             raise ValueError("chunk_size must be a positive integer")
+        if derivative_order not in (1,2): raise ValueError('derivative order must be 1 or 2')
         if partials is None:
             partials = self._partials(c)
         output = {"values": np.empty((len(xyz),)+trailing), "gradient": np.empty((len(xyz),)+trailing+(3,)),
                   "hessian": np.empty((len(xyz),)+trailing+(3, 3))}
+        if derivative_order == 1: del output['hessian']
         for start in range(0, len(xyz), chunk_size):
             rows = slice(start, start+chunk_size)
-            part = self.plan(xyz[rows]).from_partials(partials, trailing)
+            part = self.plan(xyz[rows]).from_partials(partials, trailing, derivative_order)
             for key in output:
                 output[key][rows] = part[key]
         return output
@@ -567,17 +577,20 @@ class ProlatePunctureGrid:
 class ProlateSamplingPlan:
     """Reusable value-only and complete-jet interpolation on a finite patch."""
 
-    def __init__(self, grid, xyz):
+    def __init__(self, grid, xyz, shared=None):
         self.grid = grid
         self.xyz = np.asarray(xyz, dtype=float).copy()
         if self.xyz.ndim != 2 or self.xyz.shape[1] != 3 or not np.all(np.isfinite(self.xyz)):
             raise ValueError("sample points must be finite with shape (n,3)")
-        self.coordinate = grid._coordinate_jets(self.xyz)
+        self.coordinate = grid._coordinate_jets(self.xyz) if shared is None else shared.coordinate
         s, z = self.coordinate[:2]
         if np.any(s < -2e-14) or np.any(s > 1+2e-14) or np.any(np.abs(z)>1+2e-14):
             raise ValueError("sample lies outside the finite prolate patch")
-        wt, we = _interpolation(grid.radial_coordinate, grid.tw, s), _interpolation(grid.polar_coordinate, grid.ew, z)
-        self.rows = (wt[:, :, None]*we[:, None, :]).reshape(len(self.xyz), -1)
+        if shared is None:
+            wt, we = _interpolation(grid.radial_coordinate, grid.tw, s), _interpolation(grid.polar_coordinate, grid.ew, z)
+            self.rows = (wt[:, :, None]*we[:, None, :]).reshape(len(self.xyz), -1)
+        else:
+            self.rows = shared.rows
         self.basis = grid._basis_jets(self.xyz, self.coordinate)
 
     def _interpolate(self, a, anchored=False):
@@ -594,7 +607,7 @@ class ProlateSamplingPlan:
         result = np.einsum("pm,pmc->pc", self.basis[0], modal, optimize=False)
         return result.reshape((len(self.xyz),)+trailing)
 
-    def from_partials(self, partials, trailing=()):
+    def from_partials(self, partials, trailing=(), derivative_order=2):
         """Sample a fixed state's six cached meridional coefficient arrays."""
         if len(partials) != 6:
             raise ValueError("six meridional partial arrays are required")
@@ -602,8 +615,11 @@ class ProlateSamplingPlan:
         shape = self.grid.coefficient_shape+(nc,)
         if any(np.shape(a) != shape for a in partials):
             raise ValueError(f"cached partial arrays must have shape {shape}")
-        evaluated = [self._interpolate(a, anchored=(k == 0)) for k, a in enumerate(partials)]
-        return self.grid._assemble(evaluated, self.coordinate, self.basis, trailing)
+        if derivative_order not in (1,2): raise ValueError('derivative order must be 1 or 2')
+        selected = partials if derivative_order == 2 else partials[:3]
+        evaluated = [self._interpolate(a, anchored=(k == 0)) for k, a in enumerate(selected)]
+        if derivative_order == 1: evaluated += [evaluated[0]]*3
+        return self.grid._assemble(evaluated, self.coordinate, self.basis, trailing, derivative_order)
 
     def field_jets(self, coefficients, partials=None):
         c, trailing = self.grid._checked(coefficients)

@@ -48,6 +48,8 @@ def validate_reports(reports, *, target_mass=1/6, target_spin=.7,
     """Validate complete real report contents; file binding is done separately."""
     initial=reports['initial']; settings=initial['akv_settings'];units=initial['units']
     native_settings={k:initial['options'][k] for k in FINDER_KEYS}
+    if 'flow' in initial['options']:
+        native_settings['flow']=initial['options']['flow']
     native_identity=finder_identity(initial)
     observer_identity=akv_identity(initial,settings,units)
     metrics={};residuals={}
@@ -64,6 +66,10 @@ def validate_reports(reports, *, target_mass=1/6, target_spin=.7,
             raise ValueError(name+': AKV definition/orientation/qualification settings changed')
         native_allowed={'lmax','ntheta','seconds','maximum_samples'} if name=='surface' else set()
         other_native={k:report['options'][k] for k in FINDER_KEYS}
+        if 'flow' in native_settings:
+            other_native['flow']=report['options'].get('flow','standard')
+        elif report['options'].get('flow','standard')!='standard':
+            raise ValueError(name+': native finder flow weighting changed')
         if _changed_fields(native_settings,other_native)-native_allowed:
             raise ValueError(name+': native finder settings changed outside intended comparison')
         if report['options'].get('no_batch')!=initial['options'].get('no_batch'):

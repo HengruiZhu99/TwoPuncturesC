@@ -1,0 +1,420 @@
+{
+  "setup_seconds": 9.858960625,
+  "cpu": {
+    "backend": "cpp",
+    "library": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/cpu-kernels/libhyperboloidal-cpu-1d3519bb02e9fb24.so",
+    "sources": {
+      "src/hyperboloidal_cpu.cpp": "6de670f2b77415677c7a228c69d209e7bbb340de047193cd51d60815a2513ede",
+      "src/hyperboloidal_cpu_threads.hpp": "c2340a527670573396d95d4a17a615ef1a18d68c0ee03249879bbce6b7084a95"
+    },
+    "library_sha256": "e0fe66c0ae8babdecaff8fbbaacfb56a18c3965872c006ffdbe5cf9ac500cb3e",
+    "command": [
+      "/usr/bin/c++",
+      "-std=c++17",
+      "-O3",
+      "-ffp-contract=off",
+      "-shared",
+      "-fPIC",
+      "-Xpreprocessor",
+      "-fopenmp",
+      "-I/opt/homebrew/opt/libomp/include",
+      "-L/opt/homebrew/opt/libomp/lib",
+      "-Wl,-rpath,/opt/homebrew/opt/libomp/lib",
+      "-lomp",
+      "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/src/hyperboloidal_cpu.cpp",
+      "-o",
+      "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/build-hyperboloidal/cpu-kernels/libhyperboloidal-cpu-1d3519bb02e9fb24.so"
+    ],
+    "compiler_version": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+    "openmp": true,
+    "threads": 4
+  },
+  "threads": "4",
+  "timings": {
+    "numpy_jvp": {
+      "samples": [
+        2.372809791,
+        2.3426972920000004,
+        2.3497927500000024
+      ],
+      "median": 2.3497927500000024
+    },
+    "numpy_residual": {
+      "samples": [
+        2.4182995419999997,
+        2.3611968749999974,
+        2.334558832999999
+      ],
+      "median": 2.3611968749999974
+    },
+    "cpp_jvp": {
+      "samples": [
+        0.20635400000000104,
+        0.20506166600000242,
+        0.2059048340000018
+      ],
+      "median": 0.2059048340000018
+    },
+    "cpp_residual": {
+      "samples": [
+        0.22343429100000023,
+        0.22509983300000158,
+        0.2241286250000023
+      ],
+      "median": 0.2241286250000023
+    },
+    "old_seed": {
+      "samples": [
+        0.07050308299999841,
+        0.06938854199999867,
+        0.06931429200000139
+      ],
+      "median": 0.06938854199999867
+    },
+    "new_seed": {
+      "samples": [
+        0.011265124999997767,
+        0.011239166999999384,
+        0.011264332999999738
+      ],
+      "median": 0.011264332999999738
+    },
+    "physical_full": {
+      "samples": [
+        0.04387166599999759,
+        0.043548957999998805,
+        0.04322941699999916
+      ],
+      "median": 0.043548957999998805
+    },
+    "physical_first": {
+      "samples": [
+        0.03667916700000262,
+        0.036568791000000544,
+        0.03655979199999848
+      ],
+      "median": 0.036568791000000544
+    }
+  },
+  "parity": {
+    "residual": {
+      "max_absolute": 7.64196752363151e-16,
+      "relative_linf": 2.196201146886398e-07,
+      "relative_l2": 3.746663648176112e-06
+    },
+    "residual_core_0": {
+      "max_absolute": 5.511108673352902e-16,
+      "relative_linf": 0.013948196732616287,
+      "relative_l2": 0.012519811741309417
+    },
+    "residual_core_1": {
+      "max_absolute": 2.4853739188822887e-16,
+      "relative_linf": 0.00013946573612807407,
+      "relative_l2": 0.0002378989348772702
+    },
+    "residual_core_2": {
+      "max_absolute": 7.64196752363151e-16,
+      "relative_linf": 0.00032473877573219574,
+      "relative_l2": 0.0007052977764571807
+    },
+    "residual_core_3": {
+      "max_absolute": 4.1387457456207227e-16,
+      "relative_linf": 0.0004748525409494296,
+      "relative_l2": 0.0005767565382832952
+    },
+    "residual_shell_0": {
+      "max_absolute": 1.3829075529330574e-20,
+      "relative_linf": 3.974294766887695e-12,
+      "relative_l2": 3.4523551027310876e-11
+    },
+    "residual_shell_1": {
+      "max_absolute": 1.3877021339177173e-18,
+      "relative_linf": 2.819896823885363e-09,
+      "relative_l2": 1.745499948662703e-08
+    },
+    "residual_shell_2": {
+      "max_absolute": 2.172829708300514e-18,
+      "relative_linf": 3.162681919374628e-09,
+      "relative_l2": 2.289741432360782e-08
+    },
+    "residual_shell_3": {
+      "max_absolute": 4.778436218188178e-19,
+      "relative_linf": 1.6620195173965455e-09,
+      "relative_l2": 1.3656381826041996e-08
+    },
+    "jvp": {
+      "max_absolute": 2.7755575615628914e-17,
+      "relative_linf": 1.1145700121291939e-18,
+      "relative_l2": 1.09862645645802e-18
+    },
+    "jvp_core_0": {
+      "max_absolute": 5.421010862427522e-20,
+      "relative_linf": 6.091320310260085e-17,
+      "relative_l2": 8.11228604749132e-18
+    },
+    "jvp_core_1": {
+      "max_absolute": 5.421010862427522e-20,
+      "relative_linf": 1.2169221611038664e-16,
+      "relative_l2": 7.038596857998064e-17
+    },
+    "jvp_core_2": {
+      "max_absolute": 5.421010862427522e-20,
+      "relative_linf": 8.231927084896566e-17,
+      "relative_l2": 8.254122020448292e-17
+    },
+    "jvp_core_3": {
+      "max_absolute": 5.421010862427522e-20,
+      "relative_linf": 7.025272153513507e-17,
+      "relative_l2": 8.307146305485079e-17
+    },
+    "jvp_shell_0": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "jvp_shell_1": {
+      "max_absolute": 1.734723475976807e-17,
+      "relative_linf": 1.7249724414249448e-18,
+      "relative_l2": 1.814295099766243e-18
+    },
+    "jvp_shell_2": {
+      "max_absolute": 2.7755575615628914e-17,
+      "relative_linf": 2.310156295756336e-18,
+      "relative_l2": 1.9364342416433763e-18
+    },
+    "jvp_shell_3": {
+      "max_absolute": 2.42861286636753e-17,
+      "relative_linf": 2.267899406319957e-18,
+      "relative_l2": 2.2697221710586348e-18
+    }
+  },
+  "seed_parity": {
+    "h": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "dh": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "ddh": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "hinv": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "Gamma": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "dGamma": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "Ricci": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "R": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "K_seed": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "dK_seed": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "M_cov": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "dM_cov": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "M_up": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "dM_up": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "divM": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "psi_seed": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "dpsi_seed": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "ddpsi_seed": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "outer_weight": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "douter_weight": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "ddouter_weight": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "omega": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "domega": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "ddomega": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "K": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "dK": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "scalar_weight": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "dscalar_weight": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "ddscalar_weight": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "phi0": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "dphi0": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "ddphi0": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "W0": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "dW0": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "ddW0": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "Wlog": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "dWlog": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "ddWlog": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "Wbg": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "dWbg": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "ddWbg": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    }
+  },
+  "physical_parity": {
+    "gamma": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "K_cov": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "dgamma": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    },
+    "psi": {
+      "max_absolute": 0.0,
+      "relative_linf": 0.0,
+      "relative_l2": 0.0
+    }
+  }
+}

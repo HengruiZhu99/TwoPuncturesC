@@ -33,7 +33,7 @@ class FastFlowBridgeTests(unittest.TestCase):
         radius=self.hole.liu_coefficient*self.free.k
         with tempfile.TemporaryDirectory(prefix='native-fastflow-test-') as directory:
             result=self.finder.find(center,1.02*radius,Path(directory)/'rotated',
-                ntheta=12,lmax=8,iterations=250,seconds=30)
+                ntheta=12,lmax=8,iterations=250,seconds=30,flow='standard',flow_alpha=.02)
             self.assertTrue(result['found'],result)
             self.assertTrue(result['complete_surface'])
             self.assertLess(result['expansion_rms'],1e-8)
@@ -41,6 +41,29 @@ class FastFlowBridgeTests(unittest.TestCase):
             np.testing.assert_allclose(result['spin'],self.hole.spin,rtol=2e-8,atol=1e-11)
             self.assertGreater(result['last_max_radius']-result['min_radius'],.0004)
             self.assertTrue((Path(directory)/'rotated.horizon_shape_0.txt').exists())
+
+    def test_default_nflow_rotated_displaced_horizon(self):
+        """Literature N weighting converges without a symmetry-aligned center."""
+        center=self.free.punctures[0]['center']+np.array([.0001,-.00015,.0002])
+        radius=self.hole.liu_coefficient*self.free.k
+        with tempfile.TemporaryDirectory(prefix='native-nflow-test-') as directory:
+            result=self.finder.find(center,1.1*radius,Path(directory)/'rotated',
+                ntheta=12,lmax=8,iterations=120,seconds=30,batch=True)
+            self.assertTrue(result['found'],result)
+            self.assertLess(result['expansion_rms'],1e-8)
+            self.assertAlmostEqual(result['mass'],self.hole.mass,delta=1e-9)
+            np.testing.assert_allclose(result['spin'],self.hole.spin,rtol=2e-8,atol=1e-11)
+            self.assertEqual(result['flow'],'shear')
+            self.assertEqual(result['flow_alpha'],1.)
+            self.assertEqual(result['flow_beta'],.5)
+
+    def test_invalid_flow_rejected_before_native_call(self):
+        with tempfile.TemporaryDirectory(prefix='native-flow-invalid-') as directory:
+            for alpha in (0.,-1.,float('nan'),float('inf')):
+                with self.assertRaises(ValueError):
+                    self.finder.find([0,0,0],1,Path(directory)/'invalid',flow_alpha=alpha)
+            with self.assertRaises(ValueError):
+                self.finder.find([0,0,0],1,Path(directory)/'invalid',flow='unknown')
 
     def test_sample_budget_preserves_failed_receipt(self):
         center=self.free.punctures[0]['center']

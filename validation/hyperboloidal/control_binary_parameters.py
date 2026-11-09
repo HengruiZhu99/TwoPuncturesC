@@ -141,8 +141,10 @@ def main():
     settings=json.loads(args.finder_settings.read_text())
     allowed={'lmax','ntheta','iterations','seconds','maximum_samples','flow_alpha',
              'expansion_tolerance','mass_tolerance','radius_factor'}
-    if set(settings)!=allowed:
+    if set(settings)-{'flow'}!=allowed:
         raise ValueError('finder settings must explicitly specify every supported setting; no implicit defaults in control')
+    if settings.get('flow','standard') not in ('standard','shear','expansion'):
+        raise ValueError('unknown finder flow weighting')
     qualification=json.loads(args.measurement_qualification.read_text())
     if (qualification.get('qualified') is not True or
             qualification.get('initial_archive_sha256')!=digest(initial_archive) or
@@ -153,6 +155,8 @@ def main():
         raise ValueError('measurement qualification is not bound to this archive/report/settings')
     if any(initial_horizons.get('options',{}).get(k)!=v for k,v in settings.items()):
         raise ValueError('initial and subsequent finder settings must match')
+    if initial_horizons.get('options',{}).get('flow','standard')!=settings.get('flow','standard'):
+        raise ValueError('initial and subsequent finder flow weighting must match')
     spin_key='spin_linf' if use_akv else 'spin_vector_linf'
     sensitivity=np.array([qualification.get(k,np.nan) for k in
         ('angular_mass_relative_linf','angular_'+spin_key,
@@ -250,6 +254,9 @@ def main():
         command=[sys.executable,str(root/'validation/hyperboloidal/measure_binary_horizons.py'),
             '--solution',str(archive),'--output',str(native_folder)]
         for key,value in settings.items():command.extend(('--'+key.replace('_','-'),str(value)))
+        # Historical qualified settings predate flow selection and mean C flow.
+        # Never reinterpret them using the newer CLI default of N flow.
+        if 'flow' not in settings:command.extend(('--flow','standard'))
         attempt['finder']=execute(command,folder/'horizons.log',2*settings.get('seconds',180)+120)
         if use_akv:
             command=[sys.executable,str(root/'validation/hyperboloidal/measure_binary_akv.py'),

@@ -142,7 +142,9 @@ def run(configuration, output, library, tolerance=1e-8, max_newton=20, max_krylo
         raise
     config = dict(configuration)
     config['shell'] = dict(configuration.get('shell', {}), radial_bounds=problem.exterior.radial_bounds.tolist())
+    import hyperboloidal_cpu as cpu
     metadata = dict(configuration=config, orbit=problem.free_data.orbit,
+        cpu_backend=cpu.provenance(),
         unknowns=problem.size, core_points=problem.core.npoints,
         shell_points=problem.exterior.nr*problem.exterior.na,
         scalar_split='full native unboosted Liu phi0 with analytic jets',
@@ -165,7 +167,9 @@ def run(configuration, output, library, tolerance=1e-8, max_newton=20, max_krylo
         (snapshot/name).write_bytes((source_root/'python'/name).read_bytes())
     # Hashes alone cannot reproduce an uncommitted native bridge after edits.
     # Keep all header inputs as well as the standalone Python module snapshot.
-    for name in metadata['bridge_source_sha256'] or {}:
+    native_sources = dict(metadata['bridge_source_sha256'] or {})
+    native_sources.update(metadata['cpu_backend'].get('sources', {}))
+    for name in native_sources:
         destination = snapshot/name
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes((source_root/name).read_bytes())

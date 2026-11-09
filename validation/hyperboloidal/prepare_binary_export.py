@@ -42,6 +42,9 @@ def prepare(archive, output, blend_radii=(.41, .49)):
     files = list((root/'python').glob('hyperboloidal*.py'))+[Path(__file__).resolve(),
         root/'validation/hyperboloidal/validate_binary.py', root/'validation/hyperboloidal/scan_binary.py']
     files += [root/name for name in (sampler.free_data.source_hashes or {})]
+    import hyperboloidal_cpu as cpu
+    cpu_backend = cpu.provenance()
+    files += [root/name for name in cpu_backend.get('sources', {})]
     hashes = {}
     for source in sorted(set(files)):
         relative = source.relative_to(root)
@@ -49,7 +52,7 @@ def prepare(archive, output, blend_radii=(.41, .49)):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(source.read_bytes())
         hashes[str(relative)] = hashlib.sha256(target.read_bytes()).hexdigest()
-    report = dict(status='prepared-export-not-yet-physically-qualified',
+    report = dict(status='prepared-export-not-yet-physically-qualified', cpu_backend=cpu_backend,
         parent_archive=str(archive), parent_archive_sha256=hashlib.sha256(archive.read_bytes()).hexdigest(),
         archive=str(destination.resolve()), archive_sha256=hashlib.sha256(destination.read_bytes()).hexdigest(),
         parent_configuration=parent_configuration, configuration=configuration,

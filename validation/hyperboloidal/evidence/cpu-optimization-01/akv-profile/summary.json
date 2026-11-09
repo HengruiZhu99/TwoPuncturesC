@@ -1,0 +1,36 @@
+{
+  "pid": 94309,
+  "command": [
+    "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet/validation/hyperboloidal/measure_binary_akv.py",
+    "--solution",
+    "build-hyperboloidal/cpu-optimization-01/solve/solution.npz",
+    "--native-horizons",
+    "build-hyperboloidal/cpu-optimization-01/horizons/horizons.json",
+    "--settings",
+    "build-hyperboloidal/performance-profile-01/akv-settings.json",
+    "--output",
+    "build-hyperboloidal/cpu-optimization-01/akv",
+    "--mass-unit",
+    "0.3333333333333333",
+    "--walltime",
+    "300"
+  ],
+  "cwd": "/Users/hz0693/.codex/worktrees/hyperboloidal-initial-data/TwoPuncturesC-trumpet",
+  "python": "/Users/hz0693/research/lazarus/.hispid-worktrees/TwoPuncturesC-trumpet/tmp/single-hole-venv/bin/python",
+  "version": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+  "platform": "macOS-26.7.1-arm64-arm-64bit",
+  "runner_sha256": "db89392a3f44f7cd8ac411eda161794f3d981168e4a0ce817336bce51aff84f0",
+  "script_sha256": "ce19328e95d93e50d76023da5d74aeed7dbfa713d552dc63535c100a7b7b8dad",
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "4",
+    "VECLIB_MAXIMUM_THREADS": null
+  },
+  "exit_code": 0,
+  "wall_seconds": 8.964749875,
+  "cpu_seconds": 9.088198,
+  "peak_rss_native_units": 1646690304,
+  "rss_units": "bytes",
+  "profile_total_seconds": 8.964192742000003,
+  "limitation": "ctypes/native work appears in its enclosing Python frame; inclusive rows overlap; wall times include profiler overhead"
+}

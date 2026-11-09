@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "solve_converged": true,
+    "stopping_unchanged": true,
+    "configuration_unchanged": true,
+    "weighted_target": true,
+    "source_unchanged": true,
+    "current_python_matches_receipt": true,
+    "current_seed_sources_match_receipt": true,
+    "current_cpu_sources_match_receipt": true,
+    "cpu_library_matches_receipt": true,
+    "horizons_valid": true,
+    "akv_valid": true,
+    "akv_settings_equal": true,
+    "native_fastflow_unchanged": true,
+    "constraint_difference_below_one_percent_observer_halving": true,
+    "seed_fixture_exact": true,
+    "regression_suite_ok": true,
+    "serial_cpp_suite_ok": true,
+    "native_krylov_test_ok": true,
+    "physical_fields_relative_below_1e_minus9": true,
+    "fixed_state_residual_difference_below_1e_minus13": true,
+    "akv_charge_differences_below_1e_minus10": true
+  },
+  "akv_differences": [
+    {
+      "mass": 4.801714581503802e-15,
+      "spin": 5.204170427930421e-17,
+      "chi": -3.8413716652030416e-14
+    },
+    {
+      "mass": 7.799316747991725e-15,
+      "spin": -3.8163916471489756e-17,
+      "chi": -6.683542608243442e-14
+    }
+  ],
+  "qualification": "Bounded same-configuration replay and operator/observer validation; no new resolution convergence or evolution claim.",
+  "timings": {
+    "solve": {
+      "baseline": 290.949019083,
+      "optimized": 66.437944375
+    },
+    "horizon": {
+      "baseline": 217.545109167,
+      "optimized": 108.281241084
+    },
+    "akv": {
+      "baseline": 27.961326958,
+      "optimized": 8.964749875
+    }
+  }
+}

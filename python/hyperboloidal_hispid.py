@@ -120,16 +120,18 @@ def build_bridge(root=None, build_dir=None, compiler=None):
     root = Path(root or Path(__file__).resolve().parents[1])
     names = ['src/hyperboloidal_hispid_bridge.cpp', 'src/HiSpID_geometry_kernels.hpp',
              'src/HiSpID_geometry_types.hpp', 'src/HiSpID_jets.hpp',
-             'src/HiSpID_trumpet.hpp', 'include/HiSpID.h']
+             'src/HiSpID_trumpet.hpp', 'include/HiSpID.h', 'src/hyperboloidal_cpu_threads.hpp']
     hashes = {name: hashlib.sha256((root/name).read_bytes()).hexdigest() for name in names}
-    compiler = compiler or os.environ.get('CXX', 'c++')
-    identity = hashlib.sha256(json.dumps([hashes, compiler], sort_keys=True).encode()).hexdigest()[:16]
+    from hyperboloidal_cpu import compiler_options
+    compiler, flags = compiler_options(compiler)
+    version = subprocess.check_output([compiler, '--version'], text=True)
+    identity = hashlib.sha256(json.dumps([hashes, compiler, flags, version], sort_keys=True).encode()).hexdigest()[:16]
     directory = Path(build_dir or root/'build-hyperboloidal'/'hispid-bridge')
     directory.mkdir(parents=True, exist_ok=True)
     library = directory/f'libhispid-hyperboloidal-{identity}.so'
     if not library.exists():
         temporary = library.with_suffix(f'.{os.getpid()}.tmp.so')
-        command = [compiler, '-std=c++17', '-O2', '-ffp-contract=off', '-shared', '-fPIC',
+        command = [compiler, *flags,
                    '-I'+str(root/'include'), '-I'+str(root/'src'),
                    str(root/'src/hyperboloidal_hispid_bridge.cpp'), '-o', str(temporary)]
         subprocess.run(command, check=True, capture_output=True, text=True)
