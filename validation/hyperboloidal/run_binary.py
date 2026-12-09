@@ -32,7 +32,9 @@ def transfer_guess(problem, archive):
         not np.array_equal(oldfree.orbital_momenta, newfree.orbital_momenta) or
         oldfree.outer_window != newfree.outer_window or
         oldfree.companion_window != newfree.companion_window or
-        getattr(oldfree, 'companion_profile', 'compact') != getattr(newfree, 'companion_profile', 'compact'))
+        getattr(oldfree, 'companion_profile', 'compact') != getattr(newfree, 'companion_profile', 'compact') or
+        getattr(oldfree, 'boost_blend_radius', 0.0) != getattr(newfree, 'boost_blend_radius', 0.0) or
+        getattr(oldfree, 'boost_blend_profile', None) != getattr(newfree, 'boost_blend_profile', None))
     if physical_changed:
         raise ValueError('changed physical binary free data require a fresh solve, not analytic-split continuation')
     if not np.array_equal(previous.exterior.radial_bounds, problem.exterior.radial_bounds):
@@ -56,7 +58,9 @@ def transfer_guess(problem, archive):
             new_power[0] = getattr(problem.core, 'scalar_focus_powers', problem.core.focus_powers)[new_index]
             xi = (1+problem.core.t)/(1-problem.core.t)
             D = xi[:, None]**2-problem.core.eta[None, :]**2
-            c[:, :, new_index] = second[:, :, k]*D[..., None]**(new_power-old_power)
+            D_old = D/(1.+D) if getattr(previous.core, 'focus_denominator', 'raw') == 'rational' else D
+            D_new = D/(1.+D) if getattr(problem.core, 'focus_denominator', 'raw') == 'rational' else D
+            c[:, :, new_index] = second[:, :, k]*(D_new[..., None]**new_power)/(D_old[..., None]**old_power)
     for left, right in zip(previous.exterior.domains, problem.exterior.domains):
         weights = (-1.)**np.arange(len(previous.exterior.r[left])); weights[[0, -1]] *= .5
         source = olds[left]
@@ -143,13 +147,25 @@ def run(configuration, output, library, tolerance=1e-8, max_newton=20, max_krylo
     config = dict(configuration)
     config['shell'] = dict(configuration.get('shell', {}), radial_bounds=problem.exterior.radial_bounds.tolist())
     import hyperboloidal_cpu as cpu
+    is_boosted_blended = (problem.free_data.orbital_source == 'boosted-kerr-blended')
+    is_bowen_york = (problem.free_data.orbital_source == 'bowen-york')
     metadata = dict(configuration=config, orbit=problem.free_data.orbit,
         cpu_backend=cpu.provenance(),
         unknowns=problem.size, core_points=problem.core.npoints,
         shell_points=problem.exterior.nr*problem.exterior.na,
-        scalar_split='full native unboosted Liu phi0 with analytic jets',
-        vector_split='analytic fixed local logarithmic parametrix plus solved remainder',
-        orbital_seed='unboosted Liu metric/spin seeds plus curved-trace-projected contravariant Bowen-York orbital momentum; reported PN velocity is not applied to the metric',
+        scalar_split=('exact Brill-Lindquist bare-puncture phi0 with analytic jets'
+                      if is_bowen_york else
+                      'horizon-interior blended Liu-Kerr phi0 with analytic jets'
+                      if is_boosted_blended else 'full native unboosted Liu phi0 with analytic jets'),
+        vector_split=('zero local logarithmic parametrix (conformal-flat Bowen-York free data) plus solved remainder'
+                      if is_bowen_york else
+                      'zero local logarithmic parametrix (regular boosted-kerr-blended free data) plus solved remainder'
+                      if is_boosted_blended else 'analytic fixed local logarithmic parametrix plus solved remainder'),
+        orbital_seed=('conformal-flat Bowen-York momentum + spin extrinsic curvature localized inside outer_window'
+                      if is_bowen_york else
+                      'horizon-interior smooth boosted-Kerr free data (unboosted at puncture, exact boosted Liu-Kerr outside horizon)'
+                      if is_boosted_blended else 'unboosted Liu metric/spin seeds plus curved-trace-projected contravariant Bowen-York orbital momentum; reported PN velocity is not applied to the metric'),
+        boost_blend=getattr(problem.free_data, 'boost_blend_metadata', None),
         equation='unmodified curved vacuum CTT; no inner source suppression or metric flattening',
         stopping=stopping, tolerance=tolerance, initial_archive=str(initial_archive) if initial_archive else None,
         initial_archive_sha256=hashlib.sha256(Path(initial_archive).read_bytes()).hexdigest() if initial_archive else None,

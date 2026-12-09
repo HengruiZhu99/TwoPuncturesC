@@ -59,7 +59,7 @@ class KerrHole:
         return (self.mass+np.sqrt(self.mass**2-a*a))/4
 
 
-def equal_aligned_quasicircular(total_mass=1/3, separation_over_mass=12., chi=.7,
+def equal_aligned_quasicircular(total_mass=1.0, separation_over_mass=12., chi=.7,
                                radial_inspiral=True):
     """PN seed estimate for an equal-mass, equal aligned-spin binary.
 
@@ -212,7 +212,8 @@ class HiSpIDHyperboloidalFreeData:
                  companion_window=(.015, .04), library=None, build_dir=None,
                  orbital_source=None, orbital_momenta=None, background_vector='none',
                  scalar_seed='attenuated', log_window=(.005, .012), log_scale=.005,
-                 scalar_outer_window=None, log_profile='compact', companion_profile='compact'):
+                 scalar_outer_window=None, log_profile='compact', companion_profile='compact',
+                 boost_blend_radius=0.0, boost_blend_profile='exp6'):
         self.reference = reference or SchwarzschildReference()
         self.k = float(self.reference.k)
         if companion_profile not in ('compact','rational4'):
@@ -254,15 +255,33 @@ class HiSpIDHyperboloidalFreeData:
         else:
             self.orbit = None
         self.orbital_source = orbital_source or ('by-curved' if default_binary else 'native-boost')
-        if self.orbital_source not in ('by-curved', 'native-boost'):
-            raise ValueError("orbital_source must be 'by-curved' or 'native-boost'")
-        if self.orbital_source == 'by-curved':
+        if self.orbital_source not in ('by-curved', 'native-boost', 'boosted-kerr-blended', 'bowen-york'):
+            raise ValueError("orbital_source must be 'by-curved', 'native-boost', 'boosted-kerr-blended', or 'bowen-york'")
+        self.boost_blend_radius = float(boost_blend_radius)
+        self.boost_blend_profile = str(boost_blend_profile)
+        self._boost_blend_code = 0
+        self.boost_blend_metadata = None
+        if self.orbital_source in ('by-curved', 'bowen-york'):
             if orbital_momenta is None:
                 if not default_binary:
                     raise ValueError('custom BY seeds require explicit physical orbital_momenta')
                 p = np.array([self.orbit['radial_momentum'], self.orbit['tangential_momentum'], 0.])
                 orbital_momenta = (p, -p)
             holes = tuple(replace(h, velocity=(0., 0., 0.)) for h in holes)
+        elif self.orbital_source == 'boosted-kerr-blended':
+            if orbital_momenta is not None:
+                raise ValueError('boosted-kerr-blended seeds must not also receive BY momentum')
+            if self.boost_blend_profile not in ('exp6', 'rational6'):
+                raise ValueError("boost_blend_profile must be 'exp6' or 'rational6'")
+            if not np.isfinite(self.boost_blend_radius) or self.boost_blend_radius <= 0:
+                raise ValueError('boosted-kerr-blended requires positive finite boost_blend_radius')
+            self._boost_blend_code = 1 if self.boost_blend_profile == 'exp6' else 2
+            self.boost_blend_metadata = dict(
+                orbital_source='boosted-kerr-blended',
+                profile=self.boost_blend_profile,
+                radius=self.boost_blend_radius,
+                formula='g(rho)=1-exp(-(rho/rb)^6)' if self.boost_blend_profile == 'exp6' else 'g(rho)=rho^6/(rho^6+rb^6)',
+                qualification='horizon-interior smooth free-data blend from unboosted Liu seed at puncture to exact boosted Liu-Kerr outside horizon; unmodified vacuum CTT equations')
         elif orbital_momenta is not None:
             raise ValueError('native-boost seeds must not also receive BY momentum')
         self.holes = tuple(holes)
@@ -290,28 +309,41 @@ class HiSpIDHyperboloidalFreeData:
             qualification='physical constraint free-data choice, not analytic split equivalence; no PDE/source attenuation')
         self.scalar_outer_window = self.outer_window if scalar_outer_window is None else tuple(map(float, scalar_outer_window))
         if (len(self.scalar_outer_window) != 2 or not np.all(np.isfinite(self.scalar_outer_window))
-                or not 0 < self.scalar_outer_window[0] < self.scalar_outer_window[1] <= self.reference.r0):
+                or not 0 < self.scalar_outer_window[0] < self.scalar_outer_window[1] <= self.reference.r0 + 1e-12):
             raise ValueError('scalar_outer_window must satisfy 0 < lo < hi <= r0 in the Omega plateau')
+        if self.scalar_outer_window[1] > self.reference.r0:
+            self.scalar_outer_window = (self.scalar_outer_window[0], float(self.reference.r0))
         self._scalar_window_matches_metric = self.scalar_outer_window == self.outer_window
         self.scalar_seed_metadata['outer_window'] = list(self.scalar_outer_window)
         self.scalar_seed_metadata['outer_matching'] = 'phi0=1+Fs*(sqrt(Omega)*psi_seed-1); scalar Fs may differ from metric F'
         centers = np.array([hole.center for hole in self.holes])*self.k
         if np.any(np.linalg.norm(centers, axis=1)+self.log_window[1] >= 1):
             raise ValueError('logarithmic vector support must remain strictly away from scri')
-        if np.any(np.linalg.norm(centers, axis=1)+self.companion_window[1] >= self.outer_window[0]):
-            raise ValueError('each inner seed neighbourhood must lie within the F=1 core')
-        if np.any(np.linalg.norm(centers, axis=1)+self.companion_window[1] >= self.scalar_outer_window[0]):
-            raise ValueError('each inner seed neighbourhood must lie within the scalar F=1 core')
+        if self.orbital_source != 'bowen-york':
+            if np.any(np.linalg.norm(centers, axis=1)+self.companion_window[1] >= self.outer_window[0]):
+                raise ValueError('each inner seed neighbourhood must lie within the F=1 core')
+            if np.any(np.linalg.norm(centers, axis=1)+self.companion_window[1] >= self.scalar_outer_window[0]):
+                raise ValueError('each inner seed neighbourhood must lie within the scalar F=1 core')
+        else:
+            if np.any(np.linalg.norm(centers, axis=1) >= self.outer_window[0]):
+                raise ValueError('each puncture must lie strictly within the F=1 core')
+            if np.any(np.linalg.norm(centers, axis=1) >= self.scalar_outer_window[0]):
+                raise ValueError('each puncture must lie strictly within the scalar F=1 core')
         if self.log_profile == 'global':
             if np.any(np.linalg.norm(centers,axis=1)+max(self.companion_window[1],self.log_window[1]) >= self.scalar_outer_window[0]):
                 raise ValueError('global logarithmic transition must begin outside every puncture neighbourhood')
             self.vector_log_metadata.update(global_window=list(self.scalar_outer_window),
                 window_source='resolved scalar_outer_window; no local vector taper',
                 qualification='analytic vector split only; raw sum times global scalar cutoff; exact old_Wlog-new_Wlog correction shift preserves physical data')
-        if len(centers) == 2 and np.linalg.norm(centers[0]-centers[1]) <= 2*self.companion_window[1]:
+        if self.orbital_source != 'bowen-york' and len(centers) == 2 and np.linalg.norm(centers[0]-centers[1]) <= 2*self.companion_window[1]:
             raise ValueError('companion suppression neighbourhoods overlap')
         if len(centers)==2 and (not np.isfinite(np.linalg.norm(centers[0]-centers[1])) or np.linalg.norm(centers[0]-centers[1])==0):
             raise ValueError('companion seed centers must be distinct and finite')
+        if self.orbital_source == 'boosted-kerr-blended':
+            if np.any(np.linalg.norm(centers, axis=1) + self.boost_blend_radius >= self.outer_window[0]):
+                raise ValueError('boost blend radius must lie strictly within the F=1 core')
+            if len(centers) == 2 and np.linalg.norm(centers[0] - centers[1]) <= 2 * self.boost_blend_radius:
+                raise ValueError('boost blend radii overlap between holes')
         if library is None:
             library, self.source_hashes = build_bridge(build_dir=build_dir)
         else:
@@ -329,21 +361,40 @@ class HiSpIDHyperboloidalFreeData:
                                  ctypes.POINTER(_NativeHole), ctypes.c_int, dp, dp,
                                  ctypes.c_int, ctypes.c_int, ctypes.c_int, dp, ctypes.POINTER(ctypes.c_int)]
         self._sample.restype = ctypes.c_int
+        self._sample_boosted = getattr(self._lib, 'hyperboloidal_hispid_sample_boosted', None)
+        if self._sample_boosted is not None:
+            self._sample_boosted.argtypes = [ctypes.c_size_t, dp, ctypes.c_double,
+                                             ctypes.POINTER(_NativeHole), ctypes.c_int, dp, dp,
+                                             ctypes.c_int, ctypes.c_int, ctypes.c_int,
+                                             ctypes.c_double, ctypes.c_int, dp, ctypes.POINTER(ctypes.c_int)]
+            self._sample_boosted.restype = ctypes.c_int
+        elif self.orbital_source == 'boosted-kerr-blended':
+            raise RuntimeError('native HiSpID bridge lacks hyperboloidal_hispid_sample_boosted; rebuild bridge')
+        self._sample_bowen_york = getattr(self._lib, 'hyperboloidal_hispid_sample_bowen_york', None)
+        if self._sample_bowen_york is not None:
+            self._sample_bowen_york.argtypes = [ctypes.c_size_t, dp, ctypes.c_double,
+                                                ctypes.POINTER(_NativeHole), ctypes.c_int, dp, dp,
+                                                ctypes.c_int, dp, ctypes.POINTER(ctypes.c_int)]
+            self._sample_bowen_york.restype = ctypes.c_int
+        elif self.orbital_source == 'bowen-york':
+            raise RuntimeError('native HiSpID bridge lacks hyperboloidal_hispid_sample_bowen_york; rebuild bridge')
 
     @property
     def punctures(self):
         """Exact affine leading scalar; no isotropic c/r substitution."""
-        return tuple(dict(center=self.k*np.array(h.center), boost_matrix=h.boost_matrix,
-                          psi_coefficient=h.liu_coefficient*np.sqrt(self.k),
-                          phi_coefficient=h.liu_coefficient*np.sqrt(self.k*self.reference.omega_plateau),
-                          physical_liu_coefficient=h.liu_coefficient,
+        is_by = (self.orbital_source == 'bowen-york')
+        return tuple(dict(center=self.k*np.array(h.center),
+                          boost_matrix=np.eye(3) if self.orbital_source in ('boosted-kerr-blended', 'bowen-york') else h.boost_matrix,
+                          psi_coefficient=(0.5*h.mass if is_by else h.liu_coefficient)*np.sqrt(self.k),
+                          phi_coefficient=(0.5*h.mass if is_by else h.liu_coefficient)*np.sqrt(self.k*self.reference.omega_plateau),
+                          physical_liu_coefficient=0.5*h.mass if is_by else h.liu_coefficient,
                           rest_mass=h.mass, spin=np.array(h.spin), velocity=np.array(h.velocity),
-                          liu_metric_linear=(np.linalg.norm(h.spin)/h.mass)**2/(4*h.liu_coefficient**3*self.k),
+                          liu_metric_linear=0.0 if is_by else (np.linalg.norm(h.spin)/h.mass)**2/(4*h.liu_coefficient**3*self.k),
                           orbital_momentum=self.orbital_momenta[a].copy(),
                           orbital_momentum_compact=self.orbital_momenta[a]/self.k)
                      for a, h in enumerate(self.holes))
 
-    def _native(self, points, holes, isolated):
+    def _native(self, points, holes, isolated, apply_boost_blend=None):
         points = np.asarray(points, dtype=float)
         if points.shape[-1:] != (3,) or np.any(~np.isfinite(points)):
             raise ValueError('points must be finite Cartesian (...,3) arrays')
@@ -356,9 +407,21 @@ class HiSpIDHyperboloidalFreeData:
         status = np.empty(len(xyz), dtype=np.int32)
         dp = ctypes.POINTER(ctypes.c_double)
         momenta = np.zeros((len(holes),3)) if isolated else np.ascontiguousarray(self.orbital_momenta)
-        result = self._sample(len(xyz), xyz.ctypes.data_as(dp), self.k, native, len(holes), momenta.ctypes.data_as(dp),
-                 windows.ctypes.data_as(dp), int(isolated), int(self.scalar_seed=='sum'), int(self.companion_profile=='rational4'), out.ctypes.data_as(dp),
-                 status.ctypes.data_as(ctypes.POINTER(ctypes.c_int)))
+        if apply_boost_blend is None:
+            apply_boost_blend = (self.orbital_source == 'boosted-kerr-blended' and not isolated)
+        if self.orbital_source == 'bowen-york':
+            result = self._sample_bowen_york(len(xyz), xyz.ctypes.data_as(dp), self.k, native, len(holes),
+                     momenta.ctypes.data_as(dp), windows.ctypes.data_as(dp), int(isolated),
+                     out.ctypes.data_as(dp), status.ctypes.data_as(ctypes.POINTER(ctypes.c_int)))
+        elif apply_boost_blend and self._boost_blend_code > 0:
+            result = self._sample_boosted(len(xyz), xyz.ctypes.data_as(dp), self.k, native, len(holes), momenta.ctypes.data_as(dp),
+                     windows.ctypes.data_as(dp), int(isolated), int(self.scalar_seed=='sum'), int(self.companion_profile=='rational4'),
+                     self.boost_blend_radius, self._boost_blend_code, out.ctypes.data_as(dp),
+                     status.ctypes.data_as(ctypes.POINTER(ctypes.c_int)))
+        else:
+            result = self._sample(len(xyz), xyz.ctypes.data_as(dp), self.k, native, len(holes), momenta.ctypes.data_as(dp),
+                     windows.ctypes.data_as(dp), int(isolated), int(self.scalar_seed=='sum'), int(self.companion_profile=='rational4'), out.ctypes.data_as(dp),
+                     status.ctypes.data_as(ctypes.POINTER(ctypes.c_int)))
         if result or np.any(status):
             bad = np.flatnonzero(status)
             raise ValueError(f'native seed rejected points {bad[:8].tolist()}, statuses {status[bad[:8]].tolist()}, call={result}')
@@ -371,7 +434,12 @@ class HiSpIDHyperboloidalFreeData:
 
     def isolated(self, points, index=0):
         """Unattenuated exact seed jets in compact coordinates, no Omega factor."""
-        return self._native(points, (self.holes[index],), True)
+        return self._native(points, (self.holes[index],), True, apply_boost_blend=False)
+
+    def _isolated_blended(self, points, index=0):
+        """Unattenuated single-hole seed jets with the active boost blend applied."""
+        return self._native(points, (self.holes[index],), True,
+                            apply_boost_blend=(self.orbital_source == 'boosted-kerr-blended'))
 
     def sample(self, points):
         points = np.asarray(points, dtype=float)
@@ -409,7 +477,7 @@ class HiSpIDHyperboloidalFreeData:
                 psi = np.full(len(xyz), -(len(self.holes)-1)/np.sqrt(self.k))
                 dpsi, ddpsi = np.zeros((len(xyz), 3)), np.zeros((len(xyz), 3, 3))
                 for index in range(len(self.holes)):
-                    seed = self.isolated(xyz, index)
+                    seed = self._isolated_blended(xyz, index)
                     psi += seed['psi_seed']; dpsi += seed['dpsi_seed']; ddpsi += seed['ddpsi_seed']
                 for name, values in (('psi_seed', psi), ('dpsi_seed', dpsi), ('ddpsi_seed', ddpsi)):
                     fields[name] = fields[name].copy()

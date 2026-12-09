@@ -1,0 +1,68 @@
+{
+  "binary": {
+    "total_mass": 1.0,
+    "separation_over_mass": 12.25,
+    "chi": 0.0
+  },
+  "seed_parameters": {
+    "masses": [
+      0.51363,
+      0.40207
+    ],
+    "spins": [
+      [0.0, 0.0, 0.09963],
+      [0.0, 0.0, -0.08932]
+    ],
+    "orbital_momenta": [
+      [-0.00049, 0.083116, 0.0],
+      [0.00049, -0.083116, 0.0]
+    ]
+  },
+  "core": {
+    "radial_points": 52,
+    "polar_points": 66,
+    "mmax": 6,
+    "azimuth_points": 33,
+    "transverse_radius": 0.5,
+    "radial_stretch": 0.2,
+    "polar_stretch": 2.0,
+    "focus_order": 1,
+    "constrained_low_modes": true,
+    "low_mode_fields": "vector"
+  },
+  "shell": {
+    "radial_points": 44,
+    "lmax": 12,
+    "radial_bounds": [
+      0.4,
+      0.45,
+      0.6,
+      0.6402906611935943,
+      0.7302179958951958,
+      0.83,
+      0.9,
+      0.94,
+      0.97,
+      1.0
+    ]
+  },
+  "free_data": {
+    "orbital_source": "bowen-york",
+    "outer_window": [
+      0.45,
+      0.6
+    ],
+    "background_vector": "core-zero",
+    "scalar_seed": "sum",
+    "scalar_outer_window": [
+      0.6,
+      0.6402906611935943
+    ]
+  },
+  "sampling": {
+    "blend_radii": [
+      0.41,
+      0.49
+    ]
+  }
+}

@@ -18,7 +18,12 @@ from numpy.polynomial.legendre import leggauss
 from scipy.linalg import eigh, solve_triangular
 from scipy.linalg.blas import dsyrk
 from scipy.optimize import root
-from scipy.special import sph_harm
+try:
+    from scipy.special import sph_harm
+except ImportError:
+    from scipy.special import sph_harm_y as _sph_harm_y
+    def sph_harm(m, n, phi, theta):
+        return _sph_harm_y(n, m, theta, phi)
 
 
 def physical_geometry_from_conformal(data):

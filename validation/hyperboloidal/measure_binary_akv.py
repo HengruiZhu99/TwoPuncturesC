@@ -40,8 +40,8 @@ def main():
     parser.add_argument('--settings',required=True,type=Path)
     parser.add_argument('--output',required=True,type=Path)
     parser.add_argument('--source-snapshot',type=Path)
-    parser.add_argument('--mass-unit',type=float,default=1/3,
-                        help='fixed reference mass in unchanged internal code units')
+    parser.add_argument('--mass-unit',type=float,default=1.0,
+                        help='fixed reference mass in native code units (default 1.0)')
     parser.add_argument('--walltime',type=float,default=300.)
     args=parser.parse_args()
     if not np.isfinite(args.walltime) or args.walltime<=0:parser.error('positive finite walltime required')
@@ -94,7 +94,7 @@ def main():
     diagnostic=load_current('current_akv_observer',root/'python/hyperboloidal_akv.py')
     controls=load_current('current_akv_reporting',root/'python/hyperboloidal_parameter_control.py')
     units=controls.fixed_reporting_units(args.mass_unit)
-    if not np.isclose(sampler.archive_config.get('binary',{}).get('total_mass',1/3),
+    if not np.isclose(sampler.archive_config.get('binary',{}).get('total_mass',1.0),
                       args.mass_unit,rtol=0,atol=1e-15):
         raise ValueError('reporting unit must equal the fixed binary reference mass')
     args.output.mkdir(parents=True,exist_ok=False)

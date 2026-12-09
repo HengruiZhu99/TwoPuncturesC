@@ -83,6 +83,7 @@ class CurvedEvolutionExporter:
         r = np.linalg.norm(points, axis=-1)
         if np.any(~np.isfinite(r)) or np.any(r > 1+2e-14):
             raise ValueError('points lie outside the compact unit ball')
+        L = self.reference.L
         if native_fields is None:
             out = np.zeros(shape+(31,))
             # Preserve points; round only a nominal endpoint profile argument.
@@ -94,8 +95,8 @@ class CurvedEvolutionExporter:
             out = np.array(native_fields, dtype=float, copy=True)
             if out.shape != shape+(31,):
                 raise ValueError('native fields must have shape (...,31)')
-            alpha = out[...,18]+(1+r*r)/2
-            beta = out[...,22:25]-points
+            alpha = out[...,18]+(1+r*r)/(2*L)
+            beta = out[...,22:25]-points/L
         if self.gauge == 'precollapsed-core':
             lo, hi = self.gauge_window
             F = 1-betainc(7,7,np.clip((r-lo)/(hi-lo),0,1))
@@ -105,19 +106,19 @@ class CurvedEvolutionExporter:
         out[...,0] = geometry['bar_chi']
         out[...,1:7] = (geometry['metric']-np.eye(3))[...,ti,tj]
         out[...,7:13] = geometry['bar_A'][...,ti,tj]
-        out[...,13] = geometry['K']+3
+        out[...,13] = geometry['K']+3.0/L
         out[...,14] = 0
         out[...,15:18] = geometry['Lambda']
         # Preserve native gauge reference-subtracted bytes where unchanged;
         # an add/subtract round trip would introduce needless scri roundoff.
         if native_fields is None:
-            out[...,18] = alpha-(1+r*r)/2
+            out[...,18] = alpha-(1+r*r)/(2*L)
         elif self.gauge == 'precollapsed-core':
             mask=F!=0
-            out[...,18][mask]=alpha[mask]-(1+r[mask]*r[mask])/2
+            out[...,18][mask]=alpha[mask]-(1+r[mask]*r[mask])/(2*L)
         out[...,19:22] = 0
         if native_fields is None:
-            out[...,22:25] = beta+points
+            out[...,22:25] = beta+points/L
         out[...,25:28] = geometry['Lambda']
         out[...,28:31] = 0
         if not np.all(np.isfinite(out)) or np.any(out[...,0]<=0) or np.any(alpha<=0):

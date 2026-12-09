@@ -51,24 +51,25 @@ class Jet:
         return out
 
 
-def cartesian_fields(points):
+def cartesian_fields(points, L=3.0):
     n = len(points)
     x, y, z = [Jet(points[:, i], np.broadcast_to(np.eye(3)[i], (n, 3))) for i in range(3)]
     r2 = x*x+y*y+z*z
-    omega = .5*(1-r2)
-    omega.v[np.abs(omega.v) < 4e-15] = 0
+    omega_tilde = .5*(1-r2)
+    omega_tilde.v[np.abs(omega_tilde.v) < 4e-15] = 0
+    omega = omega_tilde * (1.0 / L)
     # Each homogeneous angular polynomial has the radial Robin factor
     # 1-(ell+3)/(ell+5)r^2, so w_r+3w=0 exactly on r=1.
     w = (.012*(1-.6*r2)+.009*x*(1-(2/3)*r2)
          +.011*x*y*(1-(5/7)*r2)+.006*(x*x-y*y)*(1-(5/7)*r2))
-    phi = 1+omega**3*w
+    phi = 1+omega_tilde**3*w
     W = [.012*(1-r2)*(x+y*z), -.009*(1-r2)*(y+x*z), .008*(1-r2)*(z+x*y)]
     q = x*y+.3*y*z+.2*x*z
     cutoff = (1-r2*(1/.65**2))**6
     outside = np.sum(points*points, axis=1) >= .65**2
     for array in (cutoff.v, cutoff.d, cutoff.h):
         array[outside] = 0
-    f, K = .03*q*cutoff, -3+.05*q*cutoff
+    f, K = .03*q*cutoff, -3.0/L+.05*q*cutoff
     return omega, phi, W, w, f, K
 
 
@@ -108,11 +109,13 @@ def independent_source(points, outer_chart_mask=None):
     M = exp[:, None]*(divL+6*np.einsum("pij,pj->pi", L, f.d)-(2/3)*(p.v**6/safe_o**3)[:, None]*K.d)
     if outer_chart_mask is not None:
         mask = np.asarray(outer_chart_mask)
-        om, wm = o.v[mask], w.v[mask]
-        # Evaluate Hreg/Omega^4 analytically at scri; never divide a small
+        L = 3.0
+        inv_L4 = 1.0 / (L ** 4)
+        om, gom, wm = L * o.v[mask], L * o.d[mask], w.v[mask]
+        # Evaluate L^2 * Hreg / (L*Omega)^4 analytically at scri; never divide a small
         # cancellation residual by Omega^4.
-        H[mask] = om*np.trace(w.h[mask], axis1=-2, axis2=-1)+5*np.sum(o.d[mask]*w.d[mask], axis=-1)-15*wm
-        H[mask] += om**2*(A2[mask]/(8*p.v[mask]**7)-7.5*wm**2-7.5*om**3*wm**3-3.75*om**6*wm**4-.75*om**9*wm**5)
+        H[mask] = om*np.trace(w.h[mask], axis1=-2, axis2=-1)+5*np.sum(gom*w.d[mask], axis=-1)-15*wm
+        H[mask] += om**2*(A2[mask]*inv_L4/(8*p.v[mask]**7)-7.5*wm**2-7.5*om**3*wm**3-3.75*om**6*wm**4-.75*om**9*wm**5)
     return np.column_stack((H, M))
 
 

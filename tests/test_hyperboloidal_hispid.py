@@ -13,8 +13,8 @@ class HiSpIDBridgeTests(unittest.TestCase):
 
     def test_pn_parameters_and_affine_punctures(self):
         holes, orbit = equal_aligned_quasicircular()
-        self.assertAlmostEqual(orbit['tangential_momentum'], .027298887251169655, places=15)
-        self.assertAlmostEqual(orbit['radial_momentum'], -.000154320987654321, places=16)
+        self.assertAlmostEqual(orbit['tangential_momentum'], 3.0*.027298887251169655, places=15)
+        self.assertAlmostEqual(orbit['radial_momentum'], -3.0*.000154320987654321, places=15)
         self.assertIsNone(orbit['eccentricity'])
         for hole in holes:
             v = np.array(hole.velocity)
@@ -36,14 +36,14 @@ class HiSpIDBridgeTests(unittest.TestCase):
         fields, seed = self.data.sample(x), self.data.isolated(x)
         for key in ('h', 'dh', 'ddh', 'M_cov', 'dM_cov', 'K_seed', 'dK_seed'):
             np.testing.assert_allclose(fields[key], seed[key], rtol=2e-14, atol=2e-12)
-        np.testing.assert_allclose(fields['phi0'], np.sqrt(.42)*seed['psi_seed'], rtol=2e-15)
+        np.testing.assert_allclose(fields['phi0'], np.sqrt(.14)*seed['psi_seed'], rtol=2e-15)
         exterior = self.data.sample(np.array([[.6, 0, 0], [.8, 0, 0], [0, 0, 1.]]))
         np.testing.assert_array_equal(exterior['h'], np.broadcast_to(np.eye(3), (3, 3, 3)))
         for key in ('dh', 'ddh', 'Gamma', 'dGamma', 'R', 'M_cov', 'dM_cov',
                     'M_up', 'divM', 'dphi0', 'ddphi0'):
             self.assertEqual(np.max(abs(exterior[key])), 0., key)
         np.testing.assert_array_equal(exterior['phi0'], np.ones(3))
-        self.assertEqual(exterior['K'][-1], -3.)
+        self.assertEqual(exterior['K'][-1], -1.)
         self.assertEqual(exterior['omega'][-1], 0.)
 
     def test_cartesian_derivative_parity(self):
@@ -122,7 +122,7 @@ class HiSpIDBridgeTests(unittest.TestCase):
         f=self.data.sample(point)
         np.testing.assert_array_equal(point,saved)
         self.assertEqual(f['omega'][0],0.)
-        self.assertEqual(f['K'][0],-3.)
+        self.assertEqual(f['K'][0],-1.)
         self.assertEqual(f['phi0'][0],1.)
         with self.assertRaisesRegex(ValueError,'outside'):
             self.data.sample(np.array([[1+3e-14,0.,0.]]))

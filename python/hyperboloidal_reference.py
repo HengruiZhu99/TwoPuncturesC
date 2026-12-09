@@ -49,38 +49,48 @@ def _inverse_series(a):
 
 
 class SchwarzschildReference:
-    """Current M=1/3, 20M--40M anchor, compact b=.97 Schwarzschild slice.
+    """Native M0=1, L=3 (K_scri=-1), 20M--40M anchor, compact b=.97 Schwarzschild slice.
 
     r0 is the fixed inner compact join, k the isotropic-coordinate scale,
     and c is the puncture coefficient in phi=c/r+u. The 20--40M anchor
     fixes r0 and k; the final b=.97 transition ends at approximately 98.48M.
     """
-    def __init__(self, mass=1/3, compact_end=.97, tolerance=2e-13):
-        if mass != 1/3:
-            raise ValueError('this production oracle fixes M=1/3 and K_scri=-3')
+    def __init__(self, mass=1.0, compact_end=.97, tolerance=2e-13,
+                 curvature_radius=3.0, gauge_begin_fraction=0.25):
+        if not np.isfinite(mass) or mass <= 0:
+            raise ValueError('positive finite mass required')
+        if not np.isfinite(curvature_radius) or curvature_radius <= 0:
+            raise ValueError('positive finite curvature_radius required')
+        if not 0 < gauge_begin_fraction < 1:
+            raise ValueError('gauge_begin_fraction must lie in (0, 1)')
         if not 0 < tolerance <= 1e-8:
             raise ValueError('invalid integration tolerance')
-        self.mass = mass
+        self.mass = float(mass)
+        self.L = float(curvature_radius)
+        self.curvature_radius = self.L
+        self.K_scri = -3.0 / self.L
+        self.gauge_begin_fraction = float(gauge_begin_fraction)
         self.tolerance = tolerance
         self.compact_end = float(compact_end)
-        self.omega_plateau = .42
-        self.R0, self.R1 = 20*mass, 40*mass
+        self.omega_plateau = .42 / self.L
+        self.R0, self.R1 = 20*self.mass, 40*self.mass
         def native_s(y):
             return float(betainc(7, 7, np.clip((1/y-self.R0)/(self.R1-self.R0), 0, 1))) if y else 1.
         def integrand(y):
-            return 1/np.sqrt(y*y-2*mass*y**3+native_s(y)**2)
+            s_phys = native_s(y) / self.L
+            return 1/np.sqrt(y*y-2*self.mass*y**3+s_phys*s_phys)
         j0 = quad(integrand, 0, 1/self.R0, points=[1/self.R1],
                   epsabs=tolerance, epsrel=tolerance, limit=150)[0]
         self.r0 = np.exp(-j0)
-        self.k = self.r0/((self.R0-mass+np.sqrt(self.R0*(self.R0-2*mass)))/2)
+        self.k = self.r0/((self.R0-self.mass+np.sqrt(self.R0*(self.R0-2*self.mass)))/2)
         native_outer = np.exp(-quad(integrand, 0, 1/self.R1,
                                    epsabs=tolerance, epsrel=tolerance)[0])
         if not native_outer < self.compact_end < 1:
             raise ValueError('compact endpoint must extend the anchor transition')
         self.r_omega = self.r0+.25*(1-self.r0)
-        self.gauge_begin = self.r0+.35*(1-self.r0)
+        self.gauge_begin = self.r0+self.gauge_begin_fraction*(1-self.r0)
         self.u0 = np.sqrt(self.omega_plateau/self.k)
-        self.puncture_radius = mass*self.k/2
+        self.puncture_radius = self.mass*self.k/2
         self.c = self.u0*self.puncture_radius
         self._outer = solve_ivp(self._outer_rhs, (1., self.compact_end), [0.],
             method='DOP853', rtol=tolerance, atol=tolerance/100, max_step=.001,
@@ -90,8 +100,8 @@ class SchwarzschildReference:
         self.y_end = float(self._outer.y[0, -1])
         def solve(p, tol):
             def rhs(r, y):
-                s = betainc(p, 7, np.clip((r-self.r0)/(self.compact_end-self.r0), 0, 1))
-                return [-np.sqrt(y[0]**2-2*mass*y[0]**3+s*s)/r]
+                s_phys = betainc(p, 7, np.clip((r-self.r0)/(self.compact_end-self.r0), 0, 1)) / self.L
+                return [-np.sqrt(y[0]**2-2*self.mass*y[0]**3+s_phys*s_phys)/r]
             sol = solve_ivp(rhs, (self.compact_end, self.r0), [self.y_end],
                 method='DOP853', rtol=tol, atol=tol/100, max_step=.001,
                 dense_output=True)
@@ -113,30 +123,31 @@ class SchwarzschildReference:
             raise RuntimeError(self._vector.message)
 
     def _outer_rhs(self, r, y):
-        return [-np.sqrt(1+y[0]**2-2*self.mass*y[0]**3)/r]
+        return [-np.sqrt(1.0/(self.L*self.L)+y[0]**2-2*self.mass*y[0]**3)/r]
 
     def _build_outer_series(self):
         # Taylor series in epsilon=1-r avoids cancellation in phi'' near scri.
-        # Coefficients follow the independent ODE, with y(1)=0 exactly.
+        # Solved in dimensionless tilde_y = L * y, then rescaled back to y = tilde_y / L.
         n = 12
+        m_over_L = self.mass / self.L
         y = np.zeros(n+2)
         for j in range(n+1):
             y2 = np.convolve(y, y)[:j+1]
             y3 = np.convolve(y2, y)[:j+1]
-            arg = y2-2*self.mass*y3
+            arg = y2-2*m_over_L*y3
             arg[0] += 1
             f = _sqrt_series(arg)
             y[j+1] = np.sum(f)/(j+1)
-        self._y_series = y
+        self._y_series = y / self.L
         den = np.convolve([1., -1.], y[1:])[:n+1]
         phi2 = np.convolve([1., -.5], _inverse_series(den))[:n+1]
         self._phi_series = _sqrt_series(phi2)
         y2 = np.convolve(y, y)[:n+1]
         y3 = np.convolve(y2, y)[:n+1]
-        arg = y2-2*self.mass*y3
+        arg = y2-2*m_over_L*y3
         arg[0] += 1
         self._alpha_series = np.convolve(np.convolve([1., -1.], phi2),
-                                         _sqrt_series(arg))[:n+1]
+                                         _sqrt_series(arg))[:n+1] / self.L
 
     def _radii(self, r):
         r = np.asarray(r, dtype=float)
@@ -154,13 +165,13 @@ class SchwarzschildReference:
         s = betainc(7, 7, z)
         sp = 12012*(z*(1-z))**6/width
         spp = 72072*(z*(1-z))**5*(1-2*z)/width**2
-        delta = (1-r[mask]**2)/2-self.omega_plateau
+        delta = (1-r[mask]**2)/(2*self.L)-self.omega_plateau
         o[mask] += s*delta
-        op[mask] = sp*delta-s*r[mask]
-        opp[mask] = spp*delta-2*sp*r[mask]-s
+        op[mask] = sp*delta-s*r[mask]/self.L
+        opp[mask] = spp*delta-2*sp*r[mask]/self.L-s/self.L
         outer = r >= self.r_omega
-        o[outer] = (1-r[outer])*(1+r[outer])/2
-        op[outer], opp[outer] = -r[outer], -1
+        o[outer] = (1-r[outer])*(1+r[outer])/(2*self.L)
+        op[outer], opp[outer] = -r[outer]/self.L, -1.0/self.L
         return o, op, opp
 
     def _switch(self, r):
@@ -195,25 +206,26 @@ class SchwarzschildReference:
         yp[core] = self.k*(d-r[core])/(r[core]+d)**3
         ypp[core] = 2*self.k*(r[core]-2*d)/(r[core]+d)**4
         outer_core = ~core
-        F = np.sqrt(y*y-2*self.mass*y**3+s*s)
+        s_phys, sp_phys, spp_phys = s / self.L, sp / self.L, spp / self.L
+        F = np.sqrt(y*y-2*self.mass*y**3+s_phys*s_phys)
         yp[outer_core] = -F[outer_core]/r[outer_core]
         ypp[outer_core] = ((F+y-3*self.mass*y*y)/np.where(r != 0, r*r, 1)
-                            -s*sp/np.where(r*F != 0, r*F, 1))[outer_core]
+                            -s_phys*sp_phys/np.where(r*F != 0, r*F, 1))[outer_core]
         wp, wpp = y+r*yp, 2*yp+r*ypp
         delta, dp = np.zeros_like(r), np.zeros_like(r)
         if np.any(transition):
             t = transition
             a = F[t]/y[t]
-            Fp = ((y[t]-3*self.mass*y[t]**2)*yp[t]+s[t]*sp[t])/F[t]
+            Fp = ((y[t]-3*self.mass*y[t]**2)*yp[t]+s_phys[t]*sp_phys[t])/F[t]
             log_ap = Fp/F[t]-yp[t]/y[t]
-            delta[t] = -r[t]*sp[t]/a
-            dp[t] = -(sp[t]+r[t]*spp[t]-r[t]*sp[t]*log_ap)/a
-        K, dK = -3*s+delta, -3*sp+dp
+            delta[t] = -r[t]*sp_phys[t]/a
+            dp[t] = -(sp_phys[t]+r[t]*spp_phys[t]-r[t]*sp_phys[t]*log_ap)/a
+        K, dK = -3*s_phys+delta, -3*sp_phys+dp
         q, dq = np.zeros_like(r), np.zeros_like(r)
         q[transition] = (2/3)*delta[transition]/w[transition]**3
         dq[transition] = (2/3)*(dp[transition]-3*delta[transition]*wp[transition]/w[transition])/w[transition]**3
         return dict(y=y, w=w, dw=wp, ddw=wpp, S=s, dS=sp, ddS=spp,
-                    K=K, dK=dK, q=q, dq=dq, lambda_r=-s+delta, lambda_t=-s)
+                    K=K, dK=dK, q=q, dq=dq, lambda_r=-s_phys+delta, lambda_t=-s_phys)
 
     def free_data(self, r):
         """Only prescribed Omega and K jets; no exact scalar/vector solution."""
@@ -266,16 +278,17 @@ class SchwarzschildReference:
         if np.any(outside):
             R = 1/g['y'][outside]
             s = g['S'][outside]
+            s_phys = s / self.L
             rho = (R-self.mass+np.sqrt(R*(R-2*self.mass)))/2
             free = o[outside]*((1-s)/(1+self.mass/(2*rho))**2
-                              +s*np.sqrt(1-2*self.mass/R+R*R))
-            stationary = o[outside]*np.sqrt(1-2*self.mass/R+R*R*s*s)
+                              +s*np.sqrt(1-2*self.mass/R+(R/self.L)**2))
+            stationary = o[outside]*np.sqrt(1-2*self.mass/R+(R*s_phys)**2)
             z = np.clip((r[outside]-self.r0)/(self.gauge_begin-self.r0), 0, 1)
             blend = z**5*(126+z*(-420+z*(540+z*(-315+70*z))))
             lapse[outside] = (1-blend)*free+blend*stationary
-            shift[outside] = -s*r[outside]
+            shift[outside] = -s_phys*r[outside]
         lapse[close] = p.polyval(eps, self._alpha_series)
-        shift[r == 1] = -1
+        shift[r == 1] = -1.0 / self.L
         R = np.full_like(r, np.inf)
         np.divide(1., g['y'], out=R, where=g['y'] != 0)
         psi = np.full_like(r, np.inf)

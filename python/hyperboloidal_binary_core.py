@@ -25,7 +25,7 @@ class ComponentwiseProlateGrid:
     _shared = frozenset(('b','transverse_radius','major_radius','tmax',
         'radial_stretch','polar_stretch','radial_coordinate','polar_coordinate',
         'tw','ew','Ds','Dss','Dz','Dzz','Dt','Dtt','De','Dee','t','eta',
-        'modes','exponents','focus_order','focus_powers','nphi','nm','phi','fourier',
+        'modes','exponents','focus_order','focus_denominator','focus_powers','nphi','nm','phi','fourier',
         'coefficient_shape','point_shape','npoints','xyz','outer_xyz','outer_weights',
         'constraint_row_mask','focus_constraint_metadata','mode_factors',
         '_forward','_radial_map','_polar_map','_coordinate_jets','_focus_product_jets'))
@@ -36,7 +36,7 @@ class ComponentwiseProlateGrid:
         if (scalar.focus_order != 1 or vector.focus_order != 1 or
                 scalar.constrained_low_modes or not vector.constrained_low_modes):
             raise ValueError('require scalar legacy focus-order-one and constrained vector grids')
-        for name in ('b','transverse_radius','radial_stretch','polar_stretch',
+        for name in ('b','transverse_radius','radial_stretch','polar_stretch','focus_denominator',
                      'coefficient_shape','point_shape','modes','exponents'):
             if getattr(scalar, name) != getattr(vector, name):
                 raise ValueError(f'component grids differ in {name}')

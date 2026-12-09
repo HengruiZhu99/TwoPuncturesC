@@ -109,10 +109,10 @@ def main():
                    default='cook-whiting-akv')
     p.add_argument('--akv-settings',type=Path)
     p.add_argument('--akv-seconds',type=float,default=300.)
-    p.add_argument('--mass-unit',type=float,default=1/3,
-                   help='fixed reference mass in unchanged internal code units')
+    p.add_argument('--mass-unit',type=float,default=1.0,
+                   help='fixed reference mass in native code units (default 1.0)')
     p.add_argument('--target-mass',type=float,default=.5,
-                   help='component mass in fixed reporting units; default .5 means 1/6 internally')
+                   help='component mass in fixed reporting units (default 0.5)')
     p.add_argument('--target-spin',type=float,default=.7)
     p.add_argument('--control-tolerance',type=float,default=1e-5)
     p.add_argument('--transverse-tolerance',type=float,default=1e-5)

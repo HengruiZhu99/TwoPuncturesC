@@ -22,16 +22,22 @@ def build_binary_problem(configuration, sampling_only=False):
     from hyperboloidal_grid import SphericalChebyshevGrid
     from hyperboloidal_hispid import HiSpIDHyperboloidalFreeData
     from hyperboloidal_parameter_control import binary_seed_data
+    from hyperboloidal_reference import SchwarzschildReference
     holes, momenta, orbit = binary_seed_data(configuration)
-    free = HiSpIDHyperboloidalFreeData(holes=holes, orbital_source='by-curved',
-        orbital_momenta=momenta, **configuration.get('free_data', {}))
+    ref_cfg = configuration.get('reference')
+    reference = SchwarzschildReference(**ref_cfg) if ref_cfg else SchwarzschildReference()
+    free_cfg = dict(configuration.get('free_data', {}))
+    orbital_source = free_cfg.pop('orbital_source', 'by-curved')
+    free_momenta = momenta if orbital_source in ('by-curved', 'bowen-york') else None
+    free = HiSpIDHyperboloidalFreeData(holes=holes, reference=reference,
+        orbital_source=orbital_source, orbital_momenta=free_momenta, **free_cfg)
     free.orbit = orbit
     core_free = free
     if configuration.get('core_log_profile') is not None:
-        settings = dict(configuration.get('free_data', {}))
+        settings = dict(free_cfg)
         settings['log_profile'] = configuration['core_log_profile']
-        core_free = HiSpIDHyperboloidalFreeData(holes=holes, reference=free.reference, orbital_source='by-curved',
-            orbital_momenta=momenta, **settings)
+        core_free = HiSpIDHyperboloidalFreeData(holes=holes, reference=free.reference,
+            orbital_source=orbital_source, orbital_momenta=free_momenta, **settings)
         core_free.orbit = orbit
     b = abs(holes[0].center[0])*free.k
     core_config = dict(configuration.get('core', {}))
@@ -69,10 +75,12 @@ def add_fixed_fields(jets, free, homogeneous=False):
     return v, d, h
 
 
-def outer_chart_jets(jets, free, mask, homogeneous=False):
-    """Replace only the last-domain scalar by phi=1+Omega^3*w."""
+def outer_chart_jets(jets, free, mask, homogeneous=False, L=3.0):
+    """Replace only the last-domain scalar by phi=1+(L*Omega)^3*w."""
     v, d, h = add_fixed_fields(jets, free, homogeneous)
-    o, go, ho = free['omega'][mask], free['domega'][mask], free['ddomega'][mask]
+    o = L * free['omega'][mask]
+    go = L * free['domega'][mask]
+    ho = L * free['ddomega'][mask]
     w, dw, ddw = jets['values'][mask, 0], jets['gradient'][mask, 0], jets['hessian'][mask, 0]
     v[mask, 0] = (0 if homogeneous else 1)+o**3*w
     d[mask, 0] = o[:, None]**3*dw+3*(o**2*w)[:, None]*go
@@ -125,23 +133,25 @@ class BinaryHyperboloidalCTT(BinaryCTTRepresentation):
                 raise ValueError('binary free data must provide the explicit puncture vector split')
         self.cop = CurvedCTTOperator(operator_data(self.cf))
         self.sop = CurvedCTTOperator(operator_data(self.sf))
+        self.L = float(getattr(getattr(free_data, 'reference', None), 'L', 3.0))
         self.outer_mask = np.repeat(np.arange(exterior.nr) >= exterior.domains[-1].start, exterior.na)
         collar = self.outer_mask
         xcollar = exterior.xyz.reshape(-1, 3)[collar]
         rcollar = np.linalg.norm(xcollar, axis=1)
+        L = self.L
         if (np.max(abs(self.sf['h'][collar]-np.eye(3))) > 1e-14 or
                 np.max(abs(self.sf['dh'][collar])) > 1e-14 or
                 np.max(abs(self.sf['ddh'][collar])) > 1e-14 or
                 np.max(abs(self.sf['R'][collar])) > 1e-14 or
-                np.max(abs(self.sf['K'][collar]+3)) > 1e-14 or
+                np.max(abs(self.sf['K'][collar]+3.0/L)) > 1e-14 or
                 np.max(abs(self.sf['dK'][collar])) > 1e-14 or
-                np.max(abs(self.sf['omega'][collar]-(1-rcollar**2)/2)) > 2e-14 or
-                np.max(abs(self.sf['domega'][collar]+xcollar)) > 2e-14 or
-                np.max(abs(self.sf['ddomega'][collar]+np.eye(3))) > 2e-14 or
+                np.max(abs(self.sf['omega'][collar]-(1-rcollar**2)/(2*L))) > 2e-14 or
+                np.max(abs(self.sf['domega'][collar]+xcollar/L)) > 2e-14 or
+                np.max(abs(self.sf['ddomega'][collar]+np.eye(3)/L)) > 2e-14 or
                 np.max(abs(self.sf['phi0'][collar]-1)) > 1e-14 or
                 np.max(abs(self.sf['dphi0'][collar])) > 1e-14 or
                 np.max(abs(self.sf['ddphi0'][collar])) > 1e-14):
-            raise ValueError('stable outer chart requires an exactly flat, K=-3 collar')
+            raise ValueError(f'stable outer chart requires an exactly flat, K={-3.0/L} collar')
         self.core_to_shell_points = exterior.xyz[0].copy()
         self.core_to_shell_plan = core.plan(self.core_to_shell_points)
         self.shell_to_core_plan = self.shell.plan(core.outer_xyz)
@@ -201,7 +211,7 @@ class BinaryHyperboloidalCTT(BinaryCTTRepresentation):
         if not homogeneous:
             out[0] -= self._shell_split_offset
         left, right = g.interfaces[-1]
-        o, op = self.sf['omega'].reshape(g.nr, g.na)[right, 0], -g.r[right]
+        o, op = self.L * self.sf['omega'].reshape(g.nr, g.na)[right, 0], -g.r[right]
         d = g.radial_derivative(s)
         out[left, :, 0] = s[left, :, 0]-o**3*s[right, :, 0]
         out[right, :, 0] = d[left, :, 0]-o**3*d[right, :, 0]-3*o**2*op*s[right, :, 0]
@@ -222,27 +232,29 @@ class BinaryHyperboloidalCTT(BinaryCTTRepresentation):
 
     def _outer_equation(self, values, raw_jets, fields, direction=None, cross=None):
         t = self.outer_mask
-        o, go = self.sf['omega'][t], self.sf['domega'][t]
+        L = self.L
+        inv_L4 = 1.0 / (L ** 4)
+        o, go = L * self.sf['omega'][t], L * self.sf['domega'][t]
         w = raw_jets['values'][t, 0]
         gw, hw = raw_jets['gradient'][t, 0], raw_jets['hessian'][t, 0]
         p, a2 = fields['phi'][t], fields['A2'][t]
         if direction is None:
             H = o*np.trace(hw, axis1=-2, axis2=-1)+5*np.sum(go*gw, axis=-1)-15*w
-            H += o**2*(a2/(8*p**7)-7.5*w*w-7.5*o**3*w**3-3.75*o**6*w**4-.75*o**9*w**5)
+            H += o**2*(a2*inv_L4/(8*p**7)-7.5*w*w-7.5*o**3*w**3-3.75*o**6*w**4-.75*o**9*w**5)
         else:
             dw = direction['values'][t, 0]
             dgw, dhw = direction['gradient'][t, 0], direction['hessian'][t, 0]
             potential = -15-15*o**2*w-22.5*o**5*w*w-15*o**8*w**3-3.75*o**11*w**4
-            potential -= 7*o**5*a2/(8*p**8)
+            potential -= 7*o**5*a2*inv_L4/(8*p**8)
             H = o*np.trace(dhw, axis1=-2, axis2=-1)+5*np.sum(go*dgw, axis=-1)+potential*dw
-            H += o**2*cross[t]/(4*p**7)
+            H += o**2*cross[t]*inv_L4/(4*p**7)
         values[t, 0] = H
 
     def residual(self, vector, return_fields=False, scaled=True):
         c, s = self.unpack(vector)
         cj, sj = self.core.field_jets(c), self.shell.field_jets(s)
         cv, cd, ch = add_fixed_fields(cj, self.cf)
-        sv, sd, sh = outer_chart_jets(sj, self.sf, self.outer_mask)
+        sv, sd, sh = outer_chart_jets(sj, self.sf, self.outer_mask, L=self.L)
         cr, cf = self.cop.residual(cv, cd, ch, return_fields=True)
         sr, sf = self.sop.residual(sv, sd, sh, return_fields=True)
         self._outer_equation(sr, sj, sf)
@@ -263,7 +275,7 @@ class BinaryHyperboloidalCTT(BinaryCTTRepresentation):
         dc, ds = self.unpack(direction)
         cj, sj = self.core.field_jets(dc), self.shell.field_jets(ds)
         cv, cd, ch = add_fixed_fields(cj, self.cf, homogeneous=True)
-        sv, sd, sh = outer_chart_jets(sj, self.sf, self.outer_mask, homogeneous=True)
+        sv, sd, sh = outer_chart_jets(sj, self.sf, self.outer_mask, homogeneous=True, L=self.L)
         cr = self.cop.jvp(fields['cv'], fields['cd'], fields['ch'], cv, cd, ch, fields=fields['cf'])
         sr, cross = self.sop.jvp(fields['sv'], fields['sd'], fields['sh'], sv, sd, sh,
                                 fields=fields['sf'], return_intermediates=True)
@@ -277,7 +289,8 @@ class BinaryHyperboloidalCTT(BinaryCTTRepresentation):
         if fields is None:
             _, fields = self.residual(vector, return_fields=True)
         ch, cm = self.cop.physical_constraints(fields['cr'], fields['cf']['phi'])
-        sr = fields['sr'].copy(); sr[self.outer_mask, 0] *= self.sf['omega'][self.outer_mask]**4
+        sr = fields['sr'].copy()
+        sr[self.outer_mask, 0] *= (self.L * self.sf['omega'][self.outer_mask])**4 / (self.L**2)
         sh, sm = self.sop.physical_constraints(sr, fields['sf']['phi'])
         cp = self.cpde.ravel()
         boundary_c = fields['cb'].reshape(self.core.point_shape+(4,))[-1]
@@ -291,6 +304,8 @@ class BinaryHyperboloidalCTT(BinaryCTTRepresentation):
         # the overlapping patches is in the global Jacobian, not omitted.
         _, f = self.residual(vector, return_fields=True)
         g = self.exterior
+        L_curv = self.L
+        inv_L4 = 1.0 / (L_curv ** 4)
         o = self.sf['omega'].reshape(g.nr, g.na)[:, 0]
         op = np.einsum('rai,ai->ra', self.sf['domega'].reshape(g.nr, g.na, 3), g.directions)[:, 0]
         phi = f['sf']['phi'].reshape(g.nr, g.na)
@@ -305,15 +320,15 @@ class BinaryHyperboloidalCTT(BinaryCTTRepresentation):
             L = g.Drr+(2/g.r)[:, None]*g.Dr-np.diag(ell*(ell+1)/g.r**2)
             H = o[:, None]**2*L-(o*op)[:, None]*g.Dr+np.diag(potential)
             t = g.domains[-1]; w = f['sjets']['values'][:, 0].reshape(g.nr, g.na)[t]
-            ot = o[t, None]; pt = phi[t]
-            pot = -15-15*ot**2*w-22.5*ot**5*w*w-15*ot**8*w**3-3.75*ot**11*w**4-7*ot**5*a2[t]/(8*pt**8)
-            H[t] = o[t, None]*L[t]+5*op[t, None]*g.Dr[t]
+            ot = L_curv * o[t, None]; opt = L_curv * op[t, None]; pt = phi[t]
+            pot = -15-15*ot**2*w-22.5*ot**5*w*w-15*ot**8*w**3-3.75*ot**11*w**4-7*ot**5*a2[t]*inv_L4/(8*pt**8)
+            H[t] = ot*L[t]+5*opt*g.Dr[t]
             H[np.arange(g.nr)[t], np.arange(g.nr)[t]] += np.average(pot, axis=1, weights=g.weights)
             matrices = []
             for i, matrix in enumerate((H, L)):
                 matrix = matrix.copy(); g.radial_boundary_matrix(matrix, ell)
                 if i == 0:
-                    left, right = g.interfaces[-1]; oo, dop = o[right], op[right]
+                    left, right = g.interfaces[-1]; oo, dop = L_curv * o[right], L_curv * op[right]
                     matrix[left] = 0; matrix[left, left] = 1; matrix[left, right] = -oo**3
                     matrix[right] = g.Dr[left]-oo**3*g.Dr[right]; matrix[right, right] -= 3*oo**2*dop
                     matrix[-1] = g.Dr[-1]; matrix[-1, -1] += 3

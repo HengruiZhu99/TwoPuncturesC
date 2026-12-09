@@ -124,7 +124,8 @@ class BinaryCTTSampler:
         if patch == 'core':
             values, gradient, hessian = add_fixed_fields(raw, free)
         else:
-            values, gradient, hessian = outer_chart_jets(raw, free, raw['_outer_chart_mask'])
+            L = float(getattr(self.reference, 'L', 3.0))
+            values, gradient, hessian = outer_chart_jets(raw, free, raw['_outer_chart_mask'], L=L)
         h, dh, inverse = free['h'], free['dh'], free['hinv']
         W, dW = values[:, 1:], gradient[:, 1:, :]
         dlogdet = np.einsum('...ij,...jik->...k', inverse, dh)

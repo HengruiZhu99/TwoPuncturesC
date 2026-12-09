@@ -7,7 +7,7 @@ from hyperboloidal_parameter_control import (
     akv_horizon_control_residual, fixed_reporting_units)
 
 
-def measured_report(masses=(1/6,1/6), spins=(.7,.7), tilt=0.):
+def measured_report(masses=(0.5,0.5), spins=(.7,.7), tilt=0.):
     holes=[]
     for i,(mass,chi) in enumerate(zip(masses,spins)):
         area=8*np.pi*mass**2*(1+np.sqrt(1-chi**2));spin=chi*mass**2
@@ -20,13 +20,13 @@ def measured_report(masses=(1/6,1/6), spins=(.7,.7), tilt=0.):
 
 class AKVControlTests(unittest.TestCase):
     def test_fixed_units_preserve_mass_error_and_dimensionless_spin(self):
-        report=measured_report((1.02/6,.99/6),(.71,.69))
+        report=measured_report((0.51,0.495),(.71,.69))
         residual,obs=akv_horizon_control_residual(report)
         np.testing.assert_allclose(residual,[.02,-.01,.01,-.01],atol=5e-16)
         np.testing.assert_allclose(obs['reported_masses'],[.51,.495],atol=1e-15)
         self.assertAlmostEqual(obs['reported_total_horizon_mass'],1.005)
         np.testing.assert_allclose(obs['reported_signed_spins'],
-            np.array(obs['signed_spins'])*9,atol=1e-16)
+            np.array(obs['signed_spins']),atol=1e-16)
         np.testing.assert_allclose(np.array(obs['reported_signed_spins'])/
             np.array(obs['reported_masses'])**2,obs['dimensionless_spins'],atol=3e-16)
 

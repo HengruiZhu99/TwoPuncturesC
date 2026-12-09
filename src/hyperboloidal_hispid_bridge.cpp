@@ -30,6 +30,16 @@ Jet outer_weight(const Jet& r,double lo,double hi){
   for(int j=0;j<7;++j){s=s+Jet(coefficients[j])*p;p=p*z;}
   return Jet(1)-s;
 }
+Jet boost_weight(const Jet& r2,double rb,int profile){
+  if(profile==0||rb<=0)return Jet(1);
+  Jet s=r2/Jet(rb*rb);
+  Jet s3=s*s*s;
+  if(profile==1){
+    if(s3.v>=40.0L)return Jet(1);
+    return -hispid::expm1(-s3);
+  }
+  return s3/(Jet(1)+s3);
+}
 void value(double*&out,const Jet&a){*out++=double(a.v);}
 void gradient(double*&out,const Jet&a){for(int k=1;k<4;++k)*out++=double(a.d[k]);}
 void hessian(double*&out,const Jet&a){for(int k=1;k<4;++k)for(int l=1;l<4;++l)*out++=double(a.h[k][l]);}
@@ -37,7 +47,8 @@ void hessian(double*&out,const Jet&a){for(int k=1;k<4;++k)for(int l=1;l<4;++l)*o
 int point(const double*x0,double k,const HiSpID_Hole*holes,int nholes,
           const double*orbital_momenta,
           double outer_lo,double outer_hi,double inner_lo,double inner_hi,
-          bool isolated,bool scalar_sum,bool companion_rational4,double*out){
+          bool isolated,bool scalar_sum,bool companion_rational4,double*out,
+          double boost_blend_radius=0.0,int boost_blend_profile=0,bool bowen_york=false){
   Jet x[3];for(int i=0;i<3;++i)x[i]=Jet::variable(x0[i],i+1);
   Jet F=isolated?Jet(1):outer_weight(radius(x),outer_lo,outer_hi);
   Jet h[3][3],hinv[3][3],C[3][3][3],rawM[3][3],BYup[3][3],M[3][3],Mup[3][3];
@@ -46,6 +57,34 @@ int point(const double*x0,double k,const HiSpID_Hole*holes,int nholes,
   // Exactly flat zero-seed exterior is evaluated without touching singular
   // interior seed geometry. K_ref is supplied independently by Python.
   if(F.v!=0){
+    if(bowen_york){
+      for(int a=0;a<nholes;++a){
+        if(holes[a].mass==0)continue;
+        Jet dx[3],r2;
+        for(int i=0;i<3;++i){dx[i]=x[i]-Jet(k*holes[a].center[i]);r2=r2+dx[i]*dx[i];}
+        if(!(r2.v>0))return hispid::geometry_nonfinite;
+        Jet r=hispid::sqrt(r2);
+        // Exact Brill-Lindquist bare puncture scalar in compact coords x=k X:
+        // psi_compact = 1/sqrt(k) + sum_a (sqrt(k) * m_bare_a) / (2 * |x - x_a|).
+        psi=psi+Jet(0.5L*std::sqrt(static_cast<long double>(k))*static_cast<long double>(holes[a].mass))/r;
+        if(!isolated){
+          Jet n[3],pn,ns[3];
+          for(int i=0;i<3;++i){n[i]=dx[i]/r;pn=pn+Jet(orbital_momenta[3*a+i]/k)*n[i];}
+          // n x S (matching TP_Equations.c::BY_Aijofxyz; S has NO 1/k factor since r_c^3 = k^3 R^3).
+          const double*S=holes[a].spin;
+          ns[0]=n[1]*Jet(S[2])-n[2]*Jet(S[1]);
+          ns[1]=n[2]*Jet(S[0])-n[0]*Jet(S[2]);
+          ns[2]=n[0]*Jet(S[1])-n[1]*Jet(S[0]);
+          Jet r3=r2*r;
+          for(int i=0;i<3;++i)for(int j=0;j<3;++j){
+            BYup[i][j]=BYup[i][j]+F*(
+              Jet(1.5L)/r2*(Jet(orbital_momenta[3*a+i]/k)*n[j]+Jet(orbital_momenta[3*a+j]/k)*n[i]
+                            -(Jet(i==j)-n[i]*n[j])*pn)
+              -Jet(3.0L)/r3*(ns[i]*n[j]+ns[j]*n[i]));
+          }
+        }
+      }
+    }else{
     double X[3];for(int i=0;i<3;++i)X[i]=x0[i]/k;
     for(int a=0;a<nholes;++a){
       if(holes[a].mass==0)continue;
@@ -77,17 +116,61 @@ int point(const double*x0,double k,const HiSpID_Hole*holes,int nholes,
         }
       }
       if(f.v==0&&!scalar_sum)continue;
-      hispid::Seed seed;
-      int status=hispid::seed_geometry(holes[a],0,X,seed,true,HISPID_SEED_LIU);
-      if(status!=hispid::geometry_ok)return status;
-      // Native background_geometry adds psi_a-1 without companion f_a.
-      // The optional sum changes only the scalar unknown's analytic split.
-      psi=psi+(scalar_sum?Jet(1):f)*spatial_scale(seed.psi-Jet(1),1/std::sqrt(k),k);
-      if(f.v==0)continue;
-      K=K+F*f*spatial_scale(seed.K,1,k);
-      for(int i=0;i<3;++i)for(int j=0;j<3;++j){
-        h[i][j]=h[i][j]+F*f*spatial_scale(seed.metric[i][j]-Jet(i==j),1,k);
-        rawM[i][j]=rawM[i][j]+F*f*spatial_scale(seed.A[i][j],1/(k*k*k),k);
+      const double v2=holes[a].velocity[0]*holes[a].velocity[0]
+                     +holes[a].velocity[1]*holes[a].velocity[1]
+                     +holes[a].velocity[2]*holes[a].velocity[2];
+      bool do_blend=(boost_blend_profile>0&&boost_blend_radius>0.0&&v2>0.0);
+      Jet g_a(1);
+      if(do_blend){
+        Jet r2_a;
+        for(int j=0;j<3;++j){Jet da=x[j]-Jet(k*holes[a].center[j]);r2_a=r2_a+da*da;}
+        g_a=boost_weight(r2_a,boost_blend_radius,boost_blend_profile);
+        if(g_a.v>=1.0L)do_blend=false;
+      }
+      if(!do_blend){
+        hispid::Seed seed;
+        int status=hispid::seed_geometry(holes[a],0,X,seed,true,HISPID_SEED_LIU);
+        if(status!=hispid::geometry_ok)return status;
+        // Native background_geometry adds psi_a-1 without companion f_a.
+        // The optional sum changes only the scalar unknown's analytic split.
+        psi=psi+(scalar_sum?Jet(1):f)*spatial_scale(seed.psi-Jet(1),1/std::sqrt(k),k);
+        if(f.v==0)continue;
+        K=K+F*f*spatial_scale(seed.K,1,k);
+        for(int i=0;i<3;++i)for(int j=0;j<3;++j){
+          h[i][j]=h[i][j]+F*f*spatial_scale(seed.metric[i][j]-Jet(i==j),1,k);
+          rawM[i][j]=rawM[i][j]+F*f*spatial_scale(seed.A[i][j],1/(k*k*k),k);
+        }
+      }else{
+        HiSpID_Hole hole_rest=holes[a];
+        hole_rest.velocity[0]=hole_rest.velocity[1]=hole_rest.velocity[2]=0.0;
+        hispid::Seed seed_rest;
+        int status_r=hispid::seed_geometry(hole_rest,0,X,seed_rest,true,HISPID_SEED_LIU);
+        if(status_r!=hispid::geometry_ok)return status_r;
+        const bool need_boost=(g_a.v>0.0L||g_a.d[1]!=0.0L||g_a.d[2]!=0.0L||g_a.d[3]!=0.0L);
+        hispid::Seed seed_boost;
+        if(need_boost){
+          int status_b=hispid::seed_geometry(holes[a],0,X,seed_boost,true,HISPID_SEED_LIU);
+          if(status_b!=hispid::geometry_ok)return status_b;
+        }
+        // CRITICAL: scale physical-derivative seeds to compact-coordinate Jets BEFORE multiplying by g_a.
+        Jet dpsi_r=spatial_scale(seed_rest.psi-Jet(1),1/std::sqrt(k),k);
+        Jet dpsi_a=need_boost?(dpsi_r+g_a*(spatial_scale(seed_boost.psi-Jet(1),1/std::sqrt(k),k)-dpsi_r)):dpsi_r;
+        psi=psi+(scalar_sum?Jet(1):f)*dpsi_a;
+        if(f.v==0)continue;
+        if(need_boost)K=K+F*f*(g_a*spatial_scale(seed_boost.K,1,k));
+        for(int i=0;i<3;++i)for(int j=0;j<3;++j){
+          Jet dh_r=spatial_scale(seed_rest.metric[i][j]-Jet(i==j),1,k);
+          Jet dA_r=spatial_scale(seed_rest.A[i][j],1/(k*k*k),k);
+          if(need_boost){
+            Jet dh_b=spatial_scale(seed_boost.metric[i][j]-Jet(i==j),1,k);
+            Jet dA_b=spatial_scale(seed_boost.A[i][j],1/(k*k*k),k);
+            h[i][j]=h[i][j]+F*f*(dh_r+g_a*(dh_b-dh_r));
+            rawM[i][j]=rawM[i][j]+F*f*(dA_r+g_a*(dA_b-dA_r));
+          }else{
+            h[i][j]=h[i][j]+F*f*dh_r;
+            rawM[i][j]=rawM[i][j]+F*f*dA_r;
+          }
+        }
       }
       if(!isolated){
         Jet dx[3],r2,pn;
@@ -101,6 +184,7 @@ int point(const double*x0,double k,const HiSpID_Hole*holes,int nholes,
             (Jet(orbital_momenta[3*a+i]/k)*n[j]+Jet(orbital_momenta[3*a+j]/k)*n[i]
              -(Jet(i==j)-n[i]*n[j])*pn);
       }
+    }
     }
   }
   if(!hispid::invert_checked(h,hinv))return hispid::geometry_determinant;
@@ -168,7 +252,47 @@ extern "C" int hyperboloidal_hispid_sample(std::size_t count,const double*xyz,
   }
   #pragma omp parallel for schedule(static) num_threads(hyperboloidal_cpu_threads()) if(count >= 512)
   for(std::size_t n=0;n<count;++n){
-    int s=point(xyz+3*n,k,holes,nholes,orbital_momenta,windows[0],windows[1],windows[2],windows[3],isolated!=0,scalar_sum!=0,companion_rational4!=0,out+width*n);
+    int s=point(xyz+3*n,k,holes,nholes,orbital_momenta,windows[0],windows[1],windows[2],windows[3],isolated!=0,scalar_sum!=0,companion_rational4!=0,out+width*n,0.0,0);
+    status[n]=s;
+  }
+  return 0;
+}
+
+extern "C" int hyperboloidal_hispid_sample_boosted(std::size_t count,const double*xyz,
+    double k,const HiSpID_Hole*holes,int nholes,const double*orbital_momenta,const double*windows,
+    int isolated,int scalar_sum,int companion_rational4,double boost_blend_radius,
+    int boost_blend_profile,double*out,int*status){
+  if(!(k>0)||nholes<1||nholes>2)return -1;
+  if(boost_blend_profile<0||boost_blend_profile>2)return -1;
+  if(!std::isfinite(boost_blend_radius)||boost_blend_radius<0.0)return -1;
+  if(boost_blend_profile>0&&!(boost_blend_radius>0.0))return -1;
+  if(companion_rational4){
+    const double L=.5*(windows[2]+windows[3]);
+    if(!(L>0)||!std::isfinite(L))return -1;
+    if(nholes==2){
+      double separation2=0;
+      for(int j=0;j<3;++j){double d=holes[0].center[j]-holes[1].center[j];separation2+=d*d;}
+      if(!(separation2>0)||!std::isfinite(separation2))return -1;
+    }
+  }
+  #pragma omp parallel for schedule(static) num_threads(hyperboloidal_cpu_threads()) if(count >= 512)
+  for(std::size_t n=0;n<count;++n){
+    int s=point(xyz+3*n,k,holes,nholes,orbital_momenta,windows[0],windows[1],windows[2],windows[3],
+                isolated!=0,scalar_sum!=0,companion_rational4!=0,out+width*n,
+                boost_blend_radius,boost_blend_profile,false);
+    status[n]=s;
+  }
+  return 0;
+}
+
+extern "C" int hyperboloidal_hispid_sample_bowen_york(std::size_t count,const double*xyz,
+    double k,const HiSpID_Hole*holes,int nholes,const double*orbital_momenta,const double*windows,
+    int isolated,double*out,int*status){
+  if(!(k>0)||nholes<1||nholes>2)return -1;
+  #pragma omp parallel for schedule(static) num_threads(hyperboloidal_cpu_threads()) if(count >= 512)
+  for(std::size_t n=0;n<count;++n){
+    int s=point(xyz+3*n,k,holes,nholes,orbital_momenta,windows[0],windows[1],windows[2],windows[3],
+                isolated!=0,true,false,out+width*n,0.0,0,true);
     status[n]=s;
   }
   return 0;

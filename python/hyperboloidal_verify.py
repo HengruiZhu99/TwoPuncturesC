@@ -8,7 +8,12 @@ from __future__ import annotations
 
 import numpy as np
 from scipy.interpolate import BarycentricInterpolator
-from scipy.special import sph_harm
+try:
+    from scipy.special import sph_harm
+except ImportError:
+    from scipy.special import sph_harm_y as _sph_harm_y
+    def sph_harm(m, n, phi, theta):
+        return _sph_harm_y(n, m, theta, phi)
 from scipy.fft import dct
 
 

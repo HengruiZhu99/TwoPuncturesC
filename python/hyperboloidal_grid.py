@@ -17,7 +17,12 @@ from __future__ import annotations
 
 import numpy as np
 from numpy.polynomial.legendre import leggauss
-from scipy.special import sph_harm
+try:
+    from scipy.special import sph_harm
+except ImportError:
+    from scipy.special import sph_harm_y as _sph_harm_y
+    def sph_harm(m, n, phi, theta):
+        return _sph_harm_y(n, m, theta, phi)
 
 
 def _real_harmonics(lmax, theta, phi):

@@ -25,12 +25,21 @@ def binary_seed_data(configuration):
         return holes, momenta, orbit
     if not isinstance(control, dict):
         raise ValueError('seed_parameters must be a mapping')
-    unknown = set(control)-{'masses', 'dimensionless_spins', 'orbital_momenta'}
+    unknown = set(control)-{'masses', 'dimensionless_spins', 'spins', 'orbital_momenta'}
     if unknown:
         raise ValueError(f'unknown seed_parameters: {sorted(unknown)}')
+    if 'spins' in control and 'dimensionless_spins' in control:
+        raise ValueError('specify at most one of spins or dimensionless_spins in seed_parameters')
     masses = np.asarray(control.get('masses', [h.mass for h in holes]), dtype=float)
-    spins = np.asarray(control.get('dimensionless_spins',
-                       [np.asarray(h.spin)/h.mass**2 for h in holes]), dtype=float)
+    if 'spins' in control:
+        phys_spins = np.asarray(control['spins'], dtype=float)
+        if phys_spins.shape != (2, 3) or not np.all(np.isfinite(phys_spins)):
+            raise ValueError('require finite spins[2,3]')
+        spins = phys_spins / (masses[:, None] ** 2)
+    else:
+        spins = np.asarray(control.get('dimensionless_spins',
+                           [np.asarray(h.spin)/h.mass**2 for h in holes]), dtype=float)
+        phys_spins = (masses[:, None] ** 2) * spins
     momenta = np.asarray(control.get('orbital_momenta', momenta), dtype=float)
     if masses.shape != (2,) or spins.shape != (2, 3) or momenta.shape != (2, 3):
         raise ValueError('require masses[2], dimensionless_spins[2,3], orbital_momenta[2,3]')
@@ -38,8 +47,9 @@ def binary_seed_data(configuration):
         raise ValueError('seed_parameters must be finite')
     if np.any(masses <= 0) or np.any(np.linalg.norm(spins, axis=1) >= 1):
         raise ValueError('require positive seed masses and subextremal dimensionless spins')
-    holes = tuple(KerrHole(float(m), h.center, tuple(m*m*chi), (0., 0., 0.))
-                  for h, m, chi in zip(holes, masses, spins))
+    holes = tuple(KerrHole(float(m), h.center, tuple(S),
+                           tuple(p/np.sqrt(m*m+float(p@p))))
+                  for h, m, S, p in zip(holes, masses, phys_spins, momenta))
     reference_mass = orbit['total_rest_seed_mass']
     orbit = dict(orbit, reference_mass_scale=reference_mass,
         total_rest_seed_mass=float(np.sum(masses)),
@@ -64,7 +74,7 @@ def binary_seed_data(configuration):
     return holes, momenta, orbit
 
 
-def aligned_parameters(configuration, target_mass=1/6):
+def aligned_parameters(configuration, target_mass=0.5):
     """Dimensionless independent (mA/Mtarget,mB/Mtarget,chiAz,chiBz)."""
     holes, _, _ = binary_seed_data(configuration)
     if not np.isfinite(target_mass) or target_mass <= 0:
@@ -75,7 +85,7 @@ def aligned_parameters(configuration, target_mass=1/6):
     return np.r_[[h.mass/target_mass for h in holes], chi[:, 2]]
 
 
-def aligned_configuration(configuration, parameters, target_mass=1/6):
+def aligned_configuration(configuration, parameters, target_mass=0.5):
     """Change four seed inputs; retain physical positions and orbital momenta."""
     x = np.asarray(parameters, dtype=float)
     if x.shape != (4,) or not np.all(np.isfinite(x)) or target_mass <= 0:
@@ -158,7 +168,7 @@ class SafeguardedBroyden:
                     trust_radius=self.trust_radius, lower=self.lower.tolist(), upper=self.upper.tolist())
 
 
-def horizon_control_residual(report, target_mass=1/6, target_spin=.7,
+def horizon_control_residual(report, target_mass=0.5, target_spin=.7,
                              expansion_tolerance=1e-8, transverse_tolerance=1e-5):
     """Validate TWO complete measurements before making a control residual.
 
@@ -195,11 +205,10 @@ def horizon_control_residual(report, target_mass=1/6, target_spin=.7,
         spin_convention='built-in coordinate rotations about fixed puncture centers; not AKV')
 
 
-def fixed_reporting_units(mass_unit=1/3):
+def fixed_reporting_units(mass_unit=1.0):
     """Fixed units, never a renormalization by the current measured masses.
 
-    The original code's reference mass is 1/3. Expressing that fixed scale as
-    one changes numerical reporting units, not the physical binary or layer.
+    Native units use M_0 = 1, L = 3 M_0.
     """
     if not np.isfinite(mass_unit) or mass_unit <= 0:
         raise ValueError('positive finite fixed mass unit required')
@@ -209,9 +218,9 @@ def fixed_reporting_units(mass_unit=1/3):
         normalization='fixed reference mass; never the trial measured horizon-mass sum')
 
 
-def akv_horizon_control_residual(report, target_mass=1/6, target_spin=.7,
+def akv_horizon_control_residual(report, target_mass=0.5, target_spin=.7,
                                 expansion_tolerance=1e-8, axis_tolerance=1e-3,
-                                orientation=(0.,0.,1.), mass_unit=1/3):
+                                orientation=(0.,0.,1.), mass_unit=1.0):
     """Control the signed scalar AKV charge and its own Christodoulou mass.
 
     The embedded pole axis is monitored separately. It is not used to project

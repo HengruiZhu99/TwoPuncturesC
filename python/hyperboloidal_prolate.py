@@ -100,7 +100,7 @@ class ProlatePunctureGrid:
     def __init__(self, b, transverse_radius=.5, radial_points=24,
                  polar_points=32, mmax=6, azimuth_points=None,
                  radial_stretch=1., polar_stretch=0., focus_order=None,
-                 constrained_low_modes=False):
+                 constrained_low_modes=False, focus_denominator='raw'):
         if not np.isfinite(b) or b <= 0:
             raise ValueError("positive finite focal distance b required")
         if not np.isfinite(transverse_radius) or transverse_radius <= 0:
@@ -113,12 +113,15 @@ class ProlatePunctureGrid:
             raise ValueError("polar_stretch must be finite in [0,6]")
         if focus_order not in (None, 1):
             raise ValueError("focus_order must be None (legacy) or 1")
+        if focus_denominator not in ('raw', 'rational'):
+            raise ValueError("focus_denominator must be 'raw' or 'rational'")
         if not isinstance(constrained_low_modes, (bool, np.bool_)):
             raise ValueError("constrained_low_modes must be boolean")
         if constrained_low_modes and focus_order != 1:
             raise ValueError("constrained low modes require focus_order=1")
         self.constrained_low_modes = bool(constrained_low_modes)
         self.focus_order = focus_order
+        self.focus_denominator = focus_denominator
         self.radial_stretch, self.polar_stretch = float(radial_stretch), float(polar_stretch)
         self.b, self.transverse_radius = float(b), float(transverse_radius)
         self.major_radius = np.hypot(b, transverse_radius)
@@ -160,9 +163,13 @@ class ProlatePunctureGrid:
         self.mode_factors = np.sqrt(self.t[:, None, None]*(1-self.eta[None, :, None]**2))**np.array(self.exponents)[None, None, :]
         xi = (1+self.t)/(1-self.t)
         product = (xi[:, None]-self.eta[None, :])*(xi[:, None]+self.eta[None, :])
-        self.mode_factors /= product[:, :, None]**np.array(self.focus_powers)[None, None, :]
+        self.mode_factors /= self._eval_focus_denom(product)[:, :, None]**np.array(self.focus_powers)[None, None, :]
         self._initialize_focus_constraints()
         self._preconditioners = {}
+
+    def _eval_focus_denom(self, D):
+        """Bounded rational focus factor D/(1+D) prevents 1/D^(|m|-1) collapse at large m."""
+        return D/(1.+D) if self.focus_denominator == 'rational' else D
 
     def _initialize_focus_constraints(self):
         """Endpoint numerator conditions, with no smooth-puncture assumption.
@@ -358,8 +365,16 @@ class ProlatePunctureGrid:
             values.append(radius);gradients.append(normal)
             hessians.append((np.eye(3)-normal[:, :, None]*normal[:, None, :])/radius[:, None, None])
         a, b = values; da, db = gradients; ha, hb = hessians
-        return ((a*b)/self.b**2, (a[:, None]*db+b[:, None]*da)/self.b**2,
-                (a[:, None, None]*hb+b[:, None, None]*ha+da[:, :, None]*db[:, None, :]+db[:, :, None]*da[:, None, :])/self.b**2)
+        D = (a*b)/self.b**2
+        dD = (a[:, None]*db+b[:, None]*da)/self.b**2
+        ddD = (a[:, None, None]*hb+b[:, None, None]*ha+da[:, :, None]*db[:, None, :]+db[:, :, None]*da[:, None, :])/self.b**2
+        if self.focus_denominator == 'rational':
+            inv = 1./(1.+D)
+            f1 = inv*inv
+            f2 = -2.*f1*inv
+            return (D*inv, f1[:, None]*dD,
+                    f1[:, None, None]*ddD+f2[:, None, None]*dD[:, :, None]*dD[:, None, :])
+        return D, dD, ddD
 
     def _checked(self, coefficients):
         coefficients = np.asarray(coefficients, dtype=float)
@@ -492,7 +507,7 @@ class ProlatePunctureGrid:
         q = np.sqrt(self.tmax*(1-self.eta**2))
         basis = self.fourier[None, :, :]*q[:, None, None]**np.array(self.exponents)[None, None, :]
         product = ((1+self.tmax)/(1-self.tmax))**2-self.eta**2
-        basis /= product[:, None, None]**np.array(self.focus_powers)[None, None, :]
+        basis /= self._eval_focus_denom(product)[:, None, None]**np.array(self.focus_powers)[None, None, :]
         endpoint_values = np.einsum("jkm,jmc->jkc", basis, endpoint, optimize=False)
         return endpoint_values.reshape((len(self.outer_xyz),)+trailing)
 
@@ -534,10 +549,23 @@ class ProlatePunctureGrid:
             Bt, Be = (exponent+1)*(1-t)**2, -2*(exponent+1)*eta
             Dt = 4*xi[:, None]/(1-t)**2
             Dtt = 8/(1-t)**4+8*xi[:, None]/(1-t)**3
-            ft, fe = -power*Dt/product, 2*power*eta/product
-            ftt = power*(power+1)*(Dt/product)**2-power*Dtt/product
-            fee = power*(power+1)*(2*eta/product)**2+2*power/product
-            factor = product**(-power)
+            De = -2*eta
+            Dee = -2.
+            if self.focus_denominator == 'rational':
+                inv = 1./(1.+product)
+                f1 = inv*inv
+                f2 = -2.*f1*inv
+                D_eff = product*inv
+                Dt_eff = f1*Dt
+                Dtt_eff = f1*Dtt+f2*Dt*Dt
+                De_eff = f1*De
+                Dee_eff = f1*Dee+f2*De*De
+            else:
+                D_eff, Dt_eff, Dtt_eff, De_eff, Dee_eff = product, Dt, Dtt, De, Dee
+            ft, fe = -power*Dt_eff/D_eff, -power*De_eff/D_eff
+            ftt = power*(power+1)*(Dt_eff/D_eff)**2-power*Dtt_eff/D_eff
+            fee = power*(power+1)*(De_eff/D_eff)**2-power*Dee_eff/D_eff
+            factor = D_eff**(-power)
             new_scale = scale*factor
             operator = (sparse.diags(factor.reshape(-1))@operator
                         +sparse.diags((new_scale*2*At*ft).reshape(-1))@sparse.kron(dt,ie)
@@ -547,7 +575,7 @@ class ProlatePunctureGrid:
             row = (nt-1)*ne+j
             operator.rows[row] = list(np.arange(nt)*ne+j)
             outer_factor = (self.tmax*(1-self.eta[j]**2))**(.5*exponent)
-            outer_factor /= (((1+self.tmax)/(1-self.tmax))**2-self.eta[j]**2)**power
+            outer_factor /= self._eval_focus_denom(((1+self.tmax)/(1-self.tmax))**2-self.eta[j]**2)**power
             operator.data[row] = list(self.outer_weights*outer_factor)
         if order in self._focus_functionals:
             weights = self._focus_functionals[order]*self._focus_scales[order][:,None,None]

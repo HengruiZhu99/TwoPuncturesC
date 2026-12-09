@@ -19,14 +19,14 @@ class ReferenceTests(unittest.TestCase):
     def test_metadata_and_endpoint(self):
         ref = self.ref
         self.assertLess(abs(ref.r0-.6402906611935943), 2e-12)
-        self.assertLess(abs(ref.k-.10116863541976967), 2e-12)
+        self.assertLess(abs(ref.k-.10116863541976967/ref.L), 2e-12)
         self.assertLess(abs(ref.shape-23.06882490361945), 3e-8)
         self.assertLess(abs(ref.join_residual), 2e-12)
         f = ref.sample(np.array([0., ref.r0, .97, 1.]))
         self.assertTrue(np.isinf(f['phi'][0]))
         self.assertEqual(f['u'][0], ref.u0)
-        for key, value in [('phi',1),('dphi',0),('ddphi',0),('K',-3),('dK',0),
-                           ('q',0),('v',0),('chi',1),('lapse',1),('shift',-1)]:
+        for key, value in [('phi',1),('dphi',0),('ddphi',0),('K',-3/ref.L),('dK',0),
+                           ('q',0),('v',0),('chi',1),('lapse',1/ref.L),('shift',-1/ref.L)]:
             self.assertAlmostEqual(float(f[key][-1]), value, delta=2e-14)
         self.assertEqual(set(ref.free_data(np.array([.5,.9]))),
                          {'omega','domega','ddomega','K','dK'})

@@ -49,29 +49,31 @@ def _sample(sample, points):
     return result
 
 
-def _collar_defects(data, points):
-    o = (1-np.sum(points*points, axis=-1))/2
-    go = -points
+def _collar_defects(data, points, L=3.0):
+    ot = (1-np.sum(points*points, axis=-1))/2
+    got = -points
+    o = ot / L
+    go = got / L
     w, dw, ddw = (data[key] for key in
                   ('raw_scalar', 'raw_scalar_gradient', 'raw_scalar_hessian'))
-    phi = 1+o**3*w
-    dphi = o[:, None]**3*dw+3*(o*o*w)[:, None]*go
-    hphi = o[:, None, None]**3*ddw
-    hphi += 3*o[:, None, None]**2*(go[:, :, None]*dw[:, None, :]+dw[:, :, None]*go[:, None, :])
-    hphi += 6*(o*w)[:, None, None]*go[:, :, None]*go[:, None, :]
-    hphi -= 3*(o*o*w)[:, None, None]*np.eye(3)
+    phi = 1+ot**3*w
+    dphi = ot[:, None]**3*dw+3*(ot*ot*w)[:, None]*got
+    hphi = ot[:, None, None]**3*ddw
+    hphi += 3*ot[:, None, None]**2*(got[:, :, None]*dw[:, None, :]+dw[:, :, None]*got[:, None, :])
+    hphi += 6*(ot*w)[:, None, None]*got[:, :, None]*got[:, None, :]
+    hphi -= 3*(ot*ot*w)[:, None, None]*np.eye(3)
     return {name: float(np.max(abs(value))) for name, value in dict(
         h_flat=data['h']-np.eye(3), dh_flat=data['dh'], ddh_flat=data['ddh'],
-        K_constant=data['K']+3, dK_constant=data['grad_K'],
+        K_constant=data['K']+3.0/L, dK_constant=data['grad_K'],
         omega=data['omega']-o, grad_omega=data['grad_omega']-go,
-        hess_omega=data['hess_omega']+np.eye(3),
+        hess_omega=data['hess_omega']+np.eye(3)/L,
         phi_chart=data['phi']-phi, grad_phi_chart=data['grad_phi']-dphi,
         hess_phi_chart=data['hess_phi']-hphi).items()}
 
 
 def scri_bondi_charges(sample, ntheta=24, nphi=None, *,
                        collar_radii=(.98, .99), frame=FRAME,
-                       applicability_tolerance=2e-10, return_samples=False):
+                       applicability_tolerance=2e-10, return_samples=False, L=None):
     """Compute E, P, rest mass, and rotation J on the prescribed initial cut.
 
     The caller declares the round-cut Cartesian Bondi frame. Sample checks
@@ -88,19 +90,24 @@ def scri_bondi_charges(sample, ntheta=24, nphi=None, *,
     radii = np.asarray(collar_radii, dtype=float)
     if radii.ndim != 1 or not len(radii) or np.any(~np.isfinite(radii)) or np.any((radii <= 0) | (radii >= 1)):
         raise ValueError('one or more collar radii strictly between zero and one required')
+    if L is None:
+        ref = getattr(sample, 'reference', None)
+        L = float(getattr(ref, 'L', 3.0))
+    else:
+        L = float(L)
     n, weights = sphere_quadrature(ntheta, nphi)
     boundary = _sample(sample, n)
-    defects = _collar_defects(boundary, n)
+    defects = _collar_defects(boundary, n, L=L)
     for radius in radii:
-        local = _collar_defects(_sample(sample, radius*n), radius*n)
+        local = _collar_defects(_sample(sample, radius*n), radius*n, L=L)
         defects = {key: max(defects[key], local[key]) for key in defects}
     if max(defects.values()) > applicability_tolerance:
         bad = {key: value for key, value in defects.items() if value > applicability_tolerance}
-        raise ValueError(f'flat K=-3 unit-scri collar/chart prerequisites failed: {bad}')
+        raise ValueError(f'flat K={-3.0/L} unit-scri collar/chart prerequisites failed: {bad}')
     A, w = boundary['Ahat'], boundary['raw_scalar']
     radial_A = np.einsum('nij,nj->ni', A, n)
     q = np.einsum('ni,ni->n', n, radial_A)
-    aspect = 8*w+.5*q
+    aspect = 8.0*L*w + (0.5/L)*q
     normalized = weights/(4*np.pi)
     energy = float(np.sum(normalized*aspect))
     momentum = np.einsum('n,n,ni->i', normalized, aspect, n)
@@ -110,7 +117,7 @@ def scri_bondi_charges(sample, ntheta=24, nphi=None, *,
     trace = np.trace(A, axis1=-2, axis2=-1)
     symmetry = A-A.swapaxes(-2, -1)
     result = dict(
-        frame=frame, cut_radius=1., K_scri=-3., ntheta=int(ntheta),
+        frame=frame, cut_radius=1., K_scri=-3.0/L, curvature_radius=L, ntheta=int(ntheta),
         nphi=int(2*ntheta+1 if nphi is None else nphi),
         energy=energy, momentum=momentum.tolist(),
         momentum_norm=float(np.linalg.norm(momentum)),
