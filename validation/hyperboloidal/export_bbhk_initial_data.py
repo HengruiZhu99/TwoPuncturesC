@@ -29,12 +29,31 @@ COORDS_MAGIC = b'BBHK_XYZ'
 FIELDS_MAGIC = b'BBHK_HYP'
 
 
+def smooth_cinf_step(z):
+    """Formally C^infinity compactly supported transition from 0 (z<=0) to 1 (z>=1)."""
+    z = np.asarray(z, dtype=np.float64)
+    out = np.zeros_like(z)
+    out[z >= 1.0] = 1.0
+    m = (z > 0.0) & (z < 1.0)
+    if np.any(m):
+        zm = z[m]
+        a = np.exp(-1.0 / zm)
+        b = np.exp(-1.0 / (1.0 - zm))
+        out[m] = a / (a + b)
+    return out
+
+
 def evaluate_bbhk_fields(sampler, points, gauge='precollapsed-core', gauge_window=(0.45, 0.60),
-                         gauge_begin_fraction=0.25):
+                         gauge_begin_fraction=0.25, smooth_cinf=False, com_offset=None):
     """Evaluate the 24 bbhk (native M0=1, L=3) evolution fields at Cartesian compact points (..., 3)."""
     pts = np.asarray(points, dtype=float)
     if pts.shape[-1:] != (3,):
         raise ValueError('points must have shape (..., 3)')
+    if com_offset is not None:
+        off = np.asarray(com_offset, dtype=float)
+        if off.shape != (3,):
+            raise ValueError('com_offset must have shape (3,)')
+        pts = pts + off
     r = np.linalg.norm(pts, axis=-1)
     if np.any(~np.isfinite(r)) or np.any(r > 1.0 + 2e-14):
         raise ValueError('points lie outside compact unit ball')
@@ -55,7 +74,8 @@ def evaluate_bbhk_fields(sampler, points, gauge='precollapsed-core', gauge_windo
 
     if gauge == 'precollapsed-core':
         lo, hi = gauge_window
-        F = 1.0 - betainc(7, 7, np.clip((r - lo) / (hi - lo), 0.0, 1.0))
+        z = np.clip((r - lo) / (hi - lo), 0.0, 1.0)
+        F = 1.0 - (smooth_cinf_step(z) if smooth_cinf else betainc(7, 7, z))
         central = np.asarray(data['omega'])**2 / (ref.k * np.asarray(data['phi'])**2)
         alpha = alpha + F * (central - alpha)
     elif gauge != 'native':
@@ -78,7 +98,8 @@ def evaluate_bbhk_fields(sampler, points, gauge='precollapsed-core', gauge_windo
 
 
 def export_binary_table(archive_path, coords_in, fields_out, gauge='precollapsed-core',
-                        chunk_size=32768, gauge_begin_fraction=0.25):
+                        chunk_size=32768, gauge_begin_fraction=0.25, smooth_cinf=False,
+                        com_offset=None):
     raw_bytes = Path(coords_in).read_bytes()
     header_size = struct.calcsize('<8sIIQ')
     magic, version, _reserved, n_points = struct.unpack('<8sIIQ', raw_bytes[:header_size])
@@ -101,7 +122,8 @@ def export_binary_table(archive_path, coords_in, fields_out, gauge='precollapsed
     for start in range(0, n_points, chunk_size):
         stop = min(start + chunk_size, n_points)
         out_arr[start:stop] = evaluate_bbhk_fields(
-            sampler, pts[start:stop], gauge=gauge, gauge_begin_fraction=gauge_begin_fraction)
+            sampler, pts[start:stop], gauge=gauge, gauge_begin_fraction=gauge_begin_fraction,
+            smooth_cinf=smooth_cinf, com_offset=com_offset)
     elapsed = time.monotonic() - t0
 
     header = struct.pack('<8sIIQddd32s', FIELDS_MAGIC, 1, N_FIELDS, n_points,
@@ -242,15 +264,24 @@ def main():
     parser.add_argument('--fields-out', type=Path)
     parser.add_argument('--gauge', choices=('precollapsed-core', 'native'), default='precollapsed-core')
     parser.add_argument('--gauge-begin-fraction', type=float, default=0.25)
+    parser.add_argument('--smooth-cinf', action='store_true',
+                        help='Use formally C^infinity compact transition instead of betainc(7,7)')
+    parser.add_argument('--com-offset', type=str, default=None,
+                        help='Optional comma-separated x,y,z compact-coordinate COM shift')
     parser.add_argument('--verify-bbhk-units', action='store_true')
     args = parser.parse_args()
+
+    com_off = None
+    if args.com_offset is not None:
+        com_off = [float(x) for x in args.com_offset.split(',')]
 
     if args.verify_bbhk_units:
         verify_bbhk_units(args.archive)
     elif args.coords_in and args.fields_out:
         res = export_binary_table(
             args.archive, args.coords_in, args.fields_out,
-            gauge=args.gauge, gauge_begin_fraction=args.gauge_begin_fraction)
+            gauge=args.gauge, gauge_begin_fraction=args.gauge_begin_fraction,
+            smooth_cinf=args.smooth_cinf, com_offset=com_off)
         print(json.dumps(res, indent=2))
     else:
         parser.error('specify either --verify-bbhk-units or both --coords-in and --fields-out')
