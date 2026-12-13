@@ -224,10 +224,14 @@ def run(configuration, output, library, tolerance=1e-8, max_newton=20, max_krylo
         for number, handler in old_signals.items():
             signal.signal(number, handler)
     core, shell = problem.unpack(solution)
-    np.savez_compressed(output/'solution.npz', solution=solution, initial=initial,
+    archive_name = 'solution.npz' if status == 'converged' else 'last_iterate.npz'
+    archive_path = output / archive_name
+    np.savez_compressed(archive_path, solution=solution, initial=initial,
         core_coefficients=core, shell_coefficients=shell, configuration=json.dumps(config))
+    archive_sha256 = hashlib.sha256(archive_path.read_bytes()).hexdigest()
     residual, fields = problem.residual(solution, return_fields=True)
-    metadata.update(status=status, seconds=time.monotonic()-started, history=final_history,
+    metadata.update(status=status, archive_file=archive_name, archive_sha256=archive_sha256,
+        seconds=time.monotonic()-started, history=final_history,
         physical_residuals=problem.physical_residual_norms(solution, fields),
         native_weighted_linf=float(np.max(abs(residual))),
         minimum_phi=float(min(np.min(fields['cf']['phi']), np.min(fields['sf']['phi']))))

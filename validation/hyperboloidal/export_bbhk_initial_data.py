@@ -53,7 +53,12 @@ def evaluate_bbhk_fields(sampler, points, gauge='precollapsed-core', gauge_windo
         off = np.asarray(com_offset, dtype=float)
         if off.shape != (3,):
             raise ValueError('com_offset must have shape (3,)')
-        pts = pts + off
+        if np.linalg.norm(off) > 0.0:
+            raise ValueError(
+                'Nonzero --com-offset is unsupported in rigid coordinate export: shifting '
+                'compact coordinates breaks the r=1 scri+ boundary and Omega(|x|) map. '
+                'Solve the initial data with shifted puncture centers instead.'
+            )
     r = np.linalg.norm(pts, axis=-1)
     if np.any(~np.isfinite(r)) or np.any(r > 1.0 + 2e-14):
         raise ValueError('points lie outside compact unit ball')
@@ -97,9 +102,50 @@ def evaluate_bbhk_fields(sampler, points, gauge='precollapsed-core', gauge_windo
     return out
 
 
+def verify_archive_convergence(archive_path):
+    """Require a converged sibling report.json whose archive_sha256 matches archive_path."""
+    resolved = Path(archive_path).resolve()
+    if resolved.name == 'last_iterate.npz':
+        raise ValueError(
+            f'Refusing to export failed-solve archive {resolved} (last_iterate.npz). '
+            'Pass --allow-unverified-archive only for diagnostic inspection.'
+        )
+    report_path = resolved.parent / 'report.json'
+    if not report_path.is_file():
+        raise ValueError(
+            f'Missing sibling report.json next to {resolved}; cannot verify solve convergence. '
+            'Pass --allow-unverified-archive only for diagnostic inspection.'
+        )
+    report = json.loads(report_path.read_text())
+    status = report.get('status')
+    if status != 'converged':
+        raise ValueError(
+            f'Archive {resolved} has report.json status={status!r} (failure={report.get("failure")!r}); '
+            'refusing to export non-converged initial data.'
+        )
+    expected_name = report.get('archive_file', 'solution.npz')
+    if resolved.name != expected_name:
+        raise ValueError(
+            f'Archive filename mismatch: {resolved.name!r} != report archive_file {expected_name!r}'
+        )
+    expected_sha = report.get('archive_sha256')
+    if not expected_sha:
+        raise ValueError(
+            f'report.json next to {resolved} lacks archive_sha256 digest; cannot certify archive provenance.'
+        )
+    actual_sha = hashlib.sha256(resolved.read_bytes()).hexdigest()
+    if actual_sha != expected_sha:
+        raise ValueError(
+            f'Archive SHA-256 mismatch for {resolved}: actual={actual_sha} != report={expected_sha}'
+        )
+    return report
+
+
 def export_binary_table(archive_path, coords_in, fields_out, gauge='precollapsed-core',
                         chunk_size=32768, gauge_begin_fraction=0.25, smooth_cinf=False,
-                        com_offset=None):
+                        com_offset=None, allow_unverified_archive=False):
+    if not allow_unverified_archive:
+        verify_archive_convergence(archive_path)
     raw_bytes = Path(coords_in).read_bytes()
     header_size = struct.calcsize('<8sIIQ')
     magic, version, _reserved, n_points = struct.unpack('<8sIIQ', raw_bytes[:header_size])
@@ -268,6 +314,8 @@ def main():
                         help='Use formally C^infinity compact transition instead of betainc(7,7)')
     parser.add_argument('--com-offset', type=str, default=None,
                         help='Optional comma-separated x,y,z compact-coordinate COM shift')
+    parser.add_argument('--allow-unverified-archive', action='store_true',
+                        help='Diagnostic override: allow exporting failed or unverified archives')
     parser.add_argument('--verify-bbhk-units', action='store_true')
     args = parser.parse_args()
 
@@ -281,7 +329,8 @@ def main():
         res = export_binary_table(
             args.archive, args.coords_in, args.fields_out,
             gauge=args.gauge, gauge_begin_fraction=args.gauge_begin_fraction,
-            smooth_cinf=args.smooth_cinf, com_offset=com_off)
+            smooth_cinf=args.smooth_cinf, com_offset=com_off,
+            allow_unverified_archive=args.allow_unverified_archive)
         print(json.dumps(res, indent=2))
     else:
         parser.error('specify either --verify-bbhk-units or both --coords-in and --fields-out')
