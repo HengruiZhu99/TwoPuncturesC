@@ -378,6 +378,41 @@ class GeneralTargetingTests(unittest.TestCase):
         gt[:, tj, ti] += fields[:, 1:7] - (fields[:, 1:7] * (ti == tj))
         np.testing.assert_allclose(np.linalg.det(gt), 1.0, atol=1e-13)
 
+    def test_prolate_outer_radius_bound_rejects_scri_crossing_core(self):
+        from hyperboloidal_binary_solver import BinaryCTTRepresentation, build_binary_problem
+        from hyperboloidal_grid import SphericalChebyshevGrid
+        from hyperboloidal_prolate import ProlatePunctureGrid
+
+        # Uncentered open-collocation counterexample: sampled nodes stay < 1.0 while tip hits hypot(0.4, 0.92) > 1.0
+        core = ProlatePunctureGrid(0.4, transverse_radius=0.92, radial_points=6, polar_points=4, mmax=2)
+        expected_max = float(np.hypot(0.4, 0.92))
+        self.assertGreater(expected_max, 1.0)
+        self.assertAlmostEqual(core.max_outer_radius, expected_max, places=14)
+        self.assertGreater(core.max_outer_radius, 1.0)
+        sampled_max = float(np.max(np.linalg.norm(core.outer_xyz, axis=1)))
+        self.assertLess(sampled_max, 1.0)
+        exterior = SphericalChebyshevGrid(radial_bounds=[0.45, 0.97, 1.0], radial_points=4, lmax=2)
+        with self.assertRaisesRegex(ValueError, 'overlap'):
+            BinaryCTTRepresentation(core, exterior, free_data=None)
+        cfg = dict(
+            binary=dict(m1=0.5, m2=0.5, separation_over_mass=12.0,
+                        dimensionless_spins=[[0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]),
+            core=dict(radial_points=6, polar_points=4, mmax=2, transverse_radius=0.99),
+        )
+        with self.assertRaisesRegex(ValueError, 'overlap'):
+            build_binary_problem(cfg, sampling_only=True)
+
+        # Translated spheroid crossing scri via center offset
+        core_tr = ProlatePunctureGrid(
+            0.4, transverse_radius=0.85, radial_points=6, polar_points=4, mmax=2,
+            center=np.array([0.08, 0.0, 0.0]),
+        )
+        expected_tr_max = float(np.hypot(0.4, 0.85) + 0.08)
+        self.assertGreater(expected_tr_max, 1.0)
+        self.assertAlmostEqual(core_tr.max_outer_radius, expected_tr_max, places=14)
+        with self.assertRaisesRegex(ValueError, 'overlap'):
+            BinaryCTTRepresentation(core_tr, exterior, free_data=None)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -173,9 +173,9 @@ class ProlatePunctureGrid:
         self.xyz = self._forward(tt, ee, pp).reshape(-1, 3)
         ee, pp = np.meshgrid(self.eta, self.phi, indexing="ij")
         self.outer_xyz = self._forward(self.tmax, ee, pp).reshape(-1, 3)
-        outer_r = np.linalg.norm(self.outer_xyz, axis=1)
-        self.min_outer_radius = float(np.min(outer_r))
-        self.max_outer_radius = float(np.max(outer_r))
+        center_norm = float(np.linalg.norm(self.center))
+        self.min_outer_radius = max(0.0, float(self.transverse_radius - center_norm))
+        self.max_outer_radius = float(self.major_radius + center_norm)
         self.outer_weights = _interpolation(self.radial_coordinate, self.tw, [1.])[0]
         self._coordinates = self._coordinate_jets(self.xyz)
         self._basis = self._basis_jets(self.xyz, self._coordinates)
