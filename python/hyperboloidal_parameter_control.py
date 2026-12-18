@@ -78,6 +78,12 @@ def binary_seed_data(configuration):
                            tuple(p/np.sqrt(m*m+float(p@p))))
                   for c, m, S, p in zip(custom_centers, masses, phys_spins, momenta))
     reference_mass = orbit['total_rest_seed_mass']
+    actual_sep = float(np.linalg.norm(custom_centers[0] - custom_centers[1]))
+    ref_sep = float(orbit['separation'])
+    centers_changed = ('centers' in control) or (abs(actual_sep - ref_sep) > 1.0e-12)
+    param_note = ('independent seed parameters including custom centers; layer and slicing unchanged'
+                  if centers_changed else
+                  'independent seed parameters; reference positions, layer and slicing unchanged')
     orbit = dict(orbit, reference_mass_scale=reference_mass,
         total_rest_seed_mass=float(np.sum(masses)),
         seed_masses=masses.tolist(), seed_dimensionless_spins=spins.tolist(),
@@ -85,7 +91,7 @@ def binary_seed_data(configuration):
         input_orbital_angular_momentum_vector=np.sum(
             np.cross(np.array([h.center for h in holes]), momenta), axis=0).tolist(),
         input_spin_angular_momentum_vector=np.sum(np.array([h.spin for h in holes]), axis=0).tolist(),
-        parameter_control='independent seed parameters; reference positions, layer and slicing unchanged',
+        parameter_control=param_note,
         calibration='measured charges and controller acceptance are recorded separately')
     if 'chi_seed' in orbit:
         orbit['pn_reference_chi'] = orbit.pop('chi_seed')
@@ -100,8 +106,16 @@ def binary_seed_data(configuration):
         orbit['pn_reference_velocity'] = orbit.pop('velocity')
     elif 'velocities' in orbit:
         orbit['pn_reference_velocities'] = orbit.pop('velocities')
-    orbit['separation_over_reference_mass'] = orbit.pop('separation_over_mass')
-    orbit['separation_over_seed_mass_sum'] = orbit['separation']/float(np.sum(masses))
+    if centers_changed:
+        orbit['pn_reference_separation'] = ref_sep
+        orbit['pn_reference_separation_over_mass'] = float(orbit.pop('separation_over_mass'))
+        orbit['separation'] = actual_sep
+        orbit['seed_centers'] = custom_centers.tolist()
+        orbit['separation_over_reference_mass'] = actual_sep / float(reference_mass)
+        orbit['separation_over_seed_mass_sum'] = actual_sep / float(np.sum(masses))
+    else:
+        orbit['separation_over_reference_mass'] = orbit.pop('separation_over_mass')
+        orbit['separation_over_seed_mass_sum'] = orbit['separation']/float(np.sum(masses))
     orbit['pn_reference_radial_momentum'] = orbit.pop('radial_momentum')
     orbit['pn_reference_tangential_momentum'] = orbit.pop('tangential_momentum')
     # Historical scalar labels refer to z components; retain their meaning.
@@ -130,9 +144,13 @@ def aligned_configuration(configuration, parameters, target_mass=0.5):
         raise ValueError('four finite aligned parameters and positive mass required')
     _, momenta, _ = binary_seed_data(configuration)
     out = deepcopy(configuration)
-    out['seed_parameters'] = dict(masses=(target_mass*x[:2]).tolist(),
+    seed_params = dict(masses=(target_mass*x[:2]).tolist(),
         dimensionless_spins=[[0., 0., float(s)] for s in x[2:]],
         orbital_momenta=momenta.tolist())
+    prev_control = configuration.get('seed_parameters')
+    if isinstance(prev_control, dict) and 'centers' in prev_control:
+        seed_params['centers'] = deepcopy(prev_control['centers'])
+    out['seed_parameters'] = seed_params
     binary_seed_data(out)  # validate before a nonlinear solve is dispatched
     return out
 
@@ -334,11 +352,15 @@ def general_spin_configuration(configuration, parameters, target_mass=0.5):
         raise ValueError('eight finite general parameters and positive target mass required')
     _, momenta, _ = binary_seed_data(configuration)
     out = deepcopy(configuration)
-    out['seed_parameters'] = dict(
+    seed_params = dict(
         masses=(target_mass * x[:2]).tolist(),
         dimensionless_spins=x[2:8].reshape(2, 3).tolist(),
         orbital_momenta=momenta.tolist(),
     )
+    prev_control = configuration.get('seed_parameters')
+    if isinstance(prev_control, dict) and 'centers' in prev_control:
+        seed_params['centers'] = deepcopy(prev_control['centers'])
+    out['seed_parameters'] = seed_params
     binary_seed_data(out)
     return out
 
@@ -462,7 +484,10 @@ def fit_eccentricity_correction(times, separations, D0, omega_r, mu=None):
     tau = (t - t_mid) / t_half
     design = np.column_stack((np.ones_like(tau), tau, tau * tau,
                               np.cos(omega_r * t), np.sin(omega_r * t)))
-    coeffs, _, _, _ = np.linalg.lstsq(design, d, rcond=None)
+    coeffs, _, rank, singular = np.linalg.lstsq(design, d, rcond=None)
+    if (rank < design.shape[1] or singular.size < design.shape[1] or
+            singular[0] == 0.0 or singular[-1] <= 1.0e-10 * singular[0]):
+        raise ValueError('eccentricity fit design matrix is rank deficient or ill-conditioned')
     # Map polynomial basis in tau = (t - t_mid) / t_half back to c0 + c1*t + c2*t^2.
     a0, a1, a2 = float(coeffs[0]), float(coeffs[1]), float(coeffs[2])
     c2 = a2 / (t_half * t_half)

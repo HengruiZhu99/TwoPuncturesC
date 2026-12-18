@@ -100,11 +100,21 @@ class ProlatePunctureGrid:
     def __init__(self, b, transverse_radius=.5, radial_points=24,
                  polar_points=32, mmax=6, azimuth_points=None,
                  radial_stretch=1., polar_stretch=0., focus_order=None,
-                 constrained_low_modes=False, focus_denominator='raw'):
+                 constrained_low_modes=False, focus_denominator='raw',
+                 center=(0.0, 0.0, 0.0), frame=None):
         if not np.isfinite(b) or b <= 0:
             raise ValueError("positive finite focal distance b required")
         if not np.isfinite(transverse_radius) or transverse_radius <= 0:
             raise ValueError("positive finite transverse radius required")
+        center_arr = np.asarray(center, dtype=float)
+        if center_arr.shape != (3,) or not np.all(np.isfinite(center_arr)):
+            raise ValueError("center must be a finite 3-vector")
+        frame_arr = np.eye(3, dtype=float) if frame is None else np.asarray(frame, dtype=float)
+        if frame_arr.shape != (3, 3) or not np.all(np.isfinite(frame_arr)):
+            raise ValueError("frame must be a finite 3x3 orthogonal matrix")
+        if (np.max(np.abs(frame_arr.T @ frame_arr - np.eye(3))) >= 1.0e-12 or
+                abs(float(np.linalg.det(frame_arr)) - 1.0) >= 1.0e-12):
+            raise ValueError("frame must be a proper orthogonal 3x3 matrix")
         if not isinstance(mmax, (int, np.integer)) or mmax < 0:
             raise ValueError("mmax must be a nonnegative integer")
         if not np.isfinite(radial_stretch) or radial_stretch <= 0:
@@ -124,6 +134,12 @@ class ProlatePunctureGrid:
         self.focus_denominator = focus_denominator
         self.radial_stretch, self.polar_stretch = float(radial_stretch), float(polar_stretch)
         self.b, self.transverse_radius = float(b), float(transverse_radius)
+        self.center = center_arr.copy()
+        self.frame = frame_arr.copy()
+        self._is_canonical = bool(np.all(self.center == 0.0) and np.array_equal(self.frame, np.eye(3)))
+        self.foci = np.vstack((self.center + self.b * self.frame[:, 0],
+                               self.center - self.b * self.frame[:, 0]))
+        self.inner_safe_radius = self.transverse_radius - float(np.linalg.norm(self.center))
         self.major_radius = np.hypot(b, transverse_radius)
         xi_outer = self.major_radius/self.b
         self.tmax = (xi_outer-1)/(xi_outer+1)
@@ -157,6 +173,9 @@ class ProlatePunctureGrid:
         self.xyz = self._forward(tt, ee, pp).reshape(-1, 3)
         ee, pp = np.meshgrid(self.eta, self.phi, indexing="ij")
         self.outer_xyz = self._forward(self.tmax, ee, pp).reshape(-1, 3)
+        outer_r = np.linalg.norm(self.outer_xyz, axis=1)
+        self.min_outer_radius = float(np.min(outer_r))
+        self.max_outer_radius = float(np.max(outer_r))
         self.outer_weights = _interpolation(self.radial_coordinate, self.tw, [1.])[0]
         self._coordinates = self._coordinate_jets(self.xyz)
         self._basis = self._basis_jets(self.xyz, self._coordinates)
@@ -261,13 +280,16 @@ class ProlatePunctureGrid:
     def _forward(self, t, eta, phi):
         xi = (1+t)/(1-t)
         rho = 2*self.b*np.sqrt(t)*np.sqrt(1-eta**2)/(1-t)
-        return np.stack(np.broadcast_arrays(self.b*xi*eta, rho*np.cos(phi), rho*np.sin(phi)), axis=-1)
+        local = np.stack(np.broadcast_arrays(self.b*xi*eta, rho*np.cos(phi), rho*np.sin(phi)), axis=-1)
+        if self._is_canonical:
+            return local
+        return self.center + local @ self.frame.T
 
     def _coordinate_jets(self, xyz):
         xyz = np.asarray(xyz, dtype=float).reshape(-1, 3)
         distance, gradient, hessian = [], [], []
-        for center in (self.b, -self.b):
-            delta = xyz-np.array([center, 0., 0.])
+        for focus in self.foci:
+            delta = xyz - focus
             radius = np.linalg.norm(delta, axis=1)
             if np.any(radius == 0):
                 raise ValueError("Cartesian jets are undefined at a puncture focus")
@@ -311,8 +333,9 @@ class ProlatePunctureGrid:
         t, ts, tss = self._radial_map(s)
         gt = ts[:, None]*gs
         ht = ts[:, None, None]*hs+tss[:, None, None]*gs[:, :, None]*gs[:, None, :]
-        z = xyz[:, 1]+1j*xyz[:, 2]
-        ez = np.array([0., 1., 1j])
+        xyz_loc = xyz if self._is_canonical else (xyz - self.center) @ self.frame
+        z = xyz_loc[:, 1]+1j*xyz_loc[:, 2]
+        ez = self.frame[:, 1]+1j*self.frame[:, 2]
         value = np.ones((len(xyz), self.nm))
         grad = np.zeros((len(xyz), self.nm, 3))
         hess = np.zeros((len(xyz), self.nm, 3, 3))
@@ -356,8 +379,8 @@ class ProlatePunctureGrid:
     def _focus_product_jets(self, xyz):
         """D=r_plus*r_minus/b^2 and analytic Cartesian jets, no subtraction."""
         values, gradients, hessians = [], [], []
-        for center in (self.b, -self.b):
-            displacement = xyz-np.array([center, 0., 0.])
+        for focus in self.foci:
+            displacement = xyz - focus
             radius = np.linalg.norm(displacement, axis=-1)
             if np.any(radius == 0):
                 raise ValueError("focus factors are undefined exactly at a puncture")

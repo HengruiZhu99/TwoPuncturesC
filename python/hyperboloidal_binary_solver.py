@@ -39,18 +39,34 @@ def build_binary_problem(configuration, sampling_only=False):
         core_free = HiSpIDHyperboloidalFreeData(holes=holes, reference=free.reference,
             orbital_source=orbital_source, orbital_momenta=free_momenta, **settings)
         core_free.orbit = orbit
-    b = abs(holes[0].center[0])*free.k
+    f0 = np.asarray(holes[0].center, dtype=float) * free.k
+    f1 = np.asarray(holes[1].center, dtype=float) * free.k
+    sep = f0 - f1
+    sep_norm = float(np.linalg.norm(sep))
+    if not np.isfinite(sep_norm) or sep_norm <= 0.0:
+        raise ValueError('binary puncture centers must be distinct and finite')
+    b = 0.5 * sep_norm
+    center = 0.5 * (f0 + f1)
+    e_x = sep / sep_norm
+    if np.allclose(e_x, [1.0, 0.0, 0.0], atol=1.0e-15) and np.allclose(center, 0.0, atol=1.0e-15):
+        frame = np.eye(3, dtype=float)
+    else:
+        ref = np.array([0.0, 0.0, 1.0]) if abs(e_x[2]) < 0.9 else np.array([0.0, 1.0, 0.0])
+        e_y = np.cross(ref, e_x)
+        e_y /= np.linalg.norm(e_y)
+        e_z = np.cross(e_x, e_y)
+        frame = np.column_stack((e_x, e_y, e_z))
     core_config = dict(configuration.get('core', {}))
     low_mode_fields = core_config.pop('low_mode_fields', 'all')
     if low_mode_fields not in ('all', 'vector'):
         raise ValueError('low_mode_fields must be all or vector')
-    core = ProlatePunctureGrid(b, **core_config)
+    core = ProlatePunctureGrid(b, center=center, frame=frame, **core_config)
     if low_mode_fields == 'vector':
         if not core.constrained_low_modes:
             raise ValueError('vector-only low modes require constrained_low_modes=true')
         from hyperboloidal_binary_core import ComponentwiseProlateGrid
         scalar_config = dict(core_config, constrained_low_modes=False)
-        scalar = ProlatePunctureGrid(b, **scalar_config)
+        scalar = ProlatePunctureGrid(b, center=center, frame=frame, **scalar_config)
         core = ComponentwiseProlateGrid(scalar, core)
     shell_config = dict(configuration.get('shell', {}))
     shell_config.setdefault('radial_bounds', [.4, .45, .60, free.reference.r0,
@@ -102,8 +118,15 @@ class BinaryCTTRepresentation:
         self.core, self.exterior, self.free_data = core, exterior, free_data
         self.core_free_data = free_data if core_free_data is None else core_free_data
         self.shell = SphericalPatch(exterior)
-        if not core.b < exterior.r[0] < core.transverse_radius or exterior.r[-1] != 1:
-            raise ValueError('outer shell and finite prolate patch must strictly overlap')
+        foci_r_max = float(np.max(np.linalg.norm(core.foci, axis=1)))
+        outer_r_max = float(core.max_outer_radius)
+        if (not foci_r_max < exterior.r[0] < core.inner_safe_radius or
+                not outer_r_max < exterior.r[-1] or exterior.r[-1] != 1):
+            raise ValueError(
+                'outer shell and finite prolate patch must strictly overlap '
+                f'(foci_r_max={foci_r_max:.6g}, shell_r0={exterior.r[0]:.6g}, '
+                f'inner_safe_radius={core.inner_safe_radius:.6g}, outer_r_max={outer_r_max:.6g})'
+            )
         if len(exterior.domains) < 2 or exterior.radial_bounds[-2] != .97:
             raise ValueError('use the exact native CMC outer domain [.97,1]')
         self.core_shape = core.coefficient_shape+(4,)

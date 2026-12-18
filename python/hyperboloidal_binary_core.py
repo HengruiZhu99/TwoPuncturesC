@@ -23,6 +23,7 @@ class ComponentwiseProlateGrid:
     constrained_low_modes = True
     constrained_components = (1, 2, 3)
     _shared = frozenset(('b','transverse_radius','major_radius','tmax',
+        'center','frame','foci','inner_safe_radius','min_outer_radius','max_outer_radius',
         'radial_stretch','polar_stretch','radial_coordinate','polar_coordinate',
         'tw','ew','Ds','Dss','Dz','Dzz','Dt','Dtt','De','Dee','t','eta',
         'modes','exponents','focus_order','focus_denominator','focus_powers','nphi','nm','phi','fourier',
@@ -41,7 +42,7 @@ class ComponentwiseProlateGrid:
             if getattr(scalar, name) != getattr(vector, name):
                 raise ValueError(f'component grids differ in {name}')
         for name in ('radial_coordinate','polar_coordinate','t','eta','phi',
-                     'Ds','Dss','Dz','Dzz','xyz','outer_xyz'):
+                     'Ds','Dss','Dz','Dzz','xyz','outer_xyz','center','frame'):
             if not np.array_equal(getattr(scalar, name), getattr(vector, name)):
                 raise ValueError(f'component grids differ in {name}')
         self.scalar, self.vector = scalar, vector

@@ -35,7 +35,8 @@ class BinaryCTTSampler:
         self.core_coefficients, self.shell_coefficients = (np.array(a, copy=True) for a in problem.unpack(state))
         self._core_partials = self.core.coefficient_partials(self.core_coefficients)
         self.switch_radius = float(switch_radius)
-        if not self.exterior.r[0] < self.switch_radius < self.core.transverse_radius:
+        safe_r = getattr(self.core, 'inner_safe_radius', self.core.transverse_radius)
+        if not self.exterior.r[0] < self.switch_radius < safe_r:
             raise ValueError('switch radius must lie strictly within the overlap')
         if not isinstance(chunk_size, (int, np.integer)) or chunk_size <= 0:
             raise ValueError('positive integer chunk_size required')
@@ -44,7 +45,7 @@ class BinaryCTTSampler:
         if blend_radii is not None:
             bounds = np.asarray(blend_radii, dtype=float)
             if (bounds.shape != (2,) or not np.all(np.isfinite(bounds)) or
-                    not self.exterior.r[0] < bounds[0] < bounds[1] < self.core.transverse_radius):
+                    not self.exterior.r[0] < bounds[0] < bounds[1] < safe_r):
                 raise ValueError('blend_radii must increase strictly inside the overlap')
             if bounds[1] >= self.exterior.radial_bounds[-2]:
                 raise ValueError('blend must lie inside the regular scalar chart')

@@ -12,6 +12,8 @@ from hyperboloidal_hispid import (
 )
 from hyperboloidal_parameter_control import (
     VectorNormSafeguardedBroyden,
+    aligned_configuration,
+    aligned_parameters,
     binary_seed_data,
     fit_eccentricity_correction,
     general_horizon_control_residual,
@@ -260,6 +262,121 @@ class GeneralTargetingTests(unittest.TestCase):
         ts_bad, rs_bad = integrate_r(Pt0 - fit0['delta_Pt'], Pr0 - fit0['delta_Pr'])
         fit_bad = fit_eccentricity_correction(ts_bad, rs_bad, D0, omega0, mu=mu)
         self.assertGreater(fit_bad['eccentricity'], 1.8 * fit0['eccentricity'])
+
+    def test_translated_rotated_prolate_grid_and_binary_problem(self):
+        from hyperboloidal_binary_solver import build_binary_problem
+        from hyperboloidal_prolate import ProlatePunctureGrid
+
+        # 1. Translated + arbitrarily rotated ProlatePunctureGrid matches Cartesian FD jets (< 1e-8)
+        rng = np.random.default_rng(19)
+        R = _random_rotation(rng)
+        center = np.array([0.07, -0.05, 0.04])
+        grid = ProlatePunctureGrid(0.18, transverse_radius=0.45, radial_points=10,
+                                   polar_points=12, mmax=3, center=center, frame=R)
+        coeffs = rng.normal(scale=0.1, size=grid.coefficient_shape)
+        pts = center + np.array([[0.12, 0.09, -0.07], [-0.08, 0.14, 0.05]]) @ R.T
+        j0 = grid.sample(coeffs, pts, derivative_order=2)
+        h = 1.0e-4
+        for ax in range(3):
+            dp = np.zeros(3); dp[ax] = h
+            jp1 = grid.sample(coeffs, pts + dp, derivative_order=1)
+            jm1 = grid.sample(coeffs, pts - dp, derivative_order=1)
+            jp2 = grid.sample(coeffs, pts + 2.0 * dp, derivative_order=1)
+            jm2 = grid.sample(coeffs, pts - 2.0 * dp, derivative_order=1)
+            fd_g = (-jp2['values'] + 8.0 * jp1['values'] - 8.0 * jm1['values'] + jm2['values']) / (12.0 * h)
+            np.testing.assert_allclose(j0['gradient'][:, ax], fd_g, atol=1e-8)
+            fd_h = (-jp2['gradient'] + 8.0 * jp1['gradient'] - 8.0 * jm1['gradient'] + jm2['gradient']) / (12.0 * h)
+            np.testing.assert_allclose(j0['hessian'][:, :, ax], fd_h, atol=1e-7)
+
+        # 2. Unequal-mass + rotated build_binary_problem puts foci at exact [k*c0, k*c1]
+        cfg = dict(
+            binary=dict(
+                m1=0.3, m2=0.7, separation_over_mass=12.0,
+                dimensionless_spins=[[0.1, -0.2, 0.3], [-0.1, 0.15, -0.25]],
+                radial_direction=[0.0, 1.0, 0.0],
+                orbital_axis=[0.0, 0.0, 1.0],
+            ),
+            core=dict(radial_points=8, polar_points=10, mmax=2, transverse_radius=0.50),
+        )
+        prob = build_binary_problem(cfg, sampling_only=True)
+        holes, _, _ = binary_seed_data(cfg)
+        expected_foci = np.array([np.asarray(h.center) * prob.free_data.k for h in holes])
+        np.testing.assert_allclose(prob.core.foci, expected_foci, atol=1e-14)
+
+        # 3. Extreme unequal mass whose shifted focus exceeds shell r[0] is rejected explicitly
+        bad_cfg = dict(
+            binary=dict(m1=0.1, m2=0.9, separation_over_mass=12.0,
+                        dimensionless_spins=[[0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]),
+            core=dict(radial_points=8, polar_points=10, mmax=2, transverse_radius=0.50),
+        )
+        with self.assertRaisesRegex(ValueError, 'overlap'):
+            build_binary_problem(bad_cfg, sampling_only=True)
+
+    def test_controller_preserves_custom_centers_and_updates_separation_metadata(self):
+        cfg = dict(
+            binary=dict(m1=0.3, m2=0.7, separation_over_mass=12.0,
+                        dimensionless_spins=[[0.0, 0.0, 0.2], [0.0, 0.0, -0.3]]),
+            free_data=dict(orbital_source='native-boost'),
+            seed_parameters=dict(
+                masses=[0.3, 0.7],
+                dimensionless_spins=[[0.0, 0.0, 0.2], [0.0, 0.0, -0.3]],
+                centers=[[5.0, 0.0, 0.0], [-5.0, 0.0, 0.0]],
+            ),
+        )
+        rt_gen = general_spin_configuration(cfg, general_spin_parameters(cfg))
+        holes_g, _, orbit_g = binary_seed_data(rt_gen)
+        np.testing.assert_allclose([h.center for h in holes_g], [[5.0, 0.0, 0.0], [-5.0, 0.0, 0.0]], atol=1e-14)
+        self.assertAlmostEqual(orbit_g['separation'], 10.0, places=13)
+        self.assertAlmostEqual(orbit_g['separation_over_reference_mass'], 10.0, places=13)
+        self.assertAlmostEqual(orbit_g['separation_over_seed_mass_sum'], 10.0, places=13)
+        self.assertAlmostEqual(orbit_g['pn_reference_separation'], 12.0, places=13)
+
+        rt_al = aligned_configuration(cfg, aligned_parameters(cfg))
+        holes_a, _, orbit_a = binary_seed_data(rt_al)
+        np.testing.assert_allclose([h.center for h in holes_a], [[5.0, 0.0, 0.0], [-5.0, 0.0, 0.0]], atol=1e-14)
+        self.assertAlmostEqual(orbit_a['separation'], 10.0, places=13)
+
+    def test_eccentricity_fit_rejects_rank_deficient_times(self):
+        with self.assertRaisesRegex(ValueError, 'rank deficient|ill-conditioned'):
+            fit_eccentricity_correction(np.full(6, 1.0), np.full(6, 12.0), D0=12.0, omega_r=0.1)
+
+    def test_unequal_mass_spinning_export_round_trip_with_hole_permutation(self):
+        from hyperboloidal_binary_sampler import BinaryCTTSampler
+        from hyperboloidal_binary_solver import build_binary_problem
+        from hyperboloidal_evolution_export import CurvedEvolutionExporter
+
+        cfg = dict(
+            binary=dict(
+                m1=0.35, m2=0.65, separation_over_mass=12.0,
+                dimensionless_spins=[[0.2, -0.1, 0.4], [-0.15, 0.25, -0.3]],
+                radial_direction=[1.0, 0.0, 0.0],
+                orbital_axis=[0.0, 0.0, 1.0],
+            ),
+            core=dict(radial_points=6, polar_points=8, mmax=2, transverse_radius=0.50),
+        )
+        prob = build_binary_problem(cfg, sampling_only=True)
+        raw_holes, raw_mom, _ = binary_seed_data(cfg)
+        evo_holes, evo_mom, perm = map_id_to_evolution_holes(raw_holes, raw_mom)
+        self.assertEqual(perm, (1, 0))
+        self.assertLess(evo_holes[0].center[0], evo_holes[1].center[0])
+        self.assertAlmostEqual(evo_holes[0].mass, 0.65, places=14)
+        self.assertAlmostEqual(evo_holes[1].mass, 0.35, places=14)
+        np.testing.assert_allclose(evo_holes[0].spin, raw_holes[1].spin, atol=1e-14)
+        np.testing.assert_allclose(evo_mom[0], raw_mom[1], atol=1e-14)
+
+        sampler = BinaryCTTSampler(prob, np.zeros(prob.size), switch_radius=0.42)
+        exp = CurvedEvolutionExporter(sampler, reference=prob.free_data.reference, gauge='precollapsed-core')
+        pts = np.array([[0.30, 0.20, 0.10], [0.55, -0.25, 0.15], [0.85, 0.0, 0.2]])
+        fields = exp.evolution_fields(pts)
+        self.assertEqual(fields.shape, (3, 31))
+        self.assertTrue(np.all(np.isfinite(fields)))
+        self.assertTrue(np.all(fields[:, 0] > 0.0))
+        # det(gt) == 1 check on exported metric perturbation fields[..., 1:7]
+        ti, tj = np.triu_indices(3)
+        gt = np.broadcast_to(np.eye(3), (3, 3, 3)).copy()
+        gt[:, ti, tj] += fields[:, 1:7]
+        gt[:, tj, ti] += fields[:, 1:7] - (fields[:, 1:7] * (ti == tj))
+        np.testing.assert_allclose(np.linalg.det(gt), 1.0, atol=1e-13)
 
 
 if __name__ == '__main__':
