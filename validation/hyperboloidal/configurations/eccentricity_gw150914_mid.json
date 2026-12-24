@@ -1,0 +1,32 @@
+{
+  "name": "gw150914_mid_eccentricity_reduction",
+  "base_id_configuration": "gw150914_by_ID.json",
+  "target_masses": [0.54942798189, 0.45047285685],
+  "target_masses_note": "ID hole order: Hole 0 (+x, primary m_chr_akv ~ 0.5494, chi ~ +0.33), Hole 1 (-x, secondary m_chr_akv ~ 0.4505, chi ~ -0.44).",
+  "mode": "analytic-broyden",
+  "prior": "adm-3p5pn",
+  "omega_mode": "hamiltonian",
+  "observable": "bondi-news",
+  "target_eccentricity": 1.0e-3,
+  "initial_damping": 0.85,
+  "max_accepted": 4,
+  "max_trials": 6,
+  "t_end_iter1": 850.0,
+  "t_end_fine": 1100.0,
+  "trim_right_M": 60.0,
+  "resolution_error_floor": 0.0,
+  "min_alpha_floor": 1.0e-4,
+  "max_H_out": 0.2,
+  "max_charge_drift": 1.0e-3,
+  "bbhk_executable": "/scratch/gpfs/FPRETORI/hz0693/gw150914_hyp/prod_v2/build_v8_akv/src/iris_foz4_hyp_bbh",
+  "coords_in": "/scratch/gpfs/FPRETORI/hz0693/gw150914_hyp/prod_v2/id_prod/mid_coords.bin",
+  "grid_flags": [
+    "--np", "11",
+    "--fd_inner", "36",
+    "--s_subdiv_hole", "2",
+    "--s_subdiv_trans", "2"
+  ],
+  "site": "della-gpu",
+  "qos": "gpu-short",
+  "notes": "Isolated <1e-3 campaign on proven inspiraling MID resolution (np=11, fd_inner=36, sh=2, st=2, 327650 nodes, mid_coords.bin SHA cde4b272...) with build_v8_akv async AH/AKV and scri+ Bondi news jets."
+}
